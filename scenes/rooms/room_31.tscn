@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_ktd5t"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_5quit"]
 [ext_resource type="Resource" uid="uid://b6p6qblhnhqc2" path="res://dialogue/room31.dialogue" id="5_1qb6c"]
+[ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="7_sdn6j"]
+[ext_resource type="Texture2D" uid="uid://ho1d651ptqou" path="res://sprites/world/interactable-objects/gage.png" id="8_lwg3o"]
+[ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="9_kesoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -14,6 +17,15 @@ size = Vector2(55.5, 149)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7pru3"]
 radius = 10.429995
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pp776"]
+radius = 10.429995
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3w5ja"]
+shader = ExtResource("7_sdn6j")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
 
 [node name="Room31" type="Node2D" unique_id=2083813813]
 
@@ -102,3 +114,32 @@ room_transition = 14
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Area2D" unique_id=54561335]
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Gage" type="Node2D" parent="." unique_id=1011676199]
+position = Vector2(79, 92)
+
+[node name="Area2D" type="Area2D" parent="Gage" unique_id=1782038705 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(110, 21.999998)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_5quit")
+dialogue_resource = ExtResource("5_1qb6c")
+dialogue_cue = "leave"
+room_transition = 9
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gage/Area2D" unique_id=1649631674]
+position = Vector2(-7.6293945e-06, 2)
+shape = SubResource("CircleShape2D_pp776")
+
+[node name="Sprite2D" type="Sprite2D" parent="Gage" unique_id=907948983]
+z_index = 1
+material = SubResource("ShaderMaterial_3w5ja")
+position = Vector2(111, 27)
+texture = ExtResource("8_lwg3o")
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="Gage" unique_id=326213022]
+position = Vector2(110.99999, 47)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("9_kesoq")
