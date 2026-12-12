@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_ehxrw"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_o2evc"]
 [ext_resource type="Resource" uid="uid://cg27vhc07w18o" path="res://dialogue/room30.dialogue" id="5_8l06u"]
+[ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="7_g0oh3"]
+[ext_resource type="Texture2D" uid="uid://cklvqyg68of1a" path="res://sprites/world/interactable-objects/grandma.png" id="8_t0rpw"]
+[ext_resource type="Texture2D" uid="uid://83bttvsdotqo" path="res://sprites/world/interactable-objects/ollie_normal.png" id="9_4fqcm"]
+[ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="9_b1cg1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -14,6 +18,21 @@ size = Vector2(55.5, 149)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7pru3"]
 radius = 10.429995
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_or8ws"]
+radius = 10.429995
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jremr"]
+shader = ExtResource("7_g0oh3")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o2evc"]
+shader = ExtResource("7_g0oh3")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
 
 [node name="Room30" type="Node2D" unique_id=2083813813]
 
@@ -102,3 +121,61 @@ room_transition = 13
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Area2D" unique_id=54561335]
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Grandma" type="Node2D" parent="." unique_id=3254148]
+position = Vector2(171, 91)
+
+[node name="Area2D" type="Area2D" parent="Grandma" unique_id=694553908 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(8, 19.999998)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_o2evc")
+dialogue_resource = ExtResource("5_8l06u")
+dialogue_cue = "grandma_talk"
+room_transition = 9
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grandma/Area2D" unique_id=1221720658]
+position = Vector2(-7.6293945e-06, 2)
+shape = SubResource("CircleShape2D_or8ws")
+
+[node name="Sprite2D" type="Sprite2D" parent="Grandma" unique_id=1439732572]
+z_index = 1
+material = SubResource("ShaderMaterial_jremr")
+position = Vector2(8, 26)
+texture = ExtResource("8_t0rpw")
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="Grandma" unique_id=566562318]
+position = Vector2(9, 45)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("9_b1cg1")
+
+[node name="Ollie" type="Node2D" parent="." unique_id=477514456]
+position = Vector2(124, 91)
+
+[node name="Area2D" type="Area2D" parent="Ollie" unique_id=975283844 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(8, 19.999998)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_o2evc")
+dialogue_resource = ExtResource("5_8l06u")
+dialogue_cue = "ollie_talk"
+room_transition = 9
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ollie/Area2D" unique_id=155202509]
+position = Vector2(-7.6293945e-06, 2)
+shape = SubResource("CircleShape2D_or8ws")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ollie" unique_id=1301507262]
+z_index = 1
+material = SubResource("ShaderMaterial_o2evc")
+position = Vector2(8, 26)
+texture = ExtResource("9_4fqcm")
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="Ollie" unique_id=931919231]
+position = Vector2(8, 42)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("9_b1cg1")

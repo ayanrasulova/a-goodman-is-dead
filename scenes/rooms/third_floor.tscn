@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://m48klnefdbhd" path="res://sprites/world/flood_light.png" id="2_r08ie"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_ukbmq"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_suy52"]
-[ext_resource type="Resource" uid="uid://dy1trjrs8b4o0" path="res://dialogue/second_floor.dialogue" id="5_xuc2c"]
 [ext_resource type="Resource" uid="uid://ns66q6k5i8f0" path="res://dialogue/third_floor.dialogue" id="6_80kjo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
@@ -112,7 +111,7 @@ position = Vector2(10.666667, 13.333334)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("4_suy52")
-dialogue_resource = ExtResource("5_xuc2c")
+dialogue_resource = ExtResource("6_80kjo")
 dialogue_cue = "elevator"
 room_transitions = Array[int]([1, 2, 7])
 

@@ -95,7 +95,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_cancel"):
 			GameManager.browse_evidence();
 			return;
-	
+	if not UI.journal_visible: 
+		get_viewport().set_input_as_handled();
+		return;
+
 	match current_page:
 		Page.Suspects:
 			#selection logic comes first
