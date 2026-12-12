@@ -60,13 +60,13 @@ Squatter: Oh, uh, right, sorry.[wait=0.5] Still not leaving though.
 		Squatter: Curiosity got the better of me, so I peeked inside and there he was.
 		Squatter: It's not my ideal living arrangements, but times are tough.
 		Squatter: If you don't believe me, you can ask the bartender across the hall.
-		=> squatter_interview
+		=> END
 	- Did you see stuff
 		You: Have you seen anything strange during your time here?
 		Squatter: Well, not long after I got here, someone else entered the room. 
 		Squatter: I couldn't see them very well but they took out the letter over there and tore it up.
 		Squatter: I don't think they saw me in the dark, but they took off after that.
-		=> squatter_interview
+		=> END
 	- Go for gold
 		You: How can I find the killer?
 		Squatter: Isn't that your job? 
@@ -75,11 +75,13 @@ Squatter: Oh, uh, right, sorry.[wait=0.5] Still not leaving though.
 			You: That was a detective test.
 			You: You passed.
 			Squatter: Got it..
-			=> squatter_interview
+			=> END
 		- Deflect
 			You: I know you are but what am I?
 			Squatter: ....
-			=> squatter_interview
+			=> END
+	- Nevermind
+	=> END
 - Present an item [if GameManager.has_any_items() /]
 	=> squatter_present_item
 - Present evidence [if GameManager.has_any_evidence() /]

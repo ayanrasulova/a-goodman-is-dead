@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://vkhrvaa3j35j" path="res://scenes/free_on_item_pickup.tscn" id="9_6hj8b"]
 [ext_resource type="Texture2D" uid="uid://dsduutejrhtot" path="res://sprites/world/interactable-objects/letter.png" id="9_ijgog"]
 [ext_resource type="Texture2D" uid="uid://b8w5n518vqo14" path="res://sprites/world/interactable-objects/squatter.png" id="10_ijgog"]
+[ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="12_rwi1m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -217,6 +218,12 @@ position = Vector2(0.9844589, 14.404686)
 shape = SubResource("CircleShape2D_7pru3")
 
 [node name="Sprite2D" type="Sprite2D" parent="Squatter" unique_id=465277901]
+z_index = 1
 material = SubResource("ShaderMaterial_rwi1m")
 position = Vector2(65.90569, 29.534012)
 texture = ExtResource("10_ijgog")
+
+[node name="Shadow" type="Sprite2D" parent="Squatter" unique_id=1691713205]
+position = Vector2(67.49607, 48.870285)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("12_rwi1m")

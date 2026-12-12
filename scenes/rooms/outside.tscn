@@ -13,7 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://dag6yxa00jscc" path="res://sprites/world/outdoors_bg_2.png" id="7_x3una"]
 [ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="10_8x5y0"]
 [ext_resource type="Texture2D" uid="uid://bk3es4tw0vy5a" path="res://sprites/world/interactable-objects/dumpster.png" id="10_pbe43"]
-[ext_resource type="Texture2D" uid="uid://bl37yydkemypi" path="res://sprites/world/interactable-objects/super.png" id="12_bx4o6"]
+[ext_resource type="Texture2D" uid="uid://c4p0kjw0rnatb" path="res://sprites/world/interactable-objects/new_super.png" id="12_te6dr"]
+[ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="13_dyt3m"]
 [ext_resource type="AudioStream" uid="uid://cafgr4656v2ql" path="res://sounds/city_ambiance.ogg" id="13_pbe43"]
 [ext_resource type="AudioStream" uid="uid://cox5qgi5gu2ke" path="res://sounds/music/i_knew_a_guy.mp3" id="16_te6dr"]
 
@@ -197,7 +198,7 @@ position = Vector2(8.992111, 7.0049896)
 texture = ExtResource("10_pbe43")
 
 [node name="Super" type="Node2D" parent="." unique_id=1626546021]
-position = Vector2(88, 116.25)
+position = Vector2(86, 113)
 
 [node name="Area2D" type="Area2D" parent="Super" unique_id=583575414 node_paths=PackedStringArray("sprite_to_outline")]
 position = Vector2(-13.999997, 7.7500057)
@@ -213,9 +214,15 @@ position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_c5751")
 
 [node name="Sprite2D" type="Sprite2D" parent="Super" unique_id=1685258949]
+z_index = 1
 material = SubResource("ShaderMaterial_bx4o6")
 position = Vector2(-15, 12.75)
-texture = ExtResource("12_bx4o6")
+texture = ExtResource("12_te6dr")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Super" unique_id=70265310]
+position = Vector2(-13.999999, 32.75)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("13_dyt3m")
 
 [node name="Door" type="Node2D" parent="." unique_id=1196745216]
 position = Vector2(36.5, 117)
