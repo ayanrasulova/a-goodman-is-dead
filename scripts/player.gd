@@ -59,14 +59,17 @@ func _get_nearest_interactable() -> Interactable:
 
 func _physics_process(delta: float) -> void:
 	#audio
-	if round(velocity.x) != 0 and not walking_sound.playing: 
+	if roundi(velocity.x) != 0 and not walking_sound.playing: 
 		walking_sound.play();
 		animated_sprite_2d.play("walk")
-	elif round(velocity.x) == 0 and walking_sound.playing: 
+	if roundi(velocity.x) == 0 and walking_sound.playing: 
 		walking_sound.stop();
 		animated_sprite_2d.play("default")
 	
-	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: return;
+	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: 
+		walking_sound.stop();
+		animated_sprite_2d.play("default")
+		return;
 	
 	#highlight the closest interactable
 	_set_closest_interactable_outline();
