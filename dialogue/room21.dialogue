@@ -13,4 +13,24 @@ Frank: [#portrait=cute]Now I'm Frank.
 	
 # this is the goon's room
 
-~ talk_to_goon
+
+# convo to be had until you provide cigarrette
+~ goon_needs_cig
+You: Could I ask you some questions?
+Frank: [#name_override=Goon]My head is [wave]killing[/wave] me. I need a smoke before I can talk to anyone.
+You: It'll only be a mome-
+Frank: [#name_override=Goon][b][wave]I SAID WHAT I SAID!
+You: Yikes...
+=> END
+
+~ present_item
+$> select_item()
+if select_item() == GameTypes.Items.Cigarette:
+	You: Here, for you.
+	Frank: [#name_override=Goon]You have no clue how bad I needed that.
+	Frank: [wave]Nowwwww [/wave][wait=0.5]I can talk, the name's Frank.[wait=0.5] What can I do you for?
+	$> GameManager.collect_evidence(Evidence.Enum.GoonNameKnown)
+	You:[color=orange]([wave]Hmmmmm[/wave], that felt important)
+
+	
+

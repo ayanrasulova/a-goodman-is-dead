@@ -14,6 +14,8 @@ enum Enum {
 	SquatterMovedInAfterCrime,
 	FataleCloseToVictim,
 	GrandmaHasGun,
+	GageKnowsAffair,
+	GoonNameKnown,
 }
 
 @export var associated_suspect : GameTypes.Suspects = GameTypes.Suspects.Grandma;

@@ -33,12 +33,16 @@ You: [wave](You have made a grave mistake.)
 	You: That's what I said.
 	Gage: My apologies then detective, my ears must not be working today.
 Gage: Anyways, what can I do for you?
-=> END
+- Present Item
+	=> present_item
+- Leave
+	=> leave_businessman
+
 
 
 ~ present_evidence
 $> select_evidence()
-if select_evidence() == Evidence.Enum.FataleCloseToVictim:
+if selected_item == Evidence.Enum.FataleCloseToVictim:
 	You: Veronica was very close to Goodman. Did that bother you?
 	Gage: [wave] [b] OF COURSE IT DID![/b][/wave][wait=1] ahem... [wait=0.5] please excuse my outburst.
 	Gage: I'm not an idiot, I caught them one time, she must have been cheating on me for months.
@@ -56,9 +60,10 @@ else:
 
 ~ present_item
 $> select_item()
-if select_item() == GameTypes.Items.ExWifePhoto:
+if selected_item == GameTypes.Items.ExWifePhoto:
 	You: This is a photo of Veronica, the woman who lives downstairs. You two were married weren't you.
 	Gage: Well yes, we used to be. Never again though. I couldn't stand the thought. Not after everything she's done.
+	Gage: I don't even know why I still have that photo up. I guess there's still some part of me that doesn't want to forget.
 	You: [color=orange][wave] (Interesting...)
 	- Present evidence
 	=> present_evidence

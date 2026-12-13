@@ -129,3 +129,18 @@ else:
 	You: [wave](No, wait.. that's not it. I'm trying to prove the Squatter's alibi..)
 	=> prove_squatter_alibi
 => END
+
+~ talk_to_kids
+Kid: What do you want pal? [wave]I ain't got all day!
+You: Geez aren't you a litte young to be talking like that?
+Kid: No time for formalities buster, it's a dog eat dog world out there.
+You: (This smartass thinks he knows phrases better than me)
+- Impress him
+	You: Did you know that I'm actually very smart?
+	Kid: 
+- Correct him
+	You: I don't think you're saying that phrase right.
+	Kid: What did I say about not wasting my time?
+- Nuclear option
+	You: I hate you.
+	Kid: .[wait=0.2].[wait=0.2].

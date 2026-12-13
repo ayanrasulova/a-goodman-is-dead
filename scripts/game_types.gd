@@ -35,4 +35,6 @@ enum Items {
 		Coat,
 		Envelope,
 		SquatterHat,
+		ExWifePhoto,
+		Cigarette,
 	}
