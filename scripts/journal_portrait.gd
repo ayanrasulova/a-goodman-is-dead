@@ -5,14 +5,17 @@ extends TextureRect
 
 const EVIDENCE_BUTTON = preload("uid://dqe42de2hmk2o")
 const SELECT_BUTTON = preload("uid://csp8vf64g71dv")
+const UNKNOWN_TEXTURE = preload("uid://c6y664n2m725j")
 
 
 @onready var panel: Panel = $Panel
 @onready var select_prompt: TextureRect = $SelectPrompt
 @onready var exclamation: RichTextLabel = $Exclamation
 @onready var hover_sound = %HoverSound
+@onready var cleared_checkmark = $ClearedCheckmark
 
 var selected : bool = false;
+@onready var default_portrait_texture = texture;
 @onready var rot_dir : int = -1 if randi_range(0, 1) < 0 else 1;
 @onready var rotation_amount : float = randf_range(0, 0.1);
 
@@ -24,6 +27,16 @@ func _ready() -> void:
 	GameManager.new_evidence_viewed.connect(_see_to_remove_exclamation);
 	GameManager.journal_opened.connect(func():
 		select_prompt.texture = EVIDENCE_BUTTON if GameManager.selecting_evidence else SELECT_BUTTON;
+		match GameManager.suspect_states[suspect]:
+			GameTypes.SuspectState.Undiscovered:
+				texture = UNKNOWN_TEXTURE;
+				cleared_checkmark.hide();
+			GameTypes.SuspectState.Known:
+				texture = default_portrait_texture;
+				cleared_checkmark.hide();
+			GameTypes.SuspectState.Cleared:
+				texture = default_portrait_texture;
+				cleared_checkmark.show();
 		_see_to_remove_exclamation(););
 	focus_entered.connect(func():
 		hover_sound.play();

@@ -46,6 +46,7 @@ var currently_viewed_portrait : JournalPortrait;
 @onready var make_select_text: RichTextLabel = $TextureRect/Suspects/Notes/SelectText
 @onready var no_evidence_text: RichTextLabel = $TextureRect/Suspects/Notes/NoEvidenceText
 @onready var suspect_name_text: RichTextLabel = $TextureRect/Suspects/Notes/SuspectNameText
+@onready var cleared_text = $TextureRect/Suspects/Notes/ClearedText
 @onready var exit_button_prompt: TextureRect = $TextureRect/Suspects/Notes/ExitPrompt
 @onready var evidence_list: VBoxContainer = $TextureRect/Suspects/Notes/EvidenceList
 
@@ -89,6 +90,15 @@ func show_animation() -> void:
 func _ready() -> void:
 	viewing_suspect_notes = false;
 	hide();
+	get_viewport().gui_focus_changed.connect(func(node):
+		if not node is JournalPortrait: return;
+		var portrait : JournalPortrait = node as JournalPortrait;
+		if GameManager.suspect_states[portrait.suspect] == GameTypes.SuspectState.Undiscovered: suspect_name_text.text = "???"
+		else: suspect_name_text.text = GameTypes.SUSPECT_NAMES[portrait.suspect];
+		if GameManager.suspect_states[portrait.suspect] == GameTypes.SuspectState.Cleared: cleared_text.show();
+		else: cleared_text.hide();
+		)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not UI.dialogue_balloon_visible and not UI.journal_visible:
@@ -154,7 +164,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.is_action_pressed("ui_cancel"):
 				#leaving suspect evidence selection
 				exit_button_prompt.hide();
-				suspect_name_text.hide();
 				make_select_text.show();
 				for child in evidence_list.get_children():
 					child.queue_free();
@@ -265,7 +274,7 @@ func reset_to_suspects_page() -> void:
 	exit_button_prompt.hide();
 	make_select_text.show();
 	set_portraits_focusable();
-	suspect_name_text.hide();
+	suspect_name_text.show();
 	set_bumper_button_prompts(BumperButtonPrompts.Right);
 	if GameManager.any_unviewed_new_items() or GameManager.any_unviewed_new_misc_evidence():
 		rb_exclamation.show();

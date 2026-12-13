@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dqe42de2hmk2o" path="res://sprites/ui/evidence_button.png" id="2_vlpis"]
 [ext_resource type="FontFile" uid="uid://dc8m0w3ym3jea" path="res://fonts/Mom«t___.ttf" id="4_kkc37"]
 [ext_resource type="AudioStream" uid="uid://c8hdqv8w0axs6" path="res://sounds/hover.ogg" id="5_r0h7b"]
+[ext_resource type="Texture2D" uid="uid://c2hdc0pv8nty6" path="res://sprites/ui/drawings/checkbox.png" id="5_uxxuo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(1, 0.7666667, 0, 0.4745098)
@@ -75,6 +76,33 @@ bbcode_enabled = true
 text = "[wave]! "
 scroll_active = false
 horizontal_alignment = 2
+
+[node name="ClearedCheckmark" type="TextureRect" parent="." unique_id=822331820]
+self_modulate = Color(0, 1, 0.36666656, 1)
+z_index = 2
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -116.94446
+offset_right = 178.0
+offset_bottom = 33.055542
+grow_vertical = 0
+scale = Vector2(0.45751715, 0.45751715)
+texture = ExtResource("5_uxxuo")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="ClearedCheckmark" unique_id=1682160031]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 152.0
+offset_bottom = 154.0
+texture = ExtResource("5_uxxuo")
+expand_mode = 1
 
 [node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=133994550]
 unique_name_in_owner = true

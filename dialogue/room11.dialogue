@@ -44,9 +44,12 @@ You: [wave](There's a letter on the ground here...)
 => END
 
 ~ squatter_talk
-Squatter: Sorry, dude. I found this place first, go find another empty apartment.
-You: I'm a detective, here to detect.[wait="ui_accept"] Don't make me detect you.
-Squatter: Oh, uh, right, sorry.[wait=0.5] Still not leaving though.
+if not GameManager.met_suspect(GameTypes.Suspects.Squatter):
+	$> GameManager.identify_suspect(GameTypes.Suspects.Squatter)
+	Squatter: Sorry, dude. I found this place first, go find another empty apartment.
+	You: I'm a detective, here to detect.[wait="ui_accept"] Don't make me detect you.
+	Squatter: Oh, uh, right, sorry.[wait=0.5] Still not leaving though.
+=> squatter_questions
 
 
 ~ squatter_interview
@@ -60,6 +63,8 @@ Squatter: Oh, uh, right, sorry.[wait=0.5] Still not leaving though.
 		Squatter: Curiosity got the better of me, so I peeked inside and there he was.
 		Squatter: It's not my ideal living arrangements, but times are tough.
 		Squatter: If you don't believe me, you can ask the bartender across the hall.
+		$> GameManager.collect_evidence(Evidence.Enum.SquatterMovedInAfterCrime)
+		You: [wave](So he has an alibi...)
 		=> END
 	- Did you see stuff
 		You: Have you seen anything strange during your time here?

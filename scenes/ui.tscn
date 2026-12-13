@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://d1mriynljiw80" path="res://sprites/ui/rb.png" id="6_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://xvjm0qe3gjjb" path="res://sprites/ui/back_button.png" id="6_vdcm2"]
 [ext_resource type="AudioStream" uid="uid://csuhyntmarkg7" path="res://sounds/page_turn_3.ogg" id="7_i5tog"]
-[ext_resource type="Texture2D" uid="uid://c6y664n2m725j" path="res://sprites/portraits/unknown.png" id="8_cof4p"]
 [ext_resource type="Texture2D" uid="uid://b82c2k6j5aeks" path="res://sprites/ui/journal_button.png" id="8_ktti3"]
 [ext_resource type="AudioStream" uid="uid://bwvym26e1eorr" path="res://sounds/page_turn_4.ogg" id="8_rleeb"]
 [ext_resource type="Texture2D" uid="uid://daj1fhr563gma" path="res://sprites/portraits/veronica.png" id="8_vsj0x"]
@@ -22,10 +21,14 @@
 [ext_resource type="Script" uid="uid://cm2lwnmu3tirf" path="res://scripts/scale_on_button_press.gd" id="10_qsv74"]
 [ext_resource type="Script" uid="uid://bmwh81hou1ia4" path="res://scripts/journal_indicator.gd" id="10_vdcm2"]
 [ext_resource type="Script" uid="uid://clefoe3uat7mk" path="res://scripts/collected_evidence_indicator.gd" id="12_6rmj2"]
+[ext_resource type="Texture2D" uid="uid://b2uwnoccasght" path="res://sprites/portraits/gage.png" id="13_gglip"]
+[ext_resource type="Texture2D" uid="uid://da851n3opv1nj" path="res://sprites/portraits/frank.png" id="14_gglip"]
 [ext_resource type="AudioStream" uid="uid://bw4w80h41k8f3" path="res://sounds/dialogue_open.ogg" id="18_8k7j3"]
 [ext_resource type="AudioStream" uid="uid://cdiqhuimbk71r" path="res://sounds/dialogue_close.ogg" id="19_jkdwc"]
 [ext_resource type="AudioStream" uid="uid://b5d7wo1cxtdxu" path="res://sounds/journal_open.ogg" id="20_ycmcx"]
 [ext_resource type="AudioStream" uid="uid://bewyip7y0yve2" path="res://sounds/journal_close.ogg" id="21_kupmu"]
+[ext_resource type="Script" uid="uid://bb7nokhm0r0u0" path="res://scripts/suspect_identified_indicator.gd" id="24_i5tog"]
+[ext_resource type="Script" uid="uid://bw7pyr4u4oqdv" path="res://scripts/cleared_suspect_indicator.gd" id="24_rleeb"]
 
 [sub_resource type="Animation" id="Animation_nt7q6"]
 length = 0.001
@@ -459,7 +462,7 @@ vertical_alignment = 1
 [node name="EvidenceList" type="VBoxContainer" parent="Journal/TextureRect/Suspects/Notes" unique_id=893982709]
 layout_mode = 0
 offset_left = 766.0
-offset_top = 300.0
+offset_top = 320.0
 offset_right = 1123.0
 offset_bottom = 822.0
 theme_override_constants/separation = 15
@@ -479,73 +482,90 @@ texture = ExtResource("6_vdcm2")
 expand_mode = 1
 stretch_mode = 4
 
+[node name="ClearedText" type="RichTextLabel" parent="Journal/TextureRect/Suspects/Notes" unique_id=168894621]
+visible = false
+z_index = 10
+layout_mode = 0
+offset_left = 863.0
+offset_top = 281.0
+offset_right = 1000.0
+offset_bottom = 388.00006
+theme_override_colors/default_color = Color(0, 1, 0.3833332, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave]cleared!"
+scroll_active = false
+horizontal_alignment = 2
+
 [node name="Portraits" type="Control" parent="Journal/TextureRect/Suspects" unique_id=2035649112]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Goon" parent="Journal/TextureRect/Suspects/Portraits" unique_id=240190528 instance=ExtResource("9_6rmj2")]
+[node name="Grandma" parent="Journal/TextureRect/Suspects/Portraits" unique_id=240190528 instance=ExtResource("9_6rmj2")]
 layout_mode = 0
 offset_left = 320.0
 offset_top = 281.99997
 offset_right = 503.0
 offset_bottom = 527.04736
 rotation = -0.037548263
-focus_neighbor_right = NodePath("../Businessman")
-focus_neighbor_bottom = NodePath("../Fatale")
-focus_next = NodePath("../Businessman")
+focus_neighbor_right = NodePath("../Gage")
+focus_neighbor_bottom = NodePath("../Veronica")
+focus_next = NodePath("../Gage")
 focus_mode = 2
-texture = ExtResource("8_cof4p")
-suspect = 3
+suspect = 0
+metadata/_edit_pinned_properties_ = [&"suspect"]
 
-[node name="Businessman" parent="Journal/TextureRect/Suspects/Portraits" unique_id=268197582 instance=ExtResource("9_6rmj2")]
+[node name="Gage" parent="Journal/TextureRect/Suspects/Portraits" unique_id=268197582 instance=ExtResource("9_6rmj2")]
 layout_mode = 0
 offset_left = 505.0
 offset_top = 262.0
 offset_right = 673.53015
 offset_bottom = 487.67136
 rotation = 0.04401565
-focus_neighbor_left = NodePath("../Goon")
-focus_neighbor_bottom = NodePath("../Super")
-focus_next = NodePath("../Fatale")
-focus_previous = NodePath("../Goon")
+focus_neighbor_left = NodePath("../Grandma")
+focus_neighbor_bottom = NodePath("../Frank")
+focus_previous = NodePath("../Grandma")
 focus_mode = 2
-texture = ExtResource("8_cof4p")
+texture = ExtResource("13_gglip")
 suspect = 2
 
-[node name="Super" parent="Journal/TextureRect/Suspects/Portraits" unique_id=381919879 instance=ExtResource("9_6rmj2")]
-layout_mode = 0
-offset_left = 476.0
-offset_top = 454.0
-offset_right = 671.8601
-offset_bottom = 716.2677
-rotation = -0.060418397
-focus_neighbor_left = NodePath("../Fatale")
-focus_neighbor_top = NodePath("../Businessman")
-focus_neighbor_bottom = NodePath("../Squatter")
-focus_next = NodePath("../Grandma")
-focus_previous = NodePath("../Fatale")
-focus_mode = 2
-texture = ExtResource("9_f7tlh")
-suspect = 5
-
-[node name="Fatale" parent="Journal/TextureRect/Suspects/Portraits" unique_id=562886587 instance=ExtResource("9_6rmj2")]
+[node name="Veronica" parent="Journal/TextureRect/Suspects/Portraits" unique_id=562886587 instance=ExtResource("9_6rmj2")]
 layout_mode = 0
 offset_left = 339.99997
 offset_top = 453.99997
 offset_right = 519.1929
 offset_bottom = 693.9494
 rotation = 0.12186144
-focus_neighbor_top = NodePath("../Goon")
-focus_neighbor_right = NodePath("../Super")
-focus_neighbor_bottom = NodePath("../Grandma")
-focus_next = NodePath("../Super")
-focus_previous = NodePath("../Businessman")
+focus_neighbor_top = NodePath("../Grandma")
+focus_neighbor_right = NodePath("../Frank")
+focus_neighbor_bottom = NodePath("../Super")
+focus_next = NodePath("../Frank")
+focus_previous = NodePath("../Gage")
 focus_mode = 2
 texture = ExtResource("8_vsj0x")
 suspect = 1
 
-[node name="Grandma" parent="Journal/TextureRect/Suspects/Portraits" unique_id=86412289 instance=ExtResource("9_6rmj2")]
+[node name="Frank" parent="Journal/TextureRect/Suspects/Portraits" unique_id=381919879 instance=ExtResource("9_6rmj2")]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 454.0
+offset_right = 671.8601
+offset_bottom = 716.2677
+rotation = -0.060418397
+focus_neighbor_left = NodePath("../Veronica")
+focus_neighbor_top = NodePath("../Gage")
+focus_neighbor_bottom = NodePath("../Squatter")
+focus_previous = NodePath("../Veronica")
+focus_mode = 2
+texture = ExtResource("14_gglip")
+suspect = 3
+
+[node name="Super" parent="Journal/TextureRect/Suspects/Portraits" unique_id=86412289 instance=ExtResource("9_6rmj2")]
 layout_mode = 0
 offset_left = 321.00003
 offset_top = 657.0
@@ -553,12 +573,13 @@ offset_right = 477.23874
 offset_bottom = 866.21234
 rotation = -0.054398447
 scale = Vector2(1.1323855, 1.1323855)
-focus_neighbor_top = NodePath("../Fatale")
+focus_neighbor_top = NodePath("../Veronica")
 focus_neighbor_right = NodePath("../Squatter")
 focus_next = NodePath("../Squatter")
-focus_previous = NodePath("../Super")
+focus_previous = NodePath("../Frank")
 focus_mode = 2
-suspect = 0
+texture = ExtResource("9_f7tlh")
+suspect = 5
 metadata/_edit_pinned_properties_ = [&"suspect"]
 
 [node name="Squatter" parent="Journal/TextureRect/Suspects/Portraits" unique_id=2082612432 instance=ExtResource("9_6rmj2")]
@@ -569,9 +590,9 @@ offset_right = 657.23883
 offset_bottom = 855.21234
 rotation = 0.07665508
 scale = Vector2(1.1261927, 1.1261927)
-focus_neighbor_left = NodePath("../Grandma")
-focus_neighbor_top = NodePath("../Super")
-focus_previous = NodePath("../Grandma")
+focus_neighbor_left = NodePath("../Super")
+focus_neighbor_top = NodePath("../Frank")
+focus_previous = NodePath("../Super")
 focus_mode = 2
 texture = ExtResource("9_h1mc3")
 suspect = 4
@@ -854,6 +875,84 @@ scroll_active = false
 horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CollectedEvidenceIndicator" unique_id=574018776]
+libraries/ = SubResource("AnimationLibrary_vsj0x")
+
+[node name="ClearedSuspectIndicator" type="Control" parent="." unique_id=107188687]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("24_rleeb")
+
+[node name="sprite" type="TextureRect" parent="ClearedSuspectIndicator" unique_id=195554613]
+self_modulate = Color(0.5882353, 0.5058824, 0.2901961, 1)
+z_index = 2
+layout_mode = 0
+offset_left = 391.00012
+offset_top = -42.0
+offset_right = 1006.18445
+offset_bottom = 563.8843
+rotation = 3.1499684
+pivot_offset = Vector2(291.943, 15.210363)
+texture = ExtResource("2_x4jx1")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ClearedSuspectIndicator/sprite" unique_id=655998396]
+layout_mode = 0
+offset_left = 556.6589
+offset_top = 76.340324
+offset_right = 1085.5344
+offset_bottom = 149.70094
+rotation = 3.1415927
+theme_override_colors/default_color = Color(0, 1, 0.41666675, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]suspect cleared!"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ClearedSuspectIndicator" unique_id=1803959638]
+libraries/ = SubResource("AnimationLibrary_vsj0x")
+
+[node name="SuspectIdentifiedIndicator" type="Control" parent="." unique_id=1229109258]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("24_i5tog")
+
+[node name="sprite" type="TextureRect" parent="SuspectIdentifiedIndicator" unique_id=1489338966]
+self_modulate = Color(0.5882353, 0.5058824, 0.2901961, 1)
+z_index = 2
+layout_mode = 0
+offset_left = 391.00012
+offset_top = -42.0
+offset_right = 1006.18445
+offset_bottom = 563.8843
+rotation = 3.1499684
+pivot_offset = Vector2(291.943, 15.210363)
+texture = ExtResource("2_x4jx1")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SuspectIdentifiedIndicator/sprite" unique_id=555363354]
+layout_mode = 0
+offset_left = 556.6589
+offset_top = 76.340324
+offset_right = 1085.5344
+offset_bottom = 149.70094
+rotation = 3.1415927
+theme_override_colors/default_color = Color(1, 0.5, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]suspect added..."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SuspectIdentifiedIndicator" unique_id=1602957238]
 libraries/ = SubResource("AnimationLibrary_vsj0x")
 
 [node name="Blackout" type="ColorRect" parent="." unique_id=1766719517]

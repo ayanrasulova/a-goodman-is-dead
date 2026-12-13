@@ -1,4 +1,8 @@
 ~ enter_door
+if not GameManager.met_suspect(GameTypes.Suspects.Super)
+	You: I should talk to the superintendent first before heading in.
+	You: He seems important. Trustworthy. Handsome, even.
+	=> END
 Go inside?
 - Enter
 	$> go_to_room()
@@ -52,15 +56,15 @@ You: ...[wait=1][wave](Something has got to change.)
 # If you chose to talk to the super who's working outside
 # TODO: set a conditional so that dialogue goes straight to crime_scene_question if you re-interact? 
 ~ super_outside
-if DialogueConditions.super_intro:
+if GameManager.met_suspect(GameTypes.Suspects.Super)
 	=> crime_scene_question
-set DialogueConditions.super_intro = true
+$> GameManager.identify_suspect(GameTypes.Suspects.Super)
 You: You're the superintendent of this place. This' where the murdering happening?
 Super: Yes, sadly. Never thought something like this could happen in my building.
 You: It's a doggy dog world out there.
-Super: [speed=0.3]...[speed=1]What?
+Super: [#portrait=confused][speed=0.3]...[speed=1]What?
 You: It's a doggy dog world out there.
-Super: [speed=0.3]..[speed=1]You mean dog eat dog?
+Super: [#portrait=confused][speed=0.3]..[speed=1]You mean dog eat dog?
 You: Why would they do that? That's disgusting.
 Super: [speed=0.3]..[speed=1]nevermind...
 You: [wave](Why does he talk like that?)
@@ -77,23 +81,21 @@ You: [wave](This perpetrator of the original sin is right in front of you! Now i
 	You: .... ..........
 	Super: ....
 	You: [wave](You coward. What does it matter anyway, he could never love you as you are now.)
+	You: [wave][color=green](Either way, it's [i]clear[/i] he isn't the murderer.)[/color]
+	$> GameManager.clear_suspect(GameTypes.Suspects.Super)
+	You: [wave](By [color=green][i]clearing[/i][/color] as many suspects as I can, I should be able to deduce who the murderer is.)
 => crime_scene_question
 
 ~ crime_scene_question
 - Where's the body?
 	You: Where did the dogs eat the other dogs?
 	Super: If you're talking about where the body was found, it's room 11, first floor on the right.
+	$> GameManager.collect_evidence(Evidence.Enum.MiscDiedRoom11)
 	You: [wave](A perfect answer from a perfect man. It hurts to even look at him.)
 	You: [wave](All you can think about is what could have been.)
 	Super: Are you crying?
 	You: This is how detectives sweat.
 	You: [wave](He can't see you vulnerable, be strong you pathetic [i]wretch!)[/i]
-	$> GameManager.collect_evidence(Evidence.Enum.MiscDiedRoom11)
 	=> END
 - Leave
-	=> END
-	
-	
-~ leave 
-- Leave 
 	=> END
