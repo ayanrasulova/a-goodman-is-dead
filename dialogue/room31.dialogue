@@ -24,5 +24,16 @@ You: (You have made a grave mistake)
 - Assert Authority
 	You: That's what I said.
 	Gage Rourke: My apologies then detective, my ears must not be working today.
+Developers: *NOTE* This is a joke, we love gay people and do not think they are dorks 
 Gage Rourke: Anyways, what can I do for you?
-
+- Leave
+	You: Just wanted to say hi, I'll be going now.
+	Gage Rourke: Good evening detective.
+	=> END
+- Ask Questions
+	You: I'd like to ask you some questions.
+	Gage Rourke: Ask away
+	
+	
+~ businessman_questions
+- 
