@@ -4,6 +4,11 @@
 	=> END
 - Nevermind
 	=> END
-	
+
+~ goon_talk
+You: What's up Frank. How you doin' ol' pal?
+Frank: [#name_override=Goon]I'm the Goon.
+Frank: [#portrait=cute]Now I'm Frank.
+=> END
 	
 # this is the goon's room

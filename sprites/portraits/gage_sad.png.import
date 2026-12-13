@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2uwnoccasght"
-path="res://.godot/imported/businessman.png-25614d1a129894c7188b889ce83342f8.ctex"
+uid="uid://c05xtiek1x6a7"
+path="res://.godot/imported/gage_sad.png-acb844beb615eca181ea29fc4015fc17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/portraits/businessman.png"
-dest_files=["res://.godot/imported/businessman.png-25614d1a129894c7188b889ce83342f8.ctex"]
+source_file="res://sprites/portraits/gage_sad.png"
+dest_files=["res://.godot/imported/gage_sad.png-acb844beb615eca181ea29fc4015fc17.ctex"]
 
 [params]
 
