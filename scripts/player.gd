@@ -8,7 +8,8 @@ extends CharacterBody2D
 @export_category("Interaction")
 @export_range(0.0, 100) var interaction_box_distance : float = 20;
 
-@onready var sprite_2d: Sprite2D = $Sprite2D;
+@onready var animated_sprite_2d = $AnimatedSprite2D
+
 @onready var interaction_area: Area2D = $InteractionBox
 @onready var interaction_collision_shape: CollisionShape2D = $InteractionBox/CollisionShape2D
 @onready var walking_sound = %WalkingSound
@@ -58,10 +59,17 @@ func _get_nearest_interactable() -> Interactable:
 
 func _physics_process(delta: float) -> void:
 	#audio
-	if round(velocity.x) != 0 and not walking_sound.playing: walking_sound.play();
-	elif round(velocity.x) == 0 and walking_sound.playing: walking_sound.stop();
+	if roundi(velocity.x) != 0 and not walking_sound.playing: 
+		walking_sound.play();
+		animated_sprite_2d.play("walk")
+	if roundi(velocity.x) == 0 and walking_sound.playing: 
+		walking_sound.stop();
+		animated_sprite_2d.play("default")
 	
-	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: return;
+	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: 
+		walking_sound.stop();
+		animated_sprite_2d.play("default")
+		return;
 	
 	#highlight the closest interactable
 	_set_closest_interactable_outline();
@@ -77,11 +85,12 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_speed * move_direction;
 	
 	#flip sprite
-	if move_direction < 0: sprite_2d.flip_h = false;
-	elif move_direction > 0: sprite_2d.flip_h = true;
+	if move_direction < 0: animated_sprite_2d.flip_h = true;
+	elif move_direction > 0: animated_sprite_2d.flip_h = false;
+	
 	
 	#move interaction box based on player orientation
-	var interaction_collision_target : float = interaction_box_distance if sprite_2d.flip_h else -interaction_box_distance;
+	var interaction_collision_target : float = interaction_box_distance if not animated_sprite_2d.flip_h else -interaction_box_distance;
 	interaction_collision_shape.position.x = lerpf(interaction_collision_shape.position.x, interaction_collision_target, delta * 10);
 	
 	#see if there's any interactables nearby

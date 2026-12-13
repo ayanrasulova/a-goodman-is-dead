@@ -1,5 +1,5 @@
 ~ leave
-- Leave?
+- Leave
 	$> go_to_room()
 	=> END
 - Nevermind
@@ -9,6 +9,19 @@
 # This is the femme fatale's room
 
 ~ femme_talk
+if not GameManager.met_suspect(GameTypes.Suspects.Fatale):
+	=> femme_intro
+else:
+	Veronica: I have nothing more to tell you, detective.
+	- Leave
+		=> leave_femme_dialogue
+	- Present Item [if GameManager.has_any_items() /]
+		You: Are you sure about that?
+		=> present_item
+	- Present Evidence [if GameManager.has_any_evidence() /]
+		You: Are you sure about that?
+		=> present_evidence
+~ femme_intro
 Veronica: [#name_override=???]How do you do detective?
 You: Detective's my name and investigation is my game. I'm here to do one thing and one thing only,
 You: and that's finding out who the hell killed that guy downstairs.
@@ -17,6 +30,7 @@ You: You know it, I'm hot shit and I got to split.. split this case wide open th
 Veronica: [#name_override=???]You have such a way with words.
 - What do you know
 You: Smooth words helps the brain grow, now tell me everything you know.
+$> GameManager.identify_suspect(GameTypes.Suspects.Fatale)
 Veronica: The name's Veronica. I've been living here for a couple years now. I was close to John, he's the type of neighbor you get to know well.
 Veronica: Oh John, what did you get yourself into?
 $> DialogueConditions.met_Veronica = true
@@ -24,17 +38,33 @@ $> DialogueConditions.met_Veronica = true
 - How close were you
 You: How close were you two? How well did he know you?
 Veronica: Do you always do that? The rhyming?
-You: (You can't stop it, perhaps you've chosen the wrong profession...)
+You: [wave](You can't stop it, perhaps you've chosen the wrong profession...)
 Veronica: We were good friends. My now ex-husband was always jealous of us. We saw each other daily, just killing the time.
-# TODO: record jealousy motive in notebook
+$> GameManager.collect_evidence(Evidence.Enum.FataleCloseToVictim)
+You: [wave](Interesting...)
 
 ~ leave_femme_talk
 - Leave
 You: I've got the rhymes what can I say, if only I had the skills to save the day... goodbye.
 Veronica: Until next time, detective..
-You: (Note to self, find musical talent agent... or perhaps poet)
+You: [wave](Note to self, find musical talent agent... or perhaps poet)
 => END
 
+~ present_item
+$> select_item()
+Veronica: I don't see how that has anything to do with me.
+You: [wave](She's probably right...)
+=> END
+
+~ present_evidence
+$> select_evidence()
+if selected_evidence == Evidence.Enum.FataleCloseToVictim:
+	Veronica: Detective, [i]I[/i] was the one who told you that.
+	You: [wave](Oh yea...)
+else:
+	Veronica: I don't see how that has anything to do with me.
+	You: [wave](She's probably right...)
+=> END
 
 ~ button_confrontation
 You: Saul's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
@@ -60,9 +90,6 @@ You: ([wave]She's f*cking exhausted![/wave] Let her heart rest and come back whe
 You: Yes of course, I understand what it's like, a broken heart that is. 
 => leave_femme_dialogue
 	
-
-
-
 
 
 ~ leave_femme_dialogue

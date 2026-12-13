@@ -5,8 +5,10 @@
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_mxtna"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_dooy7"]
 [ext_resource type="Resource" uid="uid://de3ygbs7o3erv" path="res://dialogue/room20.dialogue" id="5_sff3r"]
-[ext_resource type="Texture2D" uid="uid://2txxpeh7etup" path="res://sprites/world/interactable-objects/default_person.png" id="6_7dhm0"]
 [ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="6_mxtna"]
+[ext_resource type="Texture2D" uid="uid://drgbwg27fobm7" path="res://sprites/world/interactable-objects/veronica.png" id="7_mxtna"]
+[ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="8_dooy7"]
+[ext_resource type="Texture2D" uid="uid://cnxcnafdiclt5" path="res://sprites/ui/circle.png" id="9_rjhni"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -22,6 +24,9 @@ shader = ExtResource("6_mxtna")
 shader_parameter/clr = Color(1, 1, 1, 1)
 shader_parameter/type = 1
 shader_parameter/thickness = 1.0
+
+[sub_resource type="Gradient" id="Gradient_aex8v"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Room20" type="Node2D" unique_id=2083813813]
 
@@ -111,10 +116,10 @@ room_transition = 9
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
 
-[node name="Femme" type="Node2D" parent="." unique_id=1198526770]
-position = Vector2(77, 88)
+[node name="Veronica" type="Node2D" parent="." unique_id=1198526770]
+position = Vector2(79, 92)
 
-[node name="Area2D" type="Area2D" parent="Femme" unique_id=1995019778 node_paths=PackedStringArray("sprite_to_outline")]
+[node name="Area2D" type="Area2D" parent="Veronica" unique_id=1995019778 node_paths=PackedStringArray("sprite_to_outline")]
 position = Vector2(110, 21.999998)
 collision_layer = 4
 collision_mask = 0
@@ -124,12 +129,36 @@ dialogue_cue = "femme_talk"
 room_transition = 9
 sprite_to_outline = NodePath("../Sprite2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Femme/Area2D" unique_id=1551918333]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Veronica/Area2D" unique_id=1551918333]
 position = Vector2(-7.6293945e-06, 2)
 shape = SubResource("CircleShape2D_7pru3")
 
-[node name="Sprite2D" type="Sprite2D" parent="Femme" unique_id=1690127791]
+[node name="Sprite2D" type="Sprite2D" parent="Veronica" unique_id=1690127791]
+z_index = 1
 material = SubResource("ShaderMaterial_mxtna")
 position = Vector2(110, 28)
-texture = ExtResource("6_7dhm0")
+texture = ExtResource("7_mxtna")
 flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="Veronica" unique_id=652620433]
+position = Vector2(110.99999, 47)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("8_dooy7")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Veronica" unique_id=47000792]
+z_index = 3
+position = Vector2(108, 16)
+amount = 1
+texture = ExtResource("9_rjhni")
+lifetime = 50.0
+randomness = 0.46
+lifetime_randomness = 0.85
+direction = Vector2(-13.32, 0)
+gravity = Vector2(0, -10)
+initial_velocity_min = 0.3
+initial_velocity_max = 5.0
+angular_velocity_min = -56.69
+scale_amount_min = 0.01
+scale_amount_max = 0.05
+color = Color(0.46, 0.46, 0.46, 0.8)
+color_ramp = SubResource("Gradient_aex8v")

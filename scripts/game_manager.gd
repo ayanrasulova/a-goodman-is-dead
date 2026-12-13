@@ -11,6 +11,8 @@ var player : Player;
 @export var collected_evidence : Dictionary[Evidence.Enum, bool];
 @export var all_evidence: Dictionary[Evidence.Enum, Evidence];
 
+@export var suspect_states : Dictionary[GameTypes.Suspects, GameTypes.SuspectState];
+
 #for city ambiance sound
 @onready var city_ambiance_bus: int = AudioServer.get_bus_index("City Ambiance")
 @onready var city_ambiance_lowpass: AudioEffectLowPassFilter = AudioServer.get_bus_effect(city_ambiance_bus, 0)
@@ -23,6 +25,8 @@ signal evidence_collected;
 signal journal_opened;
 signal journal_closed;
 signal new_evidence_viewed;
+signal suspect_identified;
+signal suspect_cleared;
 var selecting_evidence : bool = false;
 var selecting_item : bool = false;
 
@@ -30,6 +34,8 @@ var selected_item : GameTypes.Items;
 var selected_evidence : Evidence.Enum;
 
 @onready var evidence_found_sound = %EvidenceFoundSound
+@onready var suspect_identified_sound = %SuspectIdentifiedSound
+@onready var suspect_cleared_sound = %SuspectClearedSound
 
 @onready var trash_sound = %TrashSound
 @onready var fall_out_of_dumpster_sound = %FallOutOfDumpsterSound
@@ -62,6 +68,23 @@ func start_sequence() -> void:
 	UI.blackout.hide();
 	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "short_tutorial", self);
 	pass;
+
+func met_suspect(suspect : GameTypes.Suspects) -> bool:
+	return suspect_states[suspect] != GameTypes.SuspectState.Undiscovered;
+
+func identify_suspect(suspect : GameTypes.Suspects) -> void:
+	if suspect_states[suspect] != GameTypes.SuspectState.Undiscovered: return;
+	suspect_states[suspect] = GameTypes.SuspectState.Known;
+	suspect_identified.emit();
+	suspect_identified_sound.play();
+
+func clear_suspect(suspect : GameTypes.Suspects) -> void:
+	if suspect_states[suspect] != GameTypes.SuspectState.Known: return;
+	suspect_states[suspect] = GameTypes.SuspectState.Cleared;
+	suspect_cleared.emit();
+	suspect_cleared_sound.play();
+	
+	
 
 func has_any_evidence() -> bool:
 	return not collected_evidence.is_empty();

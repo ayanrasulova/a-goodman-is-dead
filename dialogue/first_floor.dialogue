@@ -1,13 +1,18 @@
-~ stairs
+~ elevator
 Where to?
-- Outside
-	$> go_to_room_index(0)
-	=> END
 - 2nd Floor
 	$> go_to_room_index(1)
 	=> END
 - 3rd Floor
 	$> go_to_room_index(2)
+	=> END
+- Nevermind
+	=> END
+
+~ outside
+Go outside?
+- Exit
+	$> go_to_room()
 	=> END
 - Nevermind
 	=> END

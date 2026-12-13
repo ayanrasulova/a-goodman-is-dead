@@ -12,11 +12,17 @@ enum Suspects {
 		None
 	}
 
+enum SuspectState {
+	Undiscovered,
+	Known,
+	Cleared
+}
+
 const SUSPECT_NAMES : Dictionary[Suspects, String] = {
-	Suspects.Grandma: "Grandma",
-	Suspects.Fatale: "Femme Fatale",
-	Suspects.Businessman: "Mr. Business",
-	Suspects.Goon: "Goon",
+	Suspects.Grandma: "Grandma Lollipop",
+	Suspects.Fatale: "Veronica",
+	Suspects.Businessman: "Gage",
+	Suspects.Goon: "Frank",
 	Suspects.Squatter: "The Squatter",
 	Suspects.Super: "The Superintendent",
 	Suspects.Ollie: "Ollie Lollipop"	
