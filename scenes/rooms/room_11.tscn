@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://vkhrvaa3j35j" path="res://scenes/free_on_item_pickup.tscn" id="9_6hj8b"]
 [ext_resource type="Texture2D" uid="uid://dsduutejrhtot" path="res://sprites/world/interactable-objects/letter.png" id="9_ijgog"]
 [ext_resource type="Texture2D" uid="uid://b8w5n518vqo14" path="res://sprites/world/interactable-objects/squatter.png" id="10_ijgog"]
+[ext_resource type="Texture2D" uid="uid://dvdhgy0sgbubc" path="res://sprites/world/interactable-objects/jacket.png" id="11_ys70o"]
 [ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="12_rwi1m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
@@ -137,7 +138,7 @@ collision_layer = 4
 collision_mask = 0
 script = ExtResource("4_fyxi0")
 dialogue_resource = ExtResource("5_m1e0a")
-dialogue_cue = "coat_interact"
+dialogue_cue = "body_interact"
 room_transition = 4
 sprite_to_outline = NodePath("../Sprite2D")
 
@@ -199,6 +200,28 @@ texture = ExtResource("9_ijgog")
 
 [node name="FreeOnItemPickup" parent="Letter" unique_id=1424526231 instance=ExtResource("9_6hj8b")]
 item_to_look_for = 4
+
+[node name="Coat" type="Node2D" parent="." unique_id=1597183659]
+position = Vector2(-1.0799713, 89.57358)
+
+[node name="Area2D" type="Area2D" parent="Coat" unique_id=1518540489 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(151.69336, 55.183807)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_fyxi0")
+dialogue_resource = ExtResource("5_m1e0a")
+dialogue_cue = "coat_interact"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coat/Area2D" unique_id=330088018]
+position = Vector2(-2.861023e-06, 0)
+shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Coat" unique_id=936119674]
+material = SubResource("ShaderMaterial_6hj8b")
+position = Vector2(153.81999, 53.55185)
+texture = ExtResource("11_ys70o")
 
 [node name="Squatter" type="Node2D" parent="." unique_id=1081791964]
 position = Vector2(55.85179, 81.04251)

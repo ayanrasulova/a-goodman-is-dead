@@ -20,6 +20,8 @@ var player : Player;
 
 var room_locations : Dictionary[RoomPoint.RoomPoints, Vector2] = {};
 var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
+var in_room_transition : bool = false;
+
 
 signal item_collected(item : GameTypes.Items);
 signal evidence_collected;
@@ -96,7 +98,8 @@ func has_any_evidence() -> bool:
 	return not collected_evidence.is_empty();
 
 func has_any_items() -> bool:
-	return not collected_items.is_empty();
+	var collected_non_used_items : Array[Item] = get_collected_items().filter(func(item : Item): return not item.used_up)
+	return not collected_non_used_items.is_empty();
 
 func browse_evidence() -> void:
 	selecting_evidence = false;
@@ -192,11 +195,12 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 	if not room_locations.has(point):
 		error_string("No room location for point " + RoomPoint.RoomPoints.find_key(point));
 		return;
+	in_room_transition = true;
 	player.can_move = false;
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];
+	await UI.uncover_screen_transition();
 	player.can_move = true;
-	UI.uncover_screen_transition();
 	
 	#see if there's a room name to display
 	if RoomPoint.ROOM_NAMES_BY_POINT.has(point):
@@ -211,6 +215,7 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 		muffle_city_ambiance(false);
 	
 	last_room_point = point;
+	in_room_transition = false;
 
 func muffle_city_ambiance(muffled : bool) -> void:
 	var target_hz: float = 600.0 if muffled else 20500.0
