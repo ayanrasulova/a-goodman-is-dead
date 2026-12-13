@@ -37,6 +37,14 @@ Gage: Anyways, what can I do for you?
 
 ~ present_evidence
 $> select_evidence()
+if select_evidence() == Evidence.Enum.FataleCloseToVictim:
+	You: You and Veronica got divorced over Goodman. You must have really hated the guy.
+Gage: [wave] [b] OF COURSE I DID![/b][/wave][wait=1] ahem... [wait=0.5] please excuse my outburst.
+Gage: Surely you understand, this topic is a sensitive subject for me. 
+You: [color=orange][wave][i]Woah.[/i][/wave] He had a pretty good reason to kill this guy. And it sure seems like he wanted to. I should remember this.
+# PICK UP FROM HERE, WHAT HAPPENS AFTER GAGE ACTS LIKE A KILLER
+
+
 Gage: Sorry detective, but I don't see how that really relates to me.
 You: [wave](Yeah, he's probably right...)
 => END
