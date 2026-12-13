@@ -72,6 +72,7 @@ position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_aex8v")
 animation = &"walk"
 autoplay = "default"
+flip_h = true
 
 [node name="InteractionBox" type="Area2D" parent="." unique_id=2064324947]
 position = Vector2(8, 0)

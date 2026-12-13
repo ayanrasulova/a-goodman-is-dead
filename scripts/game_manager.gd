@@ -2,6 +2,7 @@ extends Node
 var player : Player;
 
 @export_category("Debug/Progress")
+@export var starting_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 @export var do_start_sequence : bool = false;
 
 @export_category("Evidence")
@@ -58,6 +59,8 @@ func _ready() -> void:
 		var rp := point as RoomPoint;
 		room_locations[rp.location_index] = rp.global_position;
 	
+	teleport_player_to_room_point(starting_room_point)
+	
 	if do_start_sequence:
 		start_sequence();
 
@@ -65,6 +68,7 @@ func start_sequence() -> void:
 	UI.blackout.show();
 	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "wake_up", self);
 	await DialogueManager.dialogue_ended
+	await UI.newspaper_show_and_hide();
 	UI.blackout.hide();
 	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "short_tutorial", self);
 	pass;

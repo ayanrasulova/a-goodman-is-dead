@@ -123,6 +123,7 @@ metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
 [node name="GameManager" type="Node" unique_id=237939849]
 script = ExtResource("1_hwd4i")
+do_start_sequence = true
 all_items = Dictionary[int, ExtResource("2_oo155")]({
 0: SubResource("Resource_iec6v"),
 1: SubResource("Resource_glms7"),

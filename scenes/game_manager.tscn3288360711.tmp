@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://bl44r7unkc6rk"]
+
+[ext_resource type="Script" uid="uid://buwboxonh4lxs" path="res://scripts/game_manager.gd" id="1_hwd4i"]
+[ext_resource type="Script" uid="uid://cg42fvh3furfu" path="res://scripts/evidence.gd" id="2_glms7"]
+[ext_resource type="Script" uid="uid://dqd8mtujwqqo3" path="res://scripts/item.gd" id="2_oo155"]
+[ext_resource type="Texture2D" uid="uid://djot3r1a0pea" path="res://sprites/ui/drawings/test4.png" id="3_eaq8r"]
+[ext_resource type="Texture2D" uid="uid://bx1tmbslwacwj" path="res://sprites/ui/drawings/test1.png" id="4_eaq8r"]
+[ext_resource type="Texture2D" uid="uid://cxsng2ex7ueba" path="res://sprites/ui/drawings/test2.png" id="5_ternb"]
+[ext_resource type="Texture2D" uid="uid://5ndaoef8w1lc" path="res://sprites/ui/drawings/test3.png" id="6_q8mjp"]
+[ext_resource type="Texture2D" uid="uid://ctau1tsj5jryj" path="res://sprites/ui/drawings/hat.png" id="7_lcbjr"]
+[ext_resource type="AudioStream" uid="uid://dkoemr3d4pcb6" path="res://sounds/evidence_found.ogg" id="8_jdad8"]
+[ext_resource type="AudioStream" uid="uid://dt3bmdodi5u4s" path="res://sounds/suspect_cleared.ogg" id="9_aonbx"]
+[ext_resource type="AudioStream" uid="uid://xn6ba8g4onk1" path="res://sounds/garbage.ogg" id="9_k4jhu"]
+[ext_resource type="AudioStream" uid="uid://c0wg5kci62qm0" path="res://sounds/falling_out_of_dumpster.ogg" id="10_frtjd"]
+[ext_resource type="AudioStream" uid="uid://dsyx5lik3fgwh" path="res://sounds/ollie_hit_with_paper.ogg" id="11_0rse5"]
+
+[sub_resource type="Resource" id="Resource_iec6v"]
+script = ExtResource("2_oo155")
+description = "this is the enum for when the player has NO ITEMS! if this text shows up in actual gameplay something has gone wrong!"
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_glms7"]
+script = ExtResource("2_oo155")
+description = "this is a button found in room wehateverj alsdkfj ;alsdkfj; lasjdf;l aksjdf;l kjas;lkdfj ;laskdjf;laskjdf;laksjdf"
+texture = ExtResource("3_eaq8r")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_q8mjp"]
+script = ExtResource("2_oo155")
+description = "This is a bullet shell found in on the floor at the scene of the crime. It's .22 LR."
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_jdad8"]
+script = ExtResource("2_oo155")
+description = "This is a coat found on the body of the murder victim. It has a hole in the back where the bullet exited the victim's body. The brand name \"MacGregor\" is etched into every button. It seems like one is missing."
+texture = ExtResource("5_ternb")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_frtjd"]
+script = ExtResource("2_oo155")
+description = "An envelope torn apart, found near the victim. Inside is a letter. The writing is really ominous... but the signature at the end is all torn up. All that's left is:
+
+\"Tonight ... finish thi....
+
+-Fr...\" "
+texture = ExtResource("6_q8mjp")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_aonbx"]
+script = ExtResource("2_oo155")
+description = "The squatter's other hat, worn on the day of the murder."
+texture = ExtResource("7_lcbjr")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_ternb"]
+script = ExtResource("2_glms7")
+evidence_string_description = "this grandma has a gun."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_oo155"]
+script = ExtResource("2_glms7")
+evidence_string_description = "this grandma knew the victim."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_udu3i"]
+script = ExtResource("2_glms7")
+associated_suspect = 1
+evidence_string_description = "this is a test evidence piece with a long description. this is a long description!"
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_j3pel"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "miscellaneous evidence 1"
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_ts7x6"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "miscellaneous evidence 2"
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_k4jhu"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "miscellaneous evidence 2"
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_0rse5"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "The victim was wearing a coat branded \"MacGregor\", with one button missing."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_cjvif"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "The victim was murdered in room 11."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_lcbjr"]
+script = ExtResource("2_glms7")
+associated_suspect = 5
+evidence_string_description = "Is very handsome."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_30v7y"]
+script = ExtResource("2_glms7")
+associated_suspect = 4
+evidence_string_description = "Moved in after the murder. Superintendent can confirm?"
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_5xtl8"]
+script = ExtResource("2_glms7")
+associated_suspect = 1
+evidence_string_description = "Very close to the victim. Knew him well. Ex-husband was jealous."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_5quit"]
+script = ExtResource("2_glms7")
+evidence_string_description = "She owns a Smith and Wesson pistol."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[node name="GameManager" type="Node" unique_id=237939849]
+script = ExtResource("1_hwd4i")
+do_start_sequence = true
+all_items = Dictionary[int, ExtResource("2_oo155")]({
+0: SubResource("Resource_iec6v"),
+1: SubResource("Resource_glms7"),
+2: SubResource("Resource_q8mjp"),
+3: SubResource("Resource_jdad8"),
+4: SubResource("Resource_frtjd"),
+5: SubResource("Resource_aonbx")
+})
+all_evidence = Dictionary[int, ExtResource("2_glms7")]({
+0: SubResource("Resource_ternb"),
+1: SubResource("Resource_oo155"),
+2: SubResource("Resource_udu3i"),
+3: SubResource("Resource_j3pel"),
+4: SubResource("Resource_ts7x6"),
+5: SubResource("Resource_k4jhu"),
+6: SubResource("Resource_0rse5"),
+7: SubResource("Resource_cjvif"),
+8: SubResource("Resource_lcbjr"),
+9: SubResource("Resource_30v7y"),
+10: SubResource("Resource_5xtl8"),
+11: SubResource("Resource_5quit")
+})
+suspect_states = Dictionary[int, int]({
+0: 0,
+1: 0,
+2: 0,
+3: 0,
+4: 0,
+5: 2,
+6: 0
+})
+
+[node name="EvidenceFoundSound" type="AudioStreamPlayer" parent="." unique_id=654000607]
+unique_name_in_owner = true
+stream = ExtResource("8_jdad8")
+
+[node name="SuspectIdentifiedSound" type="AudioStreamPlayer" parent="." unique_id=1843631829]
+unique_name_in_owner = true
+stream = ExtResource("8_jdad8")
+
+[node name="SuspectClearedSound" type="AudioStreamPlayer" parent="." unique_id=1078696545]
+unique_name_in_owner = true
+stream = ExtResource("9_aonbx")
+
+[node name="TrashSound" type="AudioStreamPlayer" parent="." unique_id=1294943245]
+unique_name_in_owner = true
+stream = ExtResource("9_k4jhu")
+
+[node name="FallOutOfDumpsterSound" type="AudioStreamPlayer" parent="." unique_id=1229673510]
+unique_name_in_owner = true
+stream = ExtResource("10_frtjd")
+
+[node name="OllieHitSound" type="AudioStreamPlayer" parent="." unique_id=1730822327]
+unique_name_in_owner = true
+stream = ExtResource("11_0rse5")
