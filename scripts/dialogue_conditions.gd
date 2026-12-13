@@ -29,8 +29,10 @@ var letter_found: bool = false
 var casings_found: bool = false
 
 # ============= ROOM 20 ==============
-var femme_name = "???"
-var femme_name_gotten: bool = false
+var affair_known: bool = false
+var met_Veronica: bool = false
+
 # ============= ROOM 21 ==============
 # ============= ROOM 30 ==============
 # ============= ROOM 31 ==============
+var knows_businessman: bool = false

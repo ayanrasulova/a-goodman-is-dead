@@ -33,6 +33,7 @@ You: Smooth words helps the brain grow, now tell me everything you know.
 $> GameManager.identify_suspect(GameTypes.Suspects.Fatale)
 Veronica: The name's Veronica. I've been living here for a couple years now. I was close to John, he's the type of neighbor you get to know well.
 Veronica: Oh John, what did you get yourself into?
+$> DialogueConditions.met_Veronica = true
 
 - How close were you
 You: How close were you two? How well did he know you?
@@ -67,8 +68,31 @@ else:
 
 ~ button_confrontation
 You: Saul's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
+Veronica: [wave] Oh my... [/wave] I have no clue how that could have gotten there.
+You: Dude... buttons don't go under beds for no reason. Last I checked you two were just friends.
+You: That's the first lesson they teach you at detective school.
+Veronica: [wave][b][i]FINE![/i][/b][/wave] We were in [b]love!
+You: We were? I just met you... and I'm saving myself for someone.
+You: (Goodness gracious. Are you [wave]STILL[/wave] thinking of him? He'll never love you!)
+Veronica: I was talking about Goodman, he and I were, [i]entangled.
+- Woah
+	You: What the heck?
+	Veronica: It's true, we loved each other, that's why I split up with Gage.
+	You: ...[i]yeesh
+	
+- Question affair 
+	You: Weren't you with Gage? 
+	Veronica: Well you're a detective, aren't you? Why do you think we split up?
+	You: Oh snap.
+Veronica: I am happy to help if you have important questions for me. But until then I'd rather not discuss this further. 
+Veronica: I hope you understand.
+You: ([wave]She's f*cking exhausted![/wave] Let her heart rest and come back when there's more information.)
+You: Yes of course, I understand what it's like, a broken heart that is. 
+=> leave_femme_dialogue
+	
+
 
 ~ leave_femme_dialogue
-You: I have to go now.
+You: I'll be going now.
 Veronica: Goodbye, [wave] detective.
 => END

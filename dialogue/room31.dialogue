@@ -6,9 +6,23 @@
 	=> END
 	
 
-~ businessman_talk
-You: Nice getup.
-Gage: I appreciate it.
-=> END
-
 # This is Businessman's room
+
+
+#NOTE: maybe a more PC version of this joke?
+~ talk_to_businessman
+Gage Rourke: [#name_override=???] Good evening, detective, the name is Gage Rourke, how are you?
+You: (What an interesting name, you've never heard a name like this before)
+You: Thank you for asking, Gay Dork, I'll admit I've seen better days.
+Gage Rourke: Did you genuinely think that's what I said my name was?
+You: Please Gay, I'm a detective, I know what I'm doing.
+Gage Rourke: I just want to be clear, my name is [wave]*gae-juh rawr-kuh*
+You: (You have made a grave mistake)
+- Apologize
+	You: Sorry, you look a lot like my friend, Gay Dork
+	Gage Rourke: I see.
+- Assert Authority
+	You: That's what I said.
+	Gage Rourke: My apologies then detective, my ears must not be working today.
+Gage Rourke: Anyways, what can I do for you?
+
