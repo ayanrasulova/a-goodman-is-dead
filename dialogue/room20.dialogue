@@ -49,8 +49,11 @@ You: [wave](Note to self, find musical talent agent... or perhaps poet)
 
 ~ present_item
 $> select_item()
-Veronica: I don't see how that has anything to do with me.
-You: [wave](She's probably right...)
+if select_item() == GameTypes.Items.Button:
+	=> button_confrontation
+else:
+	Veronica: I don't see how that has anything to do with me.
+	You: [wave](She's probably right...)
 => END
 
 ~ button_confrontation
@@ -64,12 +67,12 @@ You: (Goodness gracious. Are you [wave]STILL[/wave] thinking of him? He'll never
 Veronica: I was talking about Goodman, he and I were, [i]entangled.
 - Woah
 	You: What the heck?
-	Veronica: It's true, we loved each other, that's why I split up with Gage.
+	Veronica: It's true, we loved each other.
 	You: ...[i]yeesh
 	
 - Question affair 
 	You: Weren't you with Gage? 
-	Veronica: Well you're a detective, aren't you? Why do you think we split up?
+	Veronica: Well you're a detective, aren't you?
 	You: Oh snap.
 Veronica: I am happy to help if you have important questions for me. But until then I'd rather not discuss this further. 
 Veronica: I hope you understand.

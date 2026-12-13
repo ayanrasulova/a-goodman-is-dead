@@ -35,22 +35,42 @@ You: [wave](You have made a grave mistake.)
 Gage: Anyways, what can I do for you?
 => END
 
+
 ~ present_evidence
 $> select_evidence()
 if select_evidence() == Evidence.Enum.FataleCloseToVictim:
-	You: You and Veronica got divorced over Goodman. You must have really hated the guy.
-Gage: [wave] [b] OF COURSE I DID![/b][/wave][wait=1] ahem... [wait=0.5] please excuse my outburst.
-Gage: Surely you understand, this topic is a sensitive subject for me. 
-You: [color=orange][wave][i]Woah.[/i][/wave] He had a pretty good reason to kill this guy. And it sure seems like he wanted to. I should remember this.
-# PICK UP FROM HERE, WHAT HAPPENS AFTER GAGE ACTS LIKE A KILLER
+	You: Veronica was very close to Goodman. Did that bother you?
+	Gage: [wave] [b] OF COURSE IT DID![/b][/wave][wait=1] ahem... [wait=0.5] please excuse my outburst.
+	Gage: I'm not an idiot, I caught them one time, she must have been cheating on me for months.
+	Gage: I can't believe her, messing around with another guy [wave]ON MY DIME!
+	You: [color=orange][wave]([i]Woah.[/i][/wave] He had a pretty good reason to kill this guy. And it sure seems like he wanted to.)
+	You: [color=orange](A good reason isn't enough though, maybe I can find more info somewhere else)
+	$> GameManager.collect_evidence(Evidence.Enum.GageKnowsAffair)
+	- Leave
+		=> leave_businessman
 
-
-Gage: Sorry detective, but I don't see how that really relates to me.
-You: [wave](Yeah, he's probably right...)
-=> END
+else:
+	Gage: Sorry detective, but I don't see how that really relates to me.
+	You: [wave](Yeah, he's probably right...)
+	=> END
 
 ~ present_item
 $> select_item()
-Gage: Sorry detective, but I don't see how that really relates to me.
-You: [wave](Yeah, he's probably right...)
+if select_item() == GameTypes.Items.ExWifePhoto:
+	You: This is a photo of Veronica, the woman who lives downstairs. You two were married weren't you.
+	Gage: Well yes, we used to be. Never again though. I couldn't stand the thought. Not after everything she's done.
+	You: [color=orange][wave] (Interesting...)
+	- Present evidence
+	=> present_evidence
+	- Leave
+		=> leave_businessman
+else:
+	Gage: Sorry detective, but I don't see how that really relates to me.
+	You: [wave](Yeah, he's probably right...)
+=> END
+
+
+~ leave_businessman
+You: I gotta go, I'll see you later Gay D- [wait=0.5] uhm.. [wait=0.5]Gage Rourke.
+Gage: Likewise.
 => END
