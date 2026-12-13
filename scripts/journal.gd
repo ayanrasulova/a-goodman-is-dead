@@ -187,6 +187,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				if event.is_action_pressed("ui_accept"):
 					#select the item we're focused on
 					var focused : JournalItem = get_viewport().gui_get_focus_owner() as JournalItem;
+					if focused.associated_item.used_up: return;
 					GameManager.selected_item = GameManager.all_items.find_key(focused.associated_item);
 					if GameManager.selected_item == null:
 						push_error("Something went wrong with item selection.");

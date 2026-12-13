@@ -124,7 +124,7 @@ collision_layer = 4
 collision_mask = 0
 script = ExtResource("4_5quit")
 dialogue_resource = ExtResource("5_1qb6c")
-dialogue_cue = "businessman_talk"
+dialogue_cue = "talk_to_businessman"
 room_transition = 9
 sprite_to_outline = NodePath("../Sprite2D")
 

@@ -25,7 +25,7 @@ func _process(delta):
 func _on_focus_entered() -> void:
 	hover_sound.play();
 	panel.modulate = SELECTED_PANEL_COLOR
-	if GameManager.selecting_item: button_prompt.show();
+	if GameManager.selecting_item and not associated_item.used_up: button_prompt.show();
 	if associated_item.new:
 		var tween = create_tween();
 		tween.tween_interval(0.2);

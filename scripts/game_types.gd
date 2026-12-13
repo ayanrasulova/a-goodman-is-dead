@@ -33,5 +33,6 @@ enum Items {
 		Button,
 		BulletShell,
 		Coat,
-		Envelope
+		Envelope,
+		SquatterHat,
 	}

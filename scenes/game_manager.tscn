@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bx1tmbslwacwj" path="res://sprites/ui/drawings/test1.png" id="4_eaq8r"]
 [ext_resource type="Texture2D" uid="uid://cxsng2ex7ueba" path="res://sprites/ui/drawings/test2.png" id="5_ternb"]
 [ext_resource type="Texture2D" uid="uid://5ndaoef8w1lc" path="res://sprites/ui/drawings/test3.png" id="6_q8mjp"]
+[ext_resource type="Texture2D" uid="uid://ctau1tsj5jryj" path="res://sprites/ui/drawings/hat.png" id="7_lcbjr"]
 [ext_resource type="AudioStream" uid="uid://dkoemr3d4pcb6" path="res://sounds/evidence_found.ogg" id="8_jdad8"]
 [ext_resource type="AudioStream" uid="uid://dt3bmdodi5u4s" path="res://sounds/suspect_cleared.ogg" id="9_aonbx"]
 [ext_resource type="AudioStream" uid="uid://xn6ba8g4onk1" path="res://sounds/garbage.ogg" id="9_k4jhu"]
@@ -43,6 +44,12 @@ description = "An envelope torn apart, found near the victim. Inside is a letter
 
 -Fr...\" "
 texture = ExtResource("6_q8mjp")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_aonbx"]
+script = ExtResource("2_oo155")
+description = "The squatter's other hat, worn on the day of the murder."
+texture = ExtResource("7_lcbjr")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_ternb"]
@@ -85,7 +92,7 @@ associated_suspect = 7
 evidence_string_description = "The victim was wearing a coat branded \"MacGregor\", with one button missing."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
-[sub_resource type="Resource" id="Resource_aonbx"]
+[sub_resource type="Resource" id="Resource_cjvif"]
 script = ExtResource("2_glms7")
 associated_suspect = 7
 evidence_string_description = "The victim was murdered in room 11."
@@ -100,13 +107,18 @@ metadata/_custom_type_script = "uid://cg42fvh3furfu"
 [sub_resource type="Resource" id="Resource_30v7y"]
 script = ExtResource("2_glms7")
 associated_suspect = 4
-evidence_string_description = "Moved in after the murder. Bartender can confirm?"
+evidence_string_description = "Moved in after the murder. Superintendent can confirm?"
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
 [sub_resource type="Resource" id="Resource_5xtl8"]
 script = ExtResource("2_glms7")
 associated_suspect = 1
 evidence_string_description = "Very close to the victim. Knew him well. Ex-husband was jealous."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_5quit"]
+script = ExtResource("2_glms7")
+evidence_string_description = "She owns a Smith and Wesson pistol."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
 [node name="GameManager" type="Node" unique_id=237939849]
@@ -116,7 +128,8 @@ all_items = Dictionary[int, ExtResource("2_oo155")]({
 1: SubResource("Resource_glms7"),
 2: SubResource("Resource_q8mjp"),
 3: SubResource("Resource_jdad8"),
-4: SubResource("Resource_frtjd")
+4: SubResource("Resource_frtjd"),
+5: SubResource("Resource_aonbx")
 })
 all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 0: SubResource("Resource_ternb"),
@@ -126,10 +139,11 @@ all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 4: SubResource("Resource_ts7x6"),
 5: SubResource("Resource_k4jhu"),
 6: SubResource("Resource_0rse5"),
-7: SubResource("Resource_aonbx"),
+7: SubResource("Resource_cjvif"),
 8: SubResource("Resource_lcbjr"),
 9: SubResource("Resource_30v7y"),
-10: SubResource("Resource_5xtl8")
+10: SubResource("Resource_5xtl8"),
+11: SubResource("Resource_5quit")
 })
 suspect_states = Dictionary[int, int]({
 0: 0,

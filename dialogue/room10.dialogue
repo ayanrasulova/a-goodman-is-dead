@@ -18,10 +18,37 @@ Bartender: What'll it be today?
 You: I'd like to ask some questions.
 Bartender: Go ahead.
 ~ bartender_questions
-- Ask about crime
+- Ask about the crime
 	You: What do you know about the murder?
 	Bartender: Not much mister. Actually, I just started two days ago. I wasn't around when it happened.
+	You: [wave](Figures. I could smell the innocence on him. It's one of the tenants.)
 # TODO: INSERT OTHER QUESTIONS HERE, AS STORY PROGRESSES MORE DIALOGUE SHOULD BE AVAILABLE
+- The other guy
+	You: What about that shifty fella in the corner?
+	Bartender: Oh that's the goon.
+	You: The goon?
+	Bartender: Yeah, the goon. You ain't never seen a goon before?
+	Bartender: You know, they beat up people, follow orders, say "you got it boss", et cetera.
+	Bartender: Every business worth running is worth a couple of goons.
+	Bartender: Or at least, that's what boss says.
+	- So you're a goon?
+		You: Ah, I see. So you're a goon, too?
+		Bartender: Ah no. See, I'd have to be taller, maybe a little bigger too.
+		Bartender: Yea, and I'd have to stand in the goon corner too.
+		You: The goon corner?
+		Bartender: Well, I figure it's more of a goon cave.
+		You: I'm getting the feeling you're busting my balls here.
+		Bartender: [wave]Ehh..[/wave] yea that might be true.
+		=> END
+	- Drop this goon stuff
+		=> END
 - Leave
 	Bartender: See you next time...
 	=> END
+
+
+~ goon_talk
+### need to put an item selection in here so when the player gets cigs they can offer it to frank and learn his name/unlock his room
+You: Hey, what'd you know about...
+Frank: [#name_override=???]...
+You: Youse ain't much of a talker. I get it.

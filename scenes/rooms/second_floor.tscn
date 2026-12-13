@@ -145,7 +145,7 @@ collision_layer = 4
 collision_mask = 0
 script = ExtResource("4_kf0vw")
 dialogue_resource = ExtResource("5_36l3t")
-dialogue_cue = "door"
+dialogue_cue = "goon_door"
 room_transition = 11
 room_transitions = Array[int]([1, 2, 12])
 

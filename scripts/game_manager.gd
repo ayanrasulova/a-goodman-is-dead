@@ -83,7 +83,9 @@ func clear_suspect(suspect : GameTypes.Suspects) -> void:
 	suspect_states[suspect] = GameTypes.SuspectState.Cleared;
 	suspect_cleared.emit();
 	suspect_cleared_sound.play();
-	
+
+func is_suspect_clear(suspect : GameTypes.Suspects) -> bool:
+	return suspect_states[suspect] == GameTypes.SuspectState.Cleared;
 	
 
 func has_any_evidence() -> bool:

@@ -57,6 +57,7 @@ You: ...[wait=1][wave](Something has got to change.)
 # TODO: set a conditional so that dialogue goes straight to crime_scene_question if you re-interact? 
 ~ super_outside
 if GameManager.met_suspect(GameTypes.Suspects.Super)
+	You: Hey, mister super-in-ten-dent.
 	=> crime_scene_question
 $> GameManager.identify_suspect(GameTypes.Suspects.Super)
 You: You're the superintendent of this place. This' where the murdering happening?
@@ -97,5 +98,34 @@ You: [wave](This perpetrator of the original sin is right in front of you! Now i
 	You: This is how detectives sweat.
 	You: [wave](He can't see you vulnerable, be strong you pathetic [i]wretch!)[/i]
 	=> END
+- Present Item [if not GameManager.is_suspect_clear(GameTypes.Suspects.Squatter) and GameManager.has_any_items() /]
+	=> present_item
 - Leave
 	=> END
+
+
+~ present_item
+$> select_item()
+if selected_item == GameTypes.Items.SquatterHat:
+	Super: Ah yes, I've seen this hat before...
+	You: [wave][color=orange](I'm onto something... What connects with this?)
+	=> prove_squatter_alibi
+else:
+	Super: Uh, sorry, but I don't have anything to say on that. Apologies.
+	You: [wave](Hmm...)
+=> END
+
+~ prove_squatter_alibi
+$> select_evidence()
+if selected_evidence == Evidence.Enum.SquatterMovedInAfterCrime:
+	You: Is it true? Did the man in Room 11 move in [i]after[/i] the bullet was fired?
+	Super: Yes, it's true. The young man appeared say, 2 minutes afterwards.
+	Super: He had nothing on him, really. Seemed to be down on his luck. I can certify his innocence.
+	You: [wave](Such a heroic man.)
+	$> clear_suspect(GameTypes.Suspects.Squatter)
+	$> make_item_used_up(GameTypes.Items.SquatterHat)
+	You: [wave](Anyways, that's one more suspect cleared.)
+else:
+	You: [wave](No, wait.. that's not it. I'm trying to prove the Squatter's alibi..)
+	=> prove_squatter_alibi
+=> END

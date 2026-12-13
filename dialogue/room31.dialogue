@@ -7,22 +7,42 @@
 	
 
 # This is Businessman's room
-
-
 #NOTE: maybe a more PC version of this joke?
 ~ talk_to_businessman
-Gage Rourke: [#name_override=???] Good evening, detective, the name is Gage Rourke, how are you?
-You: (What an interesting name, you've never heard a name like this before)
+if not GameManager.met_suspect(GameTypes.Suspects.Businessman):
+	=>< businessman_intro
+else:
+	Gage: What can I do for you?
+- Present Evidence [if GameManager.has_any_evidence() /] => present_evidence
+- Present Item [if GameManager.has_any_items() /] => present_item
+- Leave => END
+
+~ businessman_intro
+$> identify_suspect(GameTypes.Suspects.Businessman)
+Gage: Good evening, detective, the name is Gage Rourke, how are you?
+You: [wave](What an interesting name, you've never heard a name like this before)
 You: Thank you for asking, Gay Dork, I'll admit I've seen better days.
-Gage Rourke: Did you genuinely think that's what I said my name was?
+Gage: Did you genuinely think that's what I said my name was?
 You: Please Gay, I'm a detective, I know what I'm doing.
-Gage Rourke: I just want to be clear, my name is [wave]*gae-juh rawr-kuh*
-You: (You have made a grave mistake)
+Gage: I just want to be clear.[wait] My name is [wave][speed=0.5]*gae-juh rawr-kuh*
+You: [wave](You have made a grave mistake.)
 - Apologize
-	You: Sorry, you look a lot like my friend, Gay Dork
-	Gage Rourke: I see.
+	You: Sorry, you look a lot like my friend, Gay Dork.
+	Gage: [wait=0.5]I see.
 - Assert Authority
 	You: That's what I said.
-	Gage Rourke: My apologies then detective, my ears must not be working today.
-Gage Rourke: Anyways, what can I do for you?
+	Gage: My apologies then detective, my ears must not be working today.
+Gage: Anyways, what can I do for you?
+=> END
 
+~ present_evidence
+$> select_evidence()
+Gage: Sorry detective, but I don't see how that really relates to me.
+You: [wave](Yeah, he's probably right...)
+=> END
+
+~ present_item
+$> select_item()
+Gage: Sorry detective, but I don't see how that really relates to me.
+You: [wave](Yeah, he's probably right...)
+=> END

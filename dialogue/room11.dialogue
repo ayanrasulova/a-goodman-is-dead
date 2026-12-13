@@ -59,11 +59,14 @@ if not GameManager.met_suspect(GameTypes.Suspects.Squatter):
 	~ squatter_questions
 	- Were you there
 		You: Where were you the night of the crime?
-		Squatter: I was looking for a place to stay for the night when I heard a scream.
+		Squatter: I was looking for a place to stay for the night when I heard a scream and blast from outside.
 		Squatter: Curiosity got the better of me, so I peeked inside and there he was.
-		Squatter: It's not my ideal living arrangements, but times are tough.
-		Squatter: If you don't believe me, you can ask the bartender across the hall.
 		$> GameManager.collect_evidence(Evidence.Enum.SquatterMovedInAfterCrime)
+		You: [wave](So he moved in after the gunshot...)
+		Squatter: It's not my ideal living arrangements, but times are tough.
+		Squatter: Look, if you don't believe me, take my other hat. I was wearing the day the guy got shot.
+		$> GameManager.collect_item(GameTypes.Items.SquatterHat)
+		Squatter: Give it to the superintendent outside. He'll remember it and clear me.
 		You: [wave](So he has an alibi...)
 		=> END
 	- Did you see stuff
@@ -87,10 +90,8 @@ if not GameManager.met_suspect(GameTypes.Suspects.Squatter):
 			=> END
 	- Nevermind
 	=> END
-- Present an item [if GameManager.has_any_items() /]
+- Present Item [if GameManager.has_any_items() /]
 	=> squatter_present_item
-- Present evidence [if GameManager.has_any_evidence() /]
-	=> squatter_present_evidence
 - Leave
 => END
 
@@ -109,14 +110,4 @@ elif selected_item == GameTypes.Items.Envelope:
 else:
 	Squatter: I don't have anything to do with that.
 	You: [wave](That's probably true...)
-=> END
-
-~ squatter_present_evidence
-$> select_evidence()
-if selected_evidence == Evidence.Enum.MiscCoatMacGregor:
-	Squatter: Yea, Goodman was wearing some fancy getup. Why's that matter to me?
-	You: [wave](He's probably right...)
-else:
-	Squatter: What's that got to do with me?
-	You: [wave](He's probably right...)
 => END

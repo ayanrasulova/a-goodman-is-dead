@@ -16,3 +16,8 @@ Go inside?
 	=> END
 - Nevermind
 	=> END
+
+
+~ goon_door
+You: The door's locked.[wait] That sucks.
+=> END
