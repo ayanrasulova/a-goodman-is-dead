@@ -103,19 +103,19 @@ position = Vector2(294, 94)
 script = ExtResource("3_ysq7o")
 location_index = 8
 
-[node name="Stairs" type="Node2D" parent="." unique_id=1187483979]
+[node name="Elevator" type="Node2D" parent="." unique_id=1187483979]
 position = Vector2(150, 91)
 
-[node name="Area2D" type="Area2D" parent="Stairs" unique_id=618315555]
+[node name="Area2D" type="Area2D" parent="Elevator" unique_id=618315555]
 position = Vector2(10.666667, 13.333334)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("4_kf0vw")
 dialogue_resource = ExtResource("5_36l3t")
-dialogue_cue = "stairs"
+dialogue_cue = "elevator"
 room_transitions = Array[int]([1, 2, 12])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs/Area2D" unique_id=54561335]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Elevator/Area2D" unique_id=54561335]
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
 

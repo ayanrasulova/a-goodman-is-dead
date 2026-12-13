@@ -1,8 +1,20 @@
 ~ leave
-- Leave?
+- Leave
 	$> go_to_room()
 	=> END
 - Nevermind
 	=> END
 	
 # This is Grandma and Ollie Lollie's room
+~ grandma_talk
+You: Hello.
+Grandma: I'm the Grandma!
+You: That you are.
+=> END
+
+~ ollie_talk
+Ollie: [#name_override=???]Hi mister!
+You: Hey kid.
+Ollie: [#portrait=hi]I'm Ollie! Ollie Lollipop!
+You: That you are.
+=> END

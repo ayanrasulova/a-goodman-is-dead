@@ -1,8 +1,5 @@
-~ stairs
+~ elevator
 Where to?
-- Outside
-	$> go_to_room_index(0)
-	=> END
 - 1st Floor
 	$> go_to_room_index(1)
 	=> END

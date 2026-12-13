@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_75xt1"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_tnou1"]
 [ext_resource type="Resource" uid="uid://dr3rklrpwa7tl" path="res://dialogue/room21.dialogue" id="5_fgqng"]
+[ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="7_lkgg3"]
+[ext_resource type="Texture2D" uid="uid://ddusx13vqho8t" path="res://sprites/world/interactable-objects/frank.png" id="8_h68ip"]
+[ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="9_7pq20"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -14,6 +17,15 @@ size = Vector2(55.5, 149)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7pru3"]
 radius = 10.429995
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o1nsq"]
+radius = 10.429995
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gagjv"]
+shader = ExtResource("7_lkgg3")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
 
 [node name="Room21" type="Node2D" unique_id=2083813813]
 
@@ -102,3 +114,31 @@ room_transition = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Area2D" unique_id=54561335]
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Frank" type="Node2D" parent="." unique_id=1960438824]
+position = Vector2(159, 84)
+
+[node name="Area2D" type="Area2D" parent="Frank" unique_id=621822441 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(7, 21.499998)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_tnou1")
+dialogue_resource = ExtResource("5_fgqng")
+dialogue_cue = "goon_talk"
+room_transition = 9
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Frank/Area2D" unique_id=1295827451]
+position = Vector2(-7.6293945e-06, 2)
+shape = SubResource("CircleShape2D_o1nsq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Frank" unique_id=988627791]
+z_index = 1
+material = SubResource("ShaderMaterial_gagjv")
+position = Vector2(8, 26.5)
+texture = ExtResource("8_h68ip")
+
+[node name="Shadow" type="Sprite2D" parent="Frank" unique_id=1582474593]
+position = Vector2(8, 46.5)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("9_7pq20")

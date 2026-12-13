@@ -9,7 +9,10 @@ enum Enum {
 	MiscTest2,
 	MiscTest3,
 	MiscCoatMacGregor,
-	MiscDiedRoom11
+	MiscDiedRoom11,
+	SuperVeryHandsome,
+	SquatterMovedInAfterCrime,
+	FataleCloseToVictim,
 }
 
 @export var associated_suspect : GameTypes.Suspects = GameTypes.Suspects.Grandma;
