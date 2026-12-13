@@ -62,6 +62,7 @@ func _ready() -> void:
 		room_locations[rp.location_index] = rp.global_position;
 	
 	teleport_player_to_room_point(starting_room_point)
+	MusicManager.play_track(&"floor1")
 	
 	if do_start_sequence:
 		start_sequence();
@@ -213,6 +214,14 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 	elif (last_room_point != RoomPoint.RoomPoints.OutsideSpawn or last_room_point != RoomPoint.RoomPoints.OutsideDoor and 
 		point == RoomPoint.RoomPoints.OutsideDoor):
 		muffle_city_ambiance(false);
+	
+	#change the music track if applicable
+	match point:
+		RoomPoint.RoomPoints.FirstFloorCenter: MusicManager.play_track(&"floor1");
+		RoomPoint.RoomPoints.Room10: MusicManager.play_track(&"barroom");
+		RoomPoint.RoomPoints.FirstFloorLeft: MusicManager.play_track(&"floor1");
+		RoomPoint.RoomPoints.SecondFloorCenter: MusicManager.play_track(&"floor2");
+		RoomPoint.RoomPoints.ThirdFloorCenter: MusicManager.play_track(&"floor3");
 	
 	last_room_point = point;
 	in_room_transition = false;
