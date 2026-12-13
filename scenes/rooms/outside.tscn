@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://c4p0kjw0rnatb" path="res://sprites/world/interactable-objects/new_super.png" id="12_te6dr"]
 [ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="13_dyt3m"]
 [ext_resource type="AudioStream" uid="uid://cafgr4656v2ql" path="res://sounds/city_ambiance.ogg" id="13_pbe43"]
+[ext_resource type="Texture2D" uid="uid://xbhf11phueie" path="res://sprites/world/interactable-objects/kids.png" id="14_jce5k"]
 [ext_resource type="AudioStream" uid="uid://cox5qgi5gu2ke" path="res://sounds/music/i_knew_a_guy.mp3" id="16_te6dr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtddq"]
@@ -63,6 +64,12 @@ shader_parameter/type = 1
 shader_parameter/thickness = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bx4o6"]
+shader = ExtResource("10_8x5y0")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fs6bd"]
 shader = ExtResource("10_8x5y0")
 shader_parameter/clr = Color(1, 1, 1, 1)
 shader_parameter/type = 1
@@ -122,9 +129,10 @@ texture = ExtResource("2_lt5my")
 texture_scale = 0.2
 
 [node name="PointLight2D3" type="PointLight2D" parent="Foreground" unique_id=1979101950]
-position = Vector2(-108.5, 0)
+position = Vector2(-127.75, -76.75)
 range_z_min = -10
 texture = ExtResource("2_lt5my")
+texture_scale = 2.05
 
 [node name="PointLight2D5" type="PointLight2D" parent="Foreground" unique_id=1381060571]
 position = Vector2(26, -36.25)
@@ -222,6 +230,33 @@ texture = ExtResource("12_te6dr")
 [node name="Sprite2D2" type="Sprite2D" parent="Super" unique_id=70265310]
 position = Vector2(-13.999999, 32.75)
 scale = Vector2(0.15, 0.12)
+texture = ExtResource("13_dyt3m")
+
+[node name="Kids" type="Node2D" parent="." unique_id=2073228966]
+position = Vector2(130, 111)
+
+[node name="Area2D" type="Area2D" parent="Kids" unique_id=1346692862 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(-13.999997, 20.999998)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_5tstl")
+dialogue_resource = ExtResource("5_v7x2m")
+dialogue_cue = "kids"
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kids/Area2D" unique_id=1548111549]
+position = Vector2(-2.861023e-06, -4.0000076)
+shape = SubResource("CircleShape2D_c5751")
+
+[node name="Sprite2D" type="Sprite2D" parent="Kids" unique_id=629403597]
+z_index = 1
+material = SubResource("ShaderMaterial_fs6bd")
+position = Vector2(-13, 20)
+texture = ExtResource("14_jce5k")
+
+[node name="Shadow" type="Sprite2D" parent="Kids" unique_id=559063745]
+position = Vector2(-13.999999, 32.75)
+scale = Vector2(0.18999995, 0.12)
 texture = ExtResource("13_dyt3m")
 
 [node name="Door" type="Node2D" parent="." unique_id=1196745216]

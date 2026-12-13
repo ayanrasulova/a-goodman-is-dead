@@ -129,3 +129,9 @@ else:
 	You: [wave](No, wait.. that's not it. I'm trying to prove the Squatter's alibi..)
 	=> prove_squatter_alibi
 => END
+
+
+~ kids
+Kids: You're ugly!
+You: Oh my God I didn't even say anything to you.
+=> END
