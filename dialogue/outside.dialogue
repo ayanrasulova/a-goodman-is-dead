@@ -38,9 +38,10 @@ You: What ever happened to basic human decency-
 ~ short_tutorial
 You: Oh ya, that's why I'm here.[wait] Better get to it.
 You: [wave][speed=0.3](Ugh...)
-You: [wave](Oh yeah. I remember, I can walk using [img width=64 height=64]res://sprites/ui/dpad.png[/img].)
-You: [wave](And I can interact with things in the world by pressing [img width=64 height=64]res://sprites/ui/select_button.png[/img].)
-You: [wave](And when I need to look at my journal of notes, I can press [img width=64 height=64]res://sprites/ui/b.png[/img].)
+You: [wave](Oh yeah. I remember, I can walk using [img width=64 height=64]res://sprites/ui/dpad.png[/img] or WSAD)
+You: [wave](And I can interact with things in the world by pressing [img width=64 height=64]res://sprites/ui/select_button.png[/img] or ENTER)
+You: [wave](And when I need to look at my journal of notes, I can press [img width=64 height=64]res://sprites/ui/b.png[/img] or ESCAPE)
+You: [wave](Something tells me I'd be able to turn the pages in my journal with [img width=64 height=64]res://sprites/ui/lb.png[/img] and [img width=64 height=64]res://sprites/ui/rb.png[/img] or Z/X)
 => END
 
 ~ dumpster
