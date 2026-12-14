@@ -57,8 +57,12 @@ if selected_evidence == Evidence.Enum.IllegalToyBusinessExists:
 		You: Did that strike a nerve Frank? What do you have to do with this?
 		Frank: I- 
 		You: You have to tell me, I gave you a cigarette, cigarette rules dictate you can't lie to me.
-		Frank: I- [wait=1] Ah crap. [wait=0.5]You got me, I make my own toys in here and sell them on street.
-		Frank: [#portrait=cute]I know I don't have a permit, but the smiles on those kids' faces just make my day. I can't help it it's my calling.
+		Frank: Cigarette rules don't control me... and neither do you.
+		You: Frank, Frank, Frank...
+		You: I get it, times are tough, you gotta make ends meet, so you turn to crime.
+		Frank: I- I don't know what you're talking about...
+		You: I 
+		Frank: [#portrait=sad]I know I don't have a permit, but the smiles on those kids' faces just make my day. I can't help it it's my calling.
 		Frank: Goodman and I were working together to expand to farther away neighborhoods.
 		Frank: We were going to have something great together!
 		$> GameManager.clear_suspect(GameTypes.Suspects.Goon)
