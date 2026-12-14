@@ -17,7 +17,7 @@ You: [wave][color=orange](MacGregor... That seems familiar..)
 => END
 
 ~ femme_talk
-if is_suspect_clear(GameTypes.Suspects.Veronica):
+if is_suspect_clear(GameTypes.Suspects.Fatale):
 	Veronica: I have nothing more to tell you, detective.
 	=> END
 if only_veronica_sus():
@@ -28,26 +28,22 @@ if only_veronica_sus():
 if not GameManager.met_suspect(GameTypes.Suspects.Fatale):
 	=> femme_intro
 else:
-	
-	- Grandma boinked Gage [if DialogueConditions.grandma_gage_relationship_known /]
-		You: I hope you're doing alright, with Gage moving on and all.
-		Veronica: What?
-		You: You know, him and Grandma Lollipop?
-		Veronica: [wave]WHAT?!
-		You: (Oh shit)
-		Veronica: [wave]I CANNOT BELIEVE HE'S WITH THAT, WITH THAT... WITH THAT... [wave]HAG!!!!
-		You: Weren't you cheating on him? 
-		Veronica: Haha uhm.... I think I have something I gotta go do...
-		=> END
-		
-	else: 
-		
-		Veronica: I have nothing more to tell you, detective.
-		- Present Item [if GameManager.has_any_items() /]
-			You: Are you sure about that?
-			=> present_item
-		- Leave
-			=> leave_femme_dialogue
+	Veronica: I have nothing more to tell you, detective.
+	- Present Item [if GameManager.has_any_items() /]
+		You: Are you sure about that?
+		=> present_item
+	- Leave
+		=> leave_femme_dialogue
+	- Grandma boinked Gage [if is_suspect_clear(GameTypes.Suspects.Grandma) /]
+	You: I hope you're doing alright, with Gage moving on and all.
+	Veronica: What?
+	You: You know, him and Grandma Lollipop?
+	Veronica: [wave]WHAT?!
+	You: (Oh shit)
+	Veronica: [wave]I CANNOT BELIEVE HE'S WITH THAT, WITH THAT... WITH THAT... [wave]HAG!!!!
+	You: Weren't you cheating on him? 
+	Veronica: Haha uhm.... I think I have something I gotta go do...
+	=> END
 ~ femme_intro
 Veronica: [#name_override=???]How do you do detective?
 You: Detective's my name and investigation is my game. I'm here to do one thing and one thing only,
