@@ -17,27 +17,20 @@ You: [wave][color=orange](MacGregor... That seems familiar..)
 => END
 
 ~ femme_talk
+if only_veronica_sus():
+	You: Veronica, you're the last suspect. Everyone else has an alibi.
+	You: I'm not sure what your motive would be, but now would be the time to speak up.
+	You: Or else, I'm going to have to contact the authorities and show them what I've found.
+	
 if not GameManager.met_suspect(GameTypes.Suspects.Fatale):
 	=> femme_intro
-else:
-	if DialogueConditions.frank_has_associate == true:
-		- Ask about toys 
-			You: Do you know anything about an illegal toy business happening in this building?
-			Veronica: Ugh...[wait=0.5] I knew that big teddy bear would crack one of these days.
-			Veronica: Frank is a natural talent at toy making, but he's aimless otherwise.
-			Veronica: I've been helping him get his work out into the public. I even introduced him to Goodman in hopes that it'd grow the business.
-			You: [color=orange][wave](I guess that means I can cross Veronica off for the same reason as Frank)
-			$> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
-			You: I see, thanks for clearing that up then. 
-			$> DialogueConditions.frank_has_associate = false # this only needs to happen once, remove after for regular dialogue
-			=> femme_talk
-	else: 
-		Veronica: I have nothing more to tell you, detective.
-		- Present Item [if GameManager.has_any_items() /]
-			You: Are you sure about that?
-			=> present_item
-		- Leave
-			=> leave_femme_dialogue
+else: 
+	Veronica: I have nothing more to tell you, detective.
+	- Present Item [if GameManager.has_any_items() /]
+		You: Are you sure about that?
+		=> present_item
+	- Leave
+		=> leave_femme_dialogue
 ~ femme_intro
 Veronica: [#name_override=???]How do you do detective?
 You: Detective's my name and investigation is my game. I'm here to do one thing and one thing only,
@@ -117,6 +110,18 @@ else:
 	You: [wave](Shoot. I'm close, but that wasn't right.)
 	You: [wave][color=orange](...What connects to the button under her bed?)
 	=> button_confrontation
+
+~ toy_confrontation
+You: Do you know anything about an illegal toy business happening in this building?
+Veronica: Ugh...[wait=0.5] I knew that big teddy bear would crack one of these days.
+Veronica: Frank is a natural talent at toy making, but he's aimless otherwise.
+Veronica: I've been helping him get his work out into the public. I even introduced him to Goodman in hopes that it'd grow the business.
+Veronica: I suppose since it's not a secret anymore, I can tell you. We were working together in his shop when the gun was fired.
+Veronica: I would have told you earlier, but I was unsure if Frank would approve of me telling you of his business.
+You: [color=orange][wave](I guess that means I can cross Veronica off for the same reason as Frank)
+$> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
+You: I see, thanks for clearing that up then. 
+=> END
 
 
 ~ leave_femme_dialogue

@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://c0wg5kci62qm0" path="res://sounds/falling_out_of_dumpster.ogg" id="10_frtjd"]
 [ext_resource type="Texture2D" uid="uid://d2obl1bjmjbqf" path="res://sprites/ui/drawings/alcohol.png" id="10_pc0jn"]
 [ext_resource type="AudioStream" uid="uid://dsyx5lik3fgwh" path="res://sounds/ollie_hit_with_paper.ogg" id="11_0rse5"]
+[ext_resource type="Texture2D" uid="uid://cujdbgy5vnjfc" path="res://sprites/ui/drawings/toy.png" id="11_c7a3q"]
 [ext_resource type="AudioStream" uid="uid://ckwomwvydw4w3" path="res://sounds/door_open_close.ogg" id="14_5xtl8"]
 [ext_resource type="AudioStream" uid="uid://cim4vr25jl8s5" path="res://sounds/elevator.ogg" id="15_cjvif"]
 
@@ -73,6 +74,12 @@ metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 script = ExtResource("2_oo155")
 description = "Your trusty flask of alcohol. This thing follows you everywhere. What kind of alcohol is inside? You're not really sure. Does it even matter? No, no it doesn't."
 texture = ExtResource("10_pc0jn")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_jrl6a"]
+script = ExtResource("2_oo155")
+description = "A toy created by none other than Frank. It's an illegal knock-off, but extremely well made. Made with love."
+texture = ExtResource("11_c7a3q")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_ternb"]
@@ -162,6 +169,12 @@ associated_suspect = 7
 evidence_string_description = "There's an illegal toy business being run by a goon."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
+[sub_resource type="Resource" id="Resource_yxe1x"]
+script = ExtResource("2_glms7")
+associated_suspect = 3
+evidence_string_description = "The brains of his toy business is a woman."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
 [node name="GameManager" type="Node" unique_id=237939849]
 script = ExtResource("1_hwd4i")
 all_items = Dictionary[int, ExtResource("2_oo155")]({
@@ -173,7 +186,8 @@ all_items = Dictionary[int, ExtResource("2_oo155")]({
 5: SubResource("Resource_aonbx"),
 6: SubResource("Resource_5xtl8"),
 7: SubResource("Resource_pc0jn"),
-8: SubResource("Resource_c7a3q")
+8: SubResource("Resource_c7a3q"),
+9: SubResource("Resource_jrl6a")
 })
 collected_items = Dictionary[int, bool]({
 8: true
@@ -193,7 +207,8 @@ all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 11: SubResource("Resource_5quit"),
 12: SubResource("Resource_b0f8w"),
 13: SubResource("Resource_bqio7"),
-14: SubResource("Resource_4vth2")
+14: SubResource("Resource_4vth2"),
+16: SubResource("Resource_yxe1x")
 })
 suspect_states = Dictionary[int, int]({
 0: 0,

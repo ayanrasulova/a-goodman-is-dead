@@ -73,7 +73,10 @@ func _ready() -> void:
 		start_game()
 	
 	DialogueManager.dialogue_ended.connect(check_if_only_veronica_isnt_clear);
-
+	DialogueManager.dialogue_ended.connect(func(_resc):
+		if not all_suspects_clear(): return;
+		
+		)
 
 func start_game() -> void:
 	get_tree().change_scene_to_packed(WORLD)
@@ -122,15 +125,21 @@ func clear_suspect(suspect : GameTypes.Suspects) -> void:
 	suspect_states[suspect] = GameTypes.SuspectState.Cleared;
 	suspect_cleared.emit();
 	suspect_cleared_sound.play();
+	
+	
 
 func is_suspect_clear(suspect : GameTypes.Suspects) -> bool:
 	return suspect_states[suspect] == GameTypes.SuspectState.Cleared;
 
-func check_if_only_veronica_isnt_clear(_res) -> void:
-	if suspect_states[GameTypes.Suspects.Fatale] != GameTypes.SuspectState.Known: return;
+func only_veronica_sus() -> bool:
+	if suspect_states[GameTypes.Suspects.Fatale] != GameTypes.SuspectState.Known: return false;
 	for k : GameTypes.Suspects in suspect_states.keys():
 		if k == GameTypes.Suspects.Fatale: continue;
-		if suspect_states[k] != GameTypes.SuspectState.Cleared: return;
+		if suspect_states[k] != GameTypes.SuspectState.Cleared: return false;
+	return true;
+
+func check_if_only_veronica_isnt_clear(_res) -> void:
+	if not only_veronica_sus(): return;
 	#true, we need to run dialogue to remind the player to check on her.
 	UI.start_dialogue_at_label("res://dialogue/misc.dialogue", "veronica_left")
 	pass;
