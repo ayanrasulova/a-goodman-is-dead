@@ -24,6 +24,7 @@ var selecting_evidence : bool = false;
 
 @onready var newspaper = $Newspaper
 @onready var advance_prompt = $Newspaper/AdvancePrompt
+@onready var final_newspaper = $FinalNewspaper
 
 
 func _ready():
@@ -92,3 +93,10 @@ func newspaper_show_and_hide() -> void:
 	while not Input.is_action_just_pressed("ui_accept"): await get_tree().process_frame;
 	newspaper.hide();
 	return;
+
+
+func show_final_newspaper() -> void:
+	var tween = create_tween();
+	tween.tween_property(final_newspaper, "modulate:a", 1, 2);
+	tween.play();
+	pass;

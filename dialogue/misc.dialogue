@@ -2,4 +2,5 @@
 You: [wave](I've cleared every single suspect...)
 You: [wave](Except.. Veronica!)
 You: [wave](I should go confront her.)
+$> gotten_veronica_hint = true
 => END

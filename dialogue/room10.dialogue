@@ -147,7 +147,8 @@ else:
 
 ~ suspects_all_crossed
 You: God damn it, that's everyone crossed off and I've still got no clue who did it...
-You: Least I have a decent enough excuse to go to the bar now. The case can wait for now.
+You: Least I have a decent enough excuse to go back to the bar now. The case can wait for now.
+$> gotten_bar_hint = true
 => END
 
 ~ culprit_reveal
@@ -172,6 +173,7 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 		=> figure_out_ollie
 - Wait a minute...
 	~ figure_out_ollie
+	$> play_suspense_track()
 	You: Say, wait a minute kid, you look pretty familiar...
 	You: Aren't you that stupid paper boy? 
 	### change to portrait with ollie's face looking up (still kid)
@@ -200,4 +202,5 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 ~ end_of_the_game
 $> UI.blackout.show()
 [#noportrait]And so, Ollie was put in handcuffs, and our detective's story came to an end...
-
+$> show_final_newspaper()
+$> MusicManager.play_track(&"floor1")

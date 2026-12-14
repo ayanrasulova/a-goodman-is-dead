@@ -12,7 +12,8 @@ const WORLD = preload("uid://n6x4r0tncpp3")
 @export var veronica_affair_revealed : bool = false;
 @export var grandma_gun_connection_done : bool = false;
 @export var knows_of_ollie : bool = false;
-
+@export var gotten_veronica_hint : bool = false;
+@export var gotten_bar_hint : bool = false;
 
 @export_category("Evidence")
 @export var all_items : Dictionary[GameTypes.Items, Item];
@@ -76,7 +77,9 @@ func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(check_if_only_veronica_isnt_clear);
 	DialogueManager.dialogue_ended.connect(func(_resc):
 		if not all_suspects_clear(): return;
-		UI.start_dialogue_at_label("res://dialogue/room10.dialogue", "suspects_all_crossed")
+		if gotten_bar_hint: return;
+		while UI.dialogue_balloon_visible: await get_tree().process_frame;
+		UI.start_dialogue_at_label("room10", "suspects_all_crossed")
 		)
 
 func start_game() -> void:
@@ -136,13 +139,17 @@ func only_veronica_sus() -> bool:
 	if suspect_states[GameTypes.Suspects.Fatale] != GameTypes.SuspectState.Known: return false;
 	for k : GameTypes.Suspects in suspect_states.keys():
 		if k == GameTypes.Suspects.Fatale: continue;
-		if suspect_states[k] != GameTypes.SuspectState.Cleared: return false;
+		if suspect_states[k] != GameTypes.SuspectState.Cleared:
+			print("suspect " + str(k) + " is " + str(suspect_states[k]));
+			return false;
 	return true;
 
 func check_if_only_veronica_isnt_clear(_res) -> void:
+	if gotten_veronica_hint: return;
 	if not only_veronica_sus(): return;
 	#true, we need to run dialogue to remind the player to check on her.
-	UI.start_dialogue_at_label("res://dialogue/misc.dialogue", "veronica_left")
+	while UI.dialogue_balloon_visible: await get_tree().process_frame;
+	UI.start_dialogue_at_label("misc", "veronica_left")
 	pass;
 
 func all_suspects_clear() -> bool:
@@ -312,3 +319,11 @@ func fall_out_of_dumpster_sound_play():
 
 func ollie_hit_sound_play():
 	ollie_hit_sound.play();
+
+func play_suspense_track():
+	MusicManager.play_track(&"reveal")
+
+
+func show_final_newspaper():
+	UI.show_final_newspaper()
+	pass;

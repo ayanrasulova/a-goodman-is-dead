@@ -7,7 +7,8 @@ var tracks := {
 	&"floor1": preload("res://sounds/music/i_knew_a_guy.mp3"),
 	&"barroom": preload("res://sounds/music/bar_room.mp3"),
 	&"floor2": preload("res://sounds/music/floor_2.mp3"),
-	&"floor3": preload("res://sounds/music/floor_3.mp3")
+	&"floor3": preload("res://sounds/music/floor_3.mp3"),
+	&"reveal": preload("res://sounds/music/reveal.mp3")
 }
 
 var players := {}

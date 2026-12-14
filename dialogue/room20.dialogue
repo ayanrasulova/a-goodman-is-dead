@@ -148,8 +148,8 @@ Veronica: Frank is a natural talent at toy making, but he's aimless otherwise.
 Veronica: I've been helping him get his work out into the public. I even introduced him to Goodman in hopes that it'd grow the business.
 Veronica: In fact, we were working together in his shop when we heard a blast coming from below us.
 Veronica: I would've told you earlier, but you have to understand I was simply keeping Frank's confidence.
-You: [color=orange][wave](I guess that means I can cross Veronica off for the same reason as Frank.)
-You: [color=orange][wave](Neither of them were there when the shot was fired...)
+You: [color=green][wave](I guess that means I can cross Veronica off for the same reason as Frank.)
+You: [color=green][wave](Neither of them were there when the shot was fired...)
 $> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
 You: I see, thanks for clearing that up then. 
 => END

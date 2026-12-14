@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/reveal.mp3-5867fbbc8c0af7fc4fc9028df0405aec.m
 
 [params]
 
-loop=true
+loop=false
 loop_offset=0
 bpm=0
 beat_count=0

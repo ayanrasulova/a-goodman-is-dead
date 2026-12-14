@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://bw7pyr4u4oqdv" path="res://scripts/cleared_suspect_indicator.gd" id="24_rleeb"]
 [ext_resource type="Texture2D" uid="uid://cevb4amw2dmel" path="res://sprites/ui/menu.png" id="26_wu1et"]
 [ext_resource type="Texture2D" uid="uid://csp8vf64g71dv" path="res://sprites/ui/select_button.png" id="27_wquew"]
+[ext_resource type="Texture2D" uid="uid://bqran5gavcsen" path="res://sprites/ui/ending.png" id="32_pawqx"]
 
 [sub_resource type="Animation" id="Animation_nt7q6"]
 length = 0.001
@@ -1044,3 +1045,10 @@ volume_db = -5.0
 [node name="JournalPageTurnSound" type="AudioStreamPlayer" parent="." unique_id=1476571162]
 unique_name_in_owner = true
 volume_db = -10.0
+
+[node name="FinalNewspaper" type="TextureRect" parent="." unique_id=770415978]
+modulate = Color(1, 1, 1, 0)
+z_index = 4005
+offset_right = 1441.0
+offset_bottom = 1090.0
+texture = ExtResource("32_pawqx")
