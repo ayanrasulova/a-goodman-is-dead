@@ -24,12 +24,12 @@ Use process of elimination to eliminate suspects from your list in order to win 
 
 Controller support is required. List the controller layout, and keyboard/mouse if also supported.
 
-| Action           | Controller | Keyboard/Mouse (optional) |
-|----------------|----------|-------------------------|
-| Movement         | D-PAD      | Arrow Keys                |
-| Interact         | A          | Enter                     |
-| Journal          | B          | Escape                    |
-| Navigate Journal | Triggers   | Pg Up/Down OR Z/X OR Arrow Keys     |
+| Action                 | Controller | Keyboard/Mouse (optional) |
+|----------------------|----------|-------------------------|
+| Movement / UI          | D-PAD      | Arrow Keys OR WSAD        |
+| Interact               | A          | Enter                     |
+| Journal                | B          | Escape                    |
+| Navigate Journal Pages | Triggers   | Pg Up/Down OR Z/X         |
 
 ## How to run the web build
 
