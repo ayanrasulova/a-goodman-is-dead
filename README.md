@@ -34,6 +34,6 @@ Controller support is required. List the controller layout, and keyboard/mouse i
 
 ## Known Issues/Bugs
 
-- If the player speaks to the Goon in his room and skips his dialogue too fast, the game may potentially lock the player from movement 
+- If the player speaks skips dialogue of NPCs too fast, the game may potentially lock the player from movement 
 
 
