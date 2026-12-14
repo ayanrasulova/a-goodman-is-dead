@@ -4,6 +4,7 @@
 resource_name = "LowPassFilter"
 
 [resource]
+bus/0/send = &"Music"
 bus/1/name = &"City Ambiance"
 bus/1/solo = false
 bus/1/mute = false

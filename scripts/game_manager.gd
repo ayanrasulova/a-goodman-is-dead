@@ -1,7 +1,12 @@
 extends Node
 var player : Player;
 
+const TITLE = preload("uid://bivy3kpbq5usq")
+const WORLD = preload("uid://n6x4r0tncpp3")
+
+
 @export_category("Debug/Progress")
+@export var start_in_game : bool = true;
 @export var starting_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 @export var do_start_sequence : bool = false;
 
@@ -50,6 +55,22 @@ func viewed_new_evidence() -> void:
 
 func _ready() -> void:
 	await get_tree().root.ready;
+	if not start_in_game:
+		#start on title screen
+		get_tree().change_scene_to_packed(TITLE);
+		return;
+	else:
+		#start in game
+		start_game()
+
+
+func start_game() -> void:
+	get_tree().change_scene_to_packed(WORLD)
+	await get_tree().process_frame  # scene gets swapped in
+	await get_tree().process_frame  # new scene's _ready has run
+	world_setup()
+
+func world_setup() -> void:
 	#get a ref to the player
 	player = get_tree().get_first_node_in_group("Player") as Player;
 	
