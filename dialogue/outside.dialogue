@@ -127,8 +127,31 @@ else:
 	=> prove_squatter_alibi
 => END
 
+### kids dialogue 
 
 ~ kids
 Kids: You're ugly!
 You: Oh my God I didn't even say anything to you.
+Kids: Sorry, old man. Mama says we ought to have better manners...
+You: (Are they all speaking at once???)
+- Tell me what you know!
+	You: Kids! Make yourselves useful! Tell me about the residents, or something...
+	Kids: What are you doing interrogating a bunch of little kids about a murder, mister? Are you sure you're a real detective?
+	You: [wave](Why are they so mean...)
+	Kids: We don't really do much besides hang out here by the dumpsters and play games...
+	Kids: Sometimes the old lady will come out and say hello, she's nice at least
+	Kids: Oh, that one big tough looking guy! He's the best!
+	You: Really? Doesn't he seem a bit scary?
+	Kids: Shut the hell up, mister!
+	Kids: I mean, no! He's always handing out toys to us.
+	You: Interesting...
+	# add evidence that we know the goon hands out toys
+	#$> GameManager.collect_evidence(Evidence.Enum.MiscDiedRoom11)
+	=> END
+- Ollie?
+	You: How come Ollie doesn't join you out here?
+	Kids: Ollie's always beating us at every game we play! We're sick of him!
+	Kids: He's cheating! All that newspaper throwing isn't fair!
+	=> END
+- Leave
 => END
