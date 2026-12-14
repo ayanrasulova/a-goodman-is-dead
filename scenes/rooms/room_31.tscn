@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="9_kesoq"]
 [ext_resource type="Texture2D" uid="uid://tctp6xw5rtgj" path="res://sprites/world/interactable-objects/picture_frame.png" id="12_pp776"]
 [ext_resource type="PackedScene" uid="uid://vkhrvaa3j35j" path="res://scenes/free_on_item_pickup.tscn" id="13_drsgv"]
+[ext_resource type="Texture2D" uid="uid://bh7jo2expcjyb" path="res://sprites/world/interactable-objects/cigarettes.png" id="13_pp776"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -74,6 +75,10 @@ texture = ExtResource("2_s1q4x")
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=648830727]
 position = Vector2(-38, 24)
+texture = ExtResource("3_tc0ak")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Background" unique_id=1551750376]
+position = Vector2(-8, 24)
 texture = ExtResource("3_tc0ak")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=372258771]
@@ -189,3 +194,27 @@ texture = ExtResource("12_pp776")
 
 [node name="FreeOnItemPickup" parent="Picture" unique_id=75843584 instance=ExtResource("13_drsgv")]
 item_to_look_for = 6
+
+[node name="Picture2" type="Node2D" parent="." unique_id=1644043426]
+position = Vector2(152, 110)
+
+[node name="Area2D" type="Area2D" parent="Picture2" unique_id=1116309862 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(0.6143799, 1.065033)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_5quit")
+dialogue_resource = ExtResource("5_1qb6c")
+dialogue_cue = "cigarettes"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Picture2/Area2D" unique_id=524123109]
+position = Vector2(-0.61438274, -0.06503296)
+shape = SubResource("CircleShape2D_10b5b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Picture2" unique_id=1156977663]
+material = SubResource("ShaderMaterial_hpj6w")
+texture = ExtResource("13_pp776")
+
+[node name="FreeOnItemPickup" parent="Picture2" unique_id=1399139180 instance=ExtResource("13_drsgv")]
+item_to_look_for = 7

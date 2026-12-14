@@ -17,13 +17,24 @@ You: [wave](Gage is in the photo... and a blonde haired woman. His wife, probabl
 You: [wave][color=orange](Could be useful...)
 => END
 
+~ cigarettes
+You: [wave](Cigarettes...)
+You: [wave](Mouthwatering... Salivating..)
+You: [wave](I'm sure [if met_suspect(GameTypes.Suspects.Businessman)]Gage[else]this guy[/if] wouldn't mind if I borrowed them. Permanently.)
+- Take them
+- Nevermind
+	You: [wave](Very funny, me. Of course I'm taking them.)
+$> collect_item(GameTypes.Items.Cigarette)
+You: [wave](Come to papa.)
+Gage: [if met_suspect(GameTypes.Suspects.Businessman)][#name_override=Gage][else][#name_override=???][/if]Ya sure I just bought those so some random jerkoff could take them off my shelf, thanks a lot man.
+You: [wave](Ah. He doesn't know about "finder's keepers". Too bad for him.)
+=> END
 
 ~ talk_to_businessman
 if not GameManager.met_suspect(GameTypes.Suspects.Businessman):
 	=>< businessman_intro
 else:
 	Gage: What can I do for you?
-- Present Evidence [if GameManager.has_any_evidence() /] => present_evidence
 - Present Item [if GameManager.has_any_items() /] => present_item
 - Leave => END
 
@@ -43,10 +54,7 @@ You: [wave](You have made a grave mistake.)
 	You: That's what I said.
 	Gage: My apologies then detective, my ears must not be working today.
 Gage: Anyways, what can I do for you?
-- Present Item
-	=> present_item
-- Leave
-	=> leave_businessman
+=> END
 
 
 
@@ -76,7 +84,7 @@ if selected_item == GameTypes.Items.ExWifePhoto:
 	Gage: I don't even know why I still had that photo up. I guess there's still some part of me that doesn't want to forget.
 	You: [color=orange][wave] (Interesting...)
 	- Present evidence
-	=> present_evidence
+		=> present_evidence
 	- Leave
 		=> leave_businessman
 else:
