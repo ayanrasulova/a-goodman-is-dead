@@ -13,6 +13,8 @@
 [ext_resource type="AudioStream" uid="uid://xn6ba8g4onk1" path="res://sounds/garbage.ogg" id="9_k4jhu"]
 [ext_resource type="AudioStream" uid="uid://c0wg5kci62qm0" path="res://sounds/falling_out_of_dumpster.ogg" id="10_frtjd"]
 [ext_resource type="AudioStream" uid="uid://dsyx5lik3fgwh" path="res://sounds/ollie_hit_with_paper.ogg" id="11_0rse5"]
+[ext_resource type="AudioStream" uid="uid://ckwomwvydw4w3" path="res://sounds/door_open_close.ogg" id="14_5xtl8"]
+[ext_resource type="AudioStream" uid="uid://cim4vr25jl8s5" path="res://sounds/elevator.ogg" id="15_cjvif"]
 
 [sub_resource type="Resource" id="Resource_iec6v"]
 script = ExtResource("2_oo155")
@@ -178,3 +180,11 @@ stream = ExtResource("10_frtjd")
 [node name="OllieHitSound" type="AudioStreamPlayer" parent="." unique_id=1730822327]
 unique_name_in_owner = true
 stream = ExtResource("11_0rse5")
+
+[node name="DoorOpenSound" type="AudioStreamPlayer" parent="." unique_id=1527357373]
+unique_name_in_owner = true
+stream = ExtResource("14_5xtl8")
+
+[node name="ElevatorSound" type="AudioStreamPlayer" parent="." unique_id=1249066897]
+unique_name_in_owner = true
+stream = ExtResource("15_cjvif")

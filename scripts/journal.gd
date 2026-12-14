@@ -101,7 +101,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not UI.dialogue_balloon_visible and not UI.journal_visible:
+	if not UI.dialogue_balloon_visible and not UI.journal_visible and not GameManager.in_room_transition:
 		if event.is_action_pressed("ui_cancel"):
 			GameManager.browse_evidence();
 			return;

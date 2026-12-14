@@ -1,7 +1,13 @@
 extends Node
 var player : Player;
 
+const TITLE = preload("uid://bivy3kpbq5usq")
+const WORLD = preload("uid://n6x4r0tncpp3")
+
+
 @export_category("Debug/Progress")
+@export var start_in_game : bool = true;
+@export var starting_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 @export var do_start_sequence : bool = false;
 
 @export_category("Evidence")
@@ -19,6 +25,8 @@ var player : Player;
 
 var room_locations : Dictionary[RoomPoint.RoomPoints, Vector2] = {};
 var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
+var in_room_transition : bool = false;
+
 
 signal item_collected(item : GameTypes.Items);
 signal evidence_collected;
@@ -41,12 +49,32 @@ var selected_evidence : Evidence.Enum;
 @onready var fall_out_of_dumpster_sound = %FallOutOfDumpsterSound
 @onready var ollie_hit_sound = %OllieHitSound
 
+@onready var door_open_sound = %DoorOpenSound
+@onready var elevator_sound = %ElevatorSound
+
+
 
 func viewed_new_evidence() -> void:
 	new_evidence_viewed.emit();
 
 func _ready() -> void:
 	await get_tree().root.ready;
+	if not start_in_game:
+		#start on title screen
+		get_tree().change_scene_to_packed(TITLE);
+		return;
+	else:
+		#start in game
+		start_game()
+
+
+func start_game() -> void:
+	get_tree().change_scene_to_packed(WORLD)
+	await get_tree().process_frame  # scene gets swapped in
+	await get_tree().process_frame  # new scene's _ready has run
+	world_setup()
+
+func world_setup() -> void:
 	#get a ref to the player
 	player = get_tree().get_first_node_in_group("Player") as Player;
 	
@@ -58,6 +86,9 @@ func _ready() -> void:
 		var rp := point as RoomPoint;
 		room_locations[rp.location_index] = rp.global_position;
 	
+	teleport_player_to_room_point(starting_room_point)
+	MusicManager.play_track(&"floor1")
+	
 	if do_start_sequence:
 		start_sequence();
 
@@ -65,6 +96,7 @@ func start_sequence() -> void:
 	UI.blackout.show();
 	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "wake_up", self);
 	await DialogueManager.dialogue_ended
+	await UI.newspaper_show_and_hide();
 	UI.blackout.hide();
 	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "short_tutorial", self);
 	pass;
@@ -92,7 +124,8 @@ func has_any_evidence() -> bool:
 	return not collected_evidence.is_empty();
 
 func has_any_items() -> bool:
-	return not collected_items.is_empty();
+	var collected_non_used_items : Array[Item] = get_collected_items().filter(func(item : Item): return not item.used_up)
+	return not collected_non_used_items.is_empty();
 
 func browse_evidence() -> void:
 	selecting_evidence = false;
@@ -188,11 +221,19 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 	if not room_locations.has(point):
 		error_string("No room location for point " + RoomPoint.RoomPoints.find_key(point));
 		return;
+	in_room_transition = true;
 	player.can_move = false;
+	
+	#play sound for transition
+	if point == RoomPoint.RoomPoints.FirstFloorCenter or point == RoomPoint.RoomPoints.SecondFloorCenter or point == RoomPoint.RoomPoints.ThirdFloorCenter:
+		elevator_sound.play();
+	else:
+		door_open_sound.play();
+	
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];
+	await UI.uncover_screen_transition();
 	player.can_move = true;
-	UI.uncover_screen_transition();
 	
 	#see if there's a room name to display
 	if RoomPoint.ROOM_NAMES_BY_POINT.has(point):
@@ -206,7 +247,16 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 		point == RoomPoint.RoomPoints.OutsideDoor):
 		muffle_city_ambiance(false);
 	
+	#change the music track if applicable
+	match point:
+		RoomPoint.RoomPoints.FirstFloorCenter: MusicManager.play_track(&"floor1");
+		RoomPoint.RoomPoints.Room10: MusicManager.play_track(&"barroom");
+		RoomPoint.RoomPoints.FirstFloorLeft: MusicManager.play_track(&"floor1");
+		RoomPoint.RoomPoints.SecondFloorCenter: MusicManager.play_track(&"floor2");
+		RoomPoint.RoomPoints.ThirdFloorCenter: MusicManager.play_track(&"floor3");
+	
 	last_room_point = point;
+	in_room_transition = false;
 
 func muffle_city_ambiance(muffled : bool) -> void:
 	var target_hz: float = 600.0 if muffled else 20500.0

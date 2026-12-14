@@ -58,6 +58,8 @@ func _get_nearest_interactable() -> Interactable:
 
 
 func _physics_process(delta: float) -> void:
+	var move_direction = Input.get_axis("move_left", "move_right");
+	
 	#audio
 	if roundi(velocity.x) != 0 and not walking_sound.playing: 
 		walking_sound.play();
@@ -69,7 +71,7 @@ func _physics_process(delta: float) -> void:
 	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: 
 		walking_sound.stop();
 		animated_sprite_2d.play("default")
-		return;
+		move_direction = 0;
 	
 	#highlight the closest interactable
 	_set_closest_interactable_outline();
@@ -80,7 +82,6 @@ func _physics_process(delta: float) -> void:
 	else: velocity.y = 0;
 	
 	#grounded movement only while dialogue not up
-	var move_direction = Input.get_axis("move_left", "move_right");
 	if UI.dialogue_balloon_visible: move_direction = 0;
 	velocity.x = move_speed * move_direction;
 	

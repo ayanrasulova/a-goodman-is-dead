@@ -29,6 +29,8 @@
 [ext_resource type="AudioStream" uid="uid://bewyip7y0yve2" path="res://sounds/journal_close.ogg" id="21_kupmu"]
 [ext_resource type="Script" uid="uid://bb7nokhm0r0u0" path="res://scripts/suspect_identified_indicator.gd" id="24_i5tog"]
 [ext_resource type="Script" uid="uid://bw7pyr4u4oqdv" path="res://scripts/cleared_suspect_indicator.gd" id="24_rleeb"]
+[ext_resource type="Texture2D" uid="uid://cevb4amw2dmel" path="res://sprites/ui/menu.png" id="26_wu1et"]
+[ext_resource type="Texture2D" uid="uid://csp8vf64g71dv" path="res://sprites/ui/select_button.png" id="27_wquew"]
 
 [sub_resource type="Animation" id="Animation_nt7q6"]
 length = 0.001
@@ -317,6 +319,43 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_vdcm2"),
 &"reveal": SubResource("Animation_6rmj2")
+}
+
+[sub_resource type="Animation" id="Animation_wquew"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.3529412)]
+}
+
+[sub_resource type="Animation" id="Animation_pawqx"]
+resource_name = "pulse"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.3529412), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3vrs6"]
+_data = {
+&"RESET": SubResource("Animation_wquew"),
+&"pulse": SubResource("Animation_pawqx")
 }
 
 [node name="UI" type="CanvasLayer" unique_id=838489983]
@@ -957,12 +996,32 @@ libraries/ = SubResource("AnimationLibrary_vsj0x")
 
 [node name="Blackout" type="ColorRect" parent="." unique_id=1766719517]
 visible = false
-z_index = 4096
+z_index = 3000
 offset_right = 1459.0
 offset_bottom = 1095.0
 size_flags_horizontal = 6
 size_flags_vertical = 6
 color = Color(0, 0, 0, 1)
+
+[node name="Newspaper" type="TextureRect" parent="." unique_id=1313675360]
+visible = false
+z_index = 4001
+offset_right = 1438.0
+offset_bottom = 1085.0
+texture = ExtResource("26_wu1et")
+
+[node name="AdvancePrompt" type="TextureRect" parent="Newspaper" unique_id=1174683969]
+modulate = Color(1, 1, 1, 0.3529412)
+layout_mode = 0
+offset_left = 1281.0
+offset_top = 928.0
+offset_right = 1431.0
+offset_bottom = 1078.0
+texture = ExtResource("27_wquew")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Newspaper/AdvancePrompt" unique_id=1986875357]
+libraries/ = SubResource("AnimationLibrary_3vrs6")
+autoplay = &"pulse"
 
 [node name="DialogueOpenSound" type="AudioStreamPlayer" parent="." unique_id=1505864275]
 unique_name_in_owner = true

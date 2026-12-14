@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/i_knew_a_guy.mp3-6e8751a7b2cfd3f4733c6acc63d6
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

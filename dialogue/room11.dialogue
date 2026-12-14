@@ -11,16 +11,22 @@
 # A shady letter from somebody that could be the potential killer, the name at the bottom is torn though, only revealing the first two letters
 # Bullet casings from the murder (specific calibre, .22 LR)
 
+
+~ body_interact
+You: That's Mr. Goodman alright.
+You: Stiff as a rock, too.
+=> END
+
 #TODO: add evidence to journal
 ~ coat_interact
 if GameManager.has_evidence(Evidence.Enum.MiscCoatMacGregor):
-	You: [wave](That's all the evidence I can glean from the body itself.)
+	You: [wave](That's all the evidence I can glean from the jacket.)
 	=> END
 else:
-	You: [wave](That's a fine coat he was wearing...)
+	You: [wave](That's a fine coat he owned...)
 	- Collect Evidence
 		$> collect_evidence(Evidence.Enum.MiscCoatMacGregor)
-		You: [wave](The brand name MacGregor is etched into every button. It seems like one is missing.)
+		You: [wave](The brand name [i]MacGregor[/i] is etched into every button. It seems like one is missing.)
 	=> END
 
 #TODO: add evidence to journal
