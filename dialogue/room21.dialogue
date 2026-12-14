@@ -71,7 +71,6 @@ if selected_evidence == Evidence.Enum.IllegalToyBusinessExists:
 		Frank: I did what I had to do, I snuck in and tore up that letter.
 		Frank: My associate told me it was the only way to save the business. She's the brains of the operation. 
 		You: [color=orange][wave](A woman in this building is tied up in all this...)
-		$> DialogueConditions.frank_has_associate = true
 		You: This was all very helpful, thank you.
 		Frank: You're,[wait=0.5] not going to shut down my toy business?
 		You: Why should I? It seems to have a positive impact on the kids.
