@@ -229,6 +229,7 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 		elevator_sound.play();
 	else:
 		door_open_sound.play();
+
 	
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];

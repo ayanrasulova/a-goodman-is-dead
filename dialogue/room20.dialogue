@@ -8,6 +8,14 @@
 	
 # This is the femme fatale's room
 
+~ button_pickup
+You: [wave](There's a button under her bed over there.)
+$> collect_item(GameTypes.Items.Button)
+You: [wave](I'm taking it.[wait] It's evidence.[wait] Or, I think it's evidence.[wait] That makes it evidence.)
+You: [wave](There's a brand inscribed on it...)
+You: [wave][color=orange](MacGregor... That seems familiar..)
+=> END
+
 ~ femme_talk
 if not GameManager.met_suspect(GameTypes.Suspects.Fatale):
 	=> femme_intro
@@ -49,7 +57,7 @@ You: [wave](Note to self, find musical talent agent... or perhaps poet)
 
 ~ present_item
 $> select_item()
-if select_item() == GameTypes.Items.Button:
+if selected_item == GameTypes.Items.Button:
 	=> button_confrontation
 else:
 	Veronica: I don't see how that has anything to do with me.
@@ -57,7 +65,7 @@ else:
 => END
 
 ~ button_confrontation
-You: Saul's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
+You: John's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
 Veronica: [wave] Oh my... [/wave] I have no clue how that could have gotten there.
 You: Dude... buttons don't go under beds for no reason. Last I checked you two were just friends.
 You: That's the first lesson they teach you at detective school.
