@@ -151,16 +151,16 @@ script = ExtResource("2_glms7")
 evidence_string_description = "She owns a Smith and Wesson pistol."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
-[sub_resource type="Resource" id="Resource_bqio7"]
-script = ExtResource("2_glms7")
-associated_suspect = 3
-evidence_string_description = "His actual name is Frank."
-metadata/_custom_type_script = "uid://cg42fvh3furfu"
-
 [sub_resource type="Resource" id="Resource_b0f8w"]
 script = ExtResource("2_glms7")
 associated_suspect = 2
 evidence_string_description = "Gage knew about an affair between Veronica and Goodman."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_bqio7"]
+script = ExtResource("2_glms7")
+associated_suspect = 3
+evidence_string_description = "His actual name is Frank."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
 [sub_resource type="Resource" id="Resource_4vth2"]
@@ -169,16 +169,16 @@ associated_suspect = 7
 evidence_string_description = "There's an illegal toy business being run by a goon."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
-[sub_resource type="Resource" id="Resource_yxe1x"]
-script = ExtResource("2_glms7")
-associated_suspect = 3
-evidence_string_description = "The brains of his toy business is a woman."
-metadata/_custom_type_script = "uid://cg42fvh3furfu"
-
 [sub_resource type="Resource" id="Resource_wcunu"]
 script = ExtResource("2_glms7")
 associated_suspect = 7
 evidence_string_description = "There's an illegal toy business being run around here."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
+[sub_resource type="Resource" id="Resource_yxe1x"]
+script = ExtResource("2_glms7")
+associated_suspect = 3
+evidence_string_description = "The brains of his toy business is a woman."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
 [node name="GameManager" type="Node" unique_id=237939849]

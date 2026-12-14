@@ -99,7 +99,7 @@ if selected_evidence == Evidence.Enum.GageKnowsAffair:
 	You: [wave](And I guess it clears Gage, too..)
 	=> END
 else:
-	if GameManager.has_evidence(GageKnowsAffair)
+	if GameManager.has_evidence(Evidence.Enum.GageKnowsAffair)
 		You: And this is... uh..
 		Grandma: ?
 		You: [wave](No, that wasn't right. Let me try again.)

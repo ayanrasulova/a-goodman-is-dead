@@ -323,7 +323,6 @@ func ollie_hit_sound_play():
 func play_suspense_track():
 	MusicManager.play_track(&"reveal")
 
-
 func show_final_newspaper():
 	UI.show_final_newspaper()
 	pass;
