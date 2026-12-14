@@ -100,6 +100,7 @@ if selected_evidence == Evidence.Enum.GageKnowsAffair:
 	You: [wave](I suppose that clears Grandma Lollipop, difficult that is to believe...)
 	$> GameManager.clear_suspect(GameTypes.Suspects.Businessman)
 	You: [wave](And I guess it clears Gage, too..)
+	$> DialogueConditions.grandma_gage_relationship_known = true
 	=> END
 else:
 	if GameManager.has_evidence(GageKnowsAffair)
