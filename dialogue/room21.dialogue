@@ -10,6 +10,9 @@
 # this is the goon's room
 ~ goon_questions
 You: What's up Frank. How you doin' ol' pal?
+if is_suspect_clear(GameTypes.Suspects.Goon):
+	Frank: [#portrait=cute]Hi buddy ol' pal!
+	=> END
 Frank: I'm not your "ol' pal" but I'm gonna let that slide since you gave me a cigarette.
 - Present item [if GameManager.has_any_items() /]
 	$> select_item()
@@ -50,6 +53,7 @@ else:
 You: That's not all. I [b]know[/b] what your business is, too.
 $> select_evidence()
 if selected_evidence == Evidence.Enum.GoonGivesToys:
+	$> make_item_used_up(GameTypes.Items.Envelope)
 	You: I ALSO heard some talk about somebody giving out toys to kids, what's up with that? That's weird.
 	You: Are you trying to keep them quiet about something? Something... illegal?
 	Frank: ...

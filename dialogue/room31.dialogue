@@ -26,7 +26,7 @@ You: [wave](I'm sure [if met_suspect(GameTypes.Suspects.Businessman)]Gage[else]t
 	You: [wave](Very funny, me. Of course I'm taking them.)
 $> collect_item(GameTypes.Items.Cigarette)
 You: [wave](Come to papa.)
-Gage: [if met_suspect(GameTypes.Suspects.Businessman)][#name_override=Gage][else][#name_override=???][/if]Ya sure I just bought those so some random jerkoff could take them off my shelf, thanks a lot man.
+Gage: [if met_suspect(GameTypes.Suspects.Businessman)][#name_override=Gage]Ya[else][#name_override=???]Ya[/if] sure I just bought those so some random jerkoff could take them off my shelf, thanks a lot man.
 You: [wave](Ah. He doesn't know about "finder's keepers". Too bad for him.)
 => END
 
