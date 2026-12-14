@@ -42,6 +42,7 @@ if selected_evidence == Evidence.Enum.GoonNameKnown:
 		Frank: As I see it, it's none of your business, you don't even know what the letter was about.
 		You: [color=orange][wave](He's hiding something, I gotta figure out what this "business" of his actually is.)
 		You: [color=orange][wave](Only then will I be able to get something out of him.)
+		You: [color=orange][wave](This detective stuff is hard. Maybe I need some fresh air.)
 		=> END
 else:
 	Frank: What's that got to with anything?
@@ -87,8 +88,8 @@ if selected_evidence == Evidence.Enum.GoonGivesToys:
 		You: This was all very helpful, thank you.
 		Frank: You're,[wait=0.5] not going to shut down my toy business?
 		You: Why should I? It seems to have a positive impact on the kids.
-		Frank: [#portrait=sad][wave]THANK YOU SO MUHUHUHUHCHHHHHHH
-		Frank: [#portrait=sad][wave]THIS BUSINESS IS EVERYTHING TO ME
+		Frank: [#portrait=sad][wave]THANK YOU SO MUHUHUHUHCHHHHHHH!
+		Frank: [#portrait=sad][wave]THIS BUSINESS IS EVERYTHING TO ME!
 		Frank: [#portrait=cute]ahem...[wait=1] Thank you for your consideration. That was very kind.
 		Frank: [#portrait=cute] Come by anytime if you ever need quality toys at a fair price!
 		=> END
