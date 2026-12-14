@@ -94,6 +94,7 @@ else:
 ~ button_confrontation
 $> select_evidence()
 if selected_evidence == Evidence.Enum.MiscCoatMacGregor:
+	$> make_item_used_up(GameTypes.Items.Button)
 	You: John's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
 	Veronica: [wave] Oh my... [/wave] I have no clue how that could have gotten there.
 	You: Dude... buttons don't go under beds for no reason. Last I checked you two were just friends.
