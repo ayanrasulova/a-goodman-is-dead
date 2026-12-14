@@ -33,6 +33,7 @@ func set_outline(value : bool) -> void:
 
 func _ready() -> void:
 	current_outline_color.a = 0.0;
+	
 
 func _process(delta: float) -> void:
 	current_outline_color.r = outline_color.r;

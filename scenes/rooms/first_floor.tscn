@@ -89,9 +89,14 @@ pivot_offset = Vector2(279.25, 144.25)
 color = Color(0.07058824, 0.047058824, 0.047058824, 1)
 
 [node name="RoomPoint2" type="Node2D" parent="." unique_id=964007329 groups=["RoomPoint"]]
-position = Vector2(160, 94)
+position = Vector2(176, 94)
 script = ExtResource("2_jtwsw")
 location_index = 2
+
+[node name="RoomPoint5" type="Node2D" parent="." unique_id=1655581382 groups=["RoomPoint"]]
+position = Vector2(145, 94)
+script = ExtResource("2_jtwsw")
+location_index = 17
 
 [node name="RoomPoint3" type="Node2D" parent="." unique_id=1086902510 groups=["RoomPoint"]]
 position = Vector2(28, 94)

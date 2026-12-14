@@ -19,7 +19,8 @@ enum RoomPoints {
 	ThirdFloorLeft,
 	ThirdFloorRight,
 	Room30,
-	Room31
+	Room31,
+	FirstFloorExitDoor
 }
 
 #const for the names of rooms that each point resides in

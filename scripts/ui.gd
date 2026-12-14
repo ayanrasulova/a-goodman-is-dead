@@ -22,6 +22,8 @@ var selecting_evidence : bool = false;
 @onready var journal_open_sound = %JournalOpenSound
 @onready var journal_close_sound = %JournalCloseSound
 
+@onready var newspaper = $Newspaper
+@onready var advance_prompt = $Newspaper/AdvancePrompt
 
 
 func _ready():
@@ -80,3 +82,13 @@ func hide_journal() -> void:
 	journal.hide_animation();
 	journal_visible = false;
 	pass;
+
+
+func newspaper_show_and_hide() -> void:
+	newspaper.show();
+	advance_prompt.hide();
+	await get_tree().create_timer(2).timeout;
+	advance_prompt.show();
+	while not Input.is_action_just_pressed("ui_accept"): await get_tree().process_frame;
+	newspaper.hide();
+	return;

@@ -31,19 +31,16 @@ You: [shake]I came here... [wait] for a reason... [wait] which was to...
 $> GameManager.ollie_hit_sound_play()
 [#noportrait]A young boy comes pedaling down the street, and promptly pelts the investigator with the day's paper.
 You: Hey what the hell!
-Boy on Bike: Read it dummy!
-# ANIMATION: Show headline of newspaper, mentioning the murder you're here to investigate
+Ollie: [#name_override=Boy on Bike]Read it dummy!
 You: What ever happened to basic human decency-
-[#noportrait]The detective reads the headline:[wait]  [b]"GOODMAN DEAD! MURDERED IN HOME!"[/b]
-You: Oh ya, that's why I'm here.[wait] Better get to it.
-# ANIMATION: return to normal view
 => END
 
 ~ short_tutorial
+You: Oh ya, that's why I'm here.[wait] Better get to it.
 You: [wave][speed=0.3](Ugh...)
-You: [wave](Oh yeah. I remember, I can walk using the DPAD.)
+You: [wave](Oh yeah. I remember, I can walk using [img width=64 height=64]res://sprites/ui/dpad.png[/img].)
 You: [wave](And I can interact with things in the world by pressing [img width=64 height=64]res://sprites/ui/select_button.png[/img].)
-You: [wave](An otherwordly voice is also telling me to ignore any placeholder assets, which seems reasonable enough.)
+You: [wave](And when I need to look at my journal of notes, I can press [img width=64 height=64]res://sprites/ui/b.png[/img].)
 => END
 
 ~ dumpster
@@ -130,17 +127,8 @@ else:
 	=> prove_squatter_alibi
 => END
 
-~ talk_to_kids
-Kid: What do you want pal? [wave]I ain't got all day!
-You: Geez aren't you a litte young to be talking like that?
-Kid: No time for formalities buster, it's a dog eat dog world out there.
-You: (This smartass thinks he knows phrases better than me)
-- Impress him
-	You: Did you know that I'm actually very smart?
-	Kid: 
-- Correct him
-	You: I don't think you're saying that phrase right.
-	Kid: What did I say about not wasting my time?
-- Nuclear option
-	You: I hate you.
-	Kid: .[wait=0.2].[wait=0.2].
+
+~ kids
+Kids: You're ugly!
+You: Oh my God I didn't even say anything to you.
+=> END

@@ -33,12 +33,12 @@ Bartender: Go ahead.
 	Bartender: Or at least, that's what boss says.
 	- So you're a goon?
 		You: Ah, I see. So you're a goon, too?
-		Bartender: Ah no. See, I'd have to be taller, maybe a little bigger too.
+		Bartender: Ah no. See, I'd have to be taller, maybe a little bigger.
 		Bartender: Yea, and I'd have to stand in the goon corner too.
 		You: The goon corner?
-		Bartender: Well, I figure it's more of a goon cave.
+		Bartender: Well, I figure it's more of a goon cave, if anything.
 		You: I'm getting the feeling you're busting my balls here.
-		Bartender: [wave]Ehh..[/wave] yea that might be true.
+		Bartender: [wave]Ehh..[/wave] that might be true.
 		=> END
 	- Drop this goon stuff
 		=> END
