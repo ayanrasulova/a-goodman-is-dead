@@ -11,6 +11,8 @@ const WORLD = preload("uid://n6x4r0tncpp3")
 @export var do_start_sequence : bool = false;
 @export var veronica_affair_revealed : bool = false;
 @export var grandma_gun_connection_done : bool = false;
+@export var knows_of_ollie : bool = false;
+
 
 @export_category("Evidence")
 @export var all_items : Dictionary[GameTypes.Items, Item];
@@ -30,6 +32,7 @@ var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 var in_room_transition : bool = false;
 signal entering_bar_room;
 signal entering_grandma_room;
+signal entering_outside;
 
 signal item_collected(item : GameTypes.Items);
 signal evidence_collected;
@@ -71,7 +74,10 @@ func _ready() -> void:
 		start_game()
 	
 	DialogueManager.dialogue_ended.connect(check_if_only_veronica_isnt_clear);
-
+	DialogueManager.dialogue_ended.connect(func(_resc):
+		if not all_suspects_clear(): return;
+		UI.start_dialogue_at_label("res://dialogue/room10.dialogue", "suspects_all_crossed")
+		)
 
 func start_game() -> void:
 	get_tree().change_scene_to_packed(WORLD)
@@ -120,15 +126,21 @@ func clear_suspect(suspect : GameTypes.Suspects) -> void:
 	suspect_states[suspect] = GameTypes.SuspectState.Cleared;
 	suspect_cleared.emit();
 	suspect_cleared_sound.play();
+	
+	
 
 func is_suspect_clear(suspect : GameTypes.Suspects) -> bool:
 	return suspect_states[suspect] == GameTypes.SuspectState.Cleared;
 
-func check_if_only_veronica_isnt_clear() -> void:
-	if suspect_states[GameTypes.Suspects.Fatale] != GameTypes.SuspectState.Known: return;
+func only_veronica_sus() -> bool:
+	if suspect_states[GameTypes.Suspects.Fatale] != GameTypes.SuspectState.Known: return false;
 	for k : GameTypes.Suspects in suspect_states.keys():
 		if k == GameTypes.Suspects.Fatale: continue;
-		if suspect_states[k] != GameTypes.SuspectState.Cleared: return;
+		if suspect_states[k] != GameTypes.SuspectState.Cleared: return false;
+	return true;
+
+func check_if_only_veronica_isnt_clear(_res) -> void:
+	if not only_veronica_sus(): return;
 	#true, we need to run dialogue to remind the player to check on her.
 	UI.start_dialogue_at_label("res://dialogue/misc.dialogue", "veronica_left")
 	pass;
@@ -249,6 +261,7 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 
 	if point == RoomPoint.RoomPoints.Room10: entering_bar_room.emit();
 	elif point == RoomPoint.RoomPoints.Room30: entering_grandma_room.emit();
+	elif point == RoomPoint.RoomPoints.OutsideDoor: entering_outside.emit();
 	
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];

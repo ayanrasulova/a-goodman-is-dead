@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bq84g7yg85sxg"]
 
+[ext_resource type="Script" uid="uid://chayvsio2jyoa" path="res://scripts/outside.gd" id="1_jce5k"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="1_lt5my"]
 [ext_resource type="Texture2D" uid="uid://bd1ph41c2opan" path="res://sprites/world/outdoors.png" id="1_uaw8k"]
 [ext_resource type="Texture2D" uid="uid://col5rdsq82ste" path="res://sprites/world/glow_test.png" id="2_lt5my"]
@@ -78,6 +79,7 @@ shader_parameter/thickness = 1.0
 radius = 10.429995
 
 [node name="Outside" type="Node2D" unique_id=1170521596]
+script = ExtResource("1_jce5k")
 
 [node name="RoomPoint" type="Node2D" parent="." unique_id=1066673807 groups=["RoomPoint"]]
 position = Vector2(48, 113)
@@ -232,12 +234,15 @@ scale = Vector2(0.15, 0.12)
 texture = ExtResource("13_dyt3m")
 
 [node name="Kids" type="Node2D" parent="." unique_id=2073228966]
+visible = false
 position = Vector2(130, 111)
 
 [node name="Area2D" type="Area2D" parent="Kids" unique_id=1346692862 node_paths=PackedStringArray("sprite_to_outline")]
 position = Vector2(-13.999997, 20.999998)
 collision_layer = 4
 collision_mask = 0
+monitoring = false
+monitorable = false
 script = ExtResource("3_5tstl")
 dialogue_resource = ExtResource("5_v7x2m")
 dialogue_cue = "kids"

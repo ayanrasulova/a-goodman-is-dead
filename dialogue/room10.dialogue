@@ -53,6 +53,9 @@ Bartender: Go ahead.
 if GameManager.is_suspect_clear(GameTypes.Suspects.Grandma):
 	Grandma: Thanks for the drink, sonny!
 	=> END
+if GameManager.is_suspect_clear(GameTypes.Suspects.Grandma):
+	Grandma: Thanks for the drink, sonny!
+	=> END
 You: Never thought I'd see an old lady in a bar...
 Grandma: Why hello there! I was hoping to drink some more... but this rascal bartender cut me off...
 - Present Item [if GameManager.has_any_items() /]
@@ -80,8 +83,11 @@ else:
 $> select_evidence()
 if selected_evidence == Evidence.Enum.GageKnowsAffair:
 	$> make_item_used_up(GameTypes.Items.Alcohol)
+	$> make_item_used_up(GameTypes.Items.Alcohol)
 	You: [i]Sophisticated[/i] men, huh? You know about the affair with Gage?
 	Grandma: Boy, do I? That was one of the best nights of my life... He sure knows how to make an old lady swoon...
+	You: I know, poor guy am I- wait, [shake]WHAT?[/shake]
+	You: You? [shake]Him? Swoon??
 	You: I know, poor guy am I- wait, [shake]WHAT?[/shake]
 	You: You? [shake]Him? Swoon??
 	Grandma: Yep! Such unfortunate timing though, we were.. quite loud. [wait="ui_accept"]I'm hoping that wasn't the last thing Mr. Goodman heard...
@@ -124,7 +130,9 @@ if has_evidence(Evidence.Enum.GoonNameKnown):
 ~ goon_present_item
 $> select_item()
 $> identify_suspect(GameTypes.Suspects.Goon)
+$> identify_suspect(GameTypes.Suspects.Goon)
 if selected_item == GameTypes.Items.Cigarette:
+	$> make_item_used_up(GameTypes.Items.Cigarette)
 	$> make_item_used_up(GameTypes.Items.Cigarette)
 	You: Here, for you.
 	Frank: [#name_override=Goon][wave]...
@@ -147,19 +155,19 @@ You: Least I have a decent enough excuse to go to the bar now. The case can wait
 ### ollie portrait will be ollie (kid version) with face shadowed
 You: Feels like forever since I've had a drink.. 
 You: We aren't counting earlier today.
-Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
+Ollie:[#name_override=???] [wave]Rough night, huh?
 - Yep, pass the bottle!
 	You: Tell me about it, kid. Is that bourbon? There's hope for this generation after all!
-	Ollie:[#portrait=bottle][#name_override=???] [wave] Yes it is, old man! What's your drink of choice?
+	Ollie:[#name_override=???] [wave] Yes it is, old man! What's your drink of choice?
 	- I'll take anything
 		You: Give me something strong enough to kill me. 
-		Ollie:[#portrait=bottle][#name_override=???] Killing? I didn't kill anyone. 
+		Ollie:[#name_override=???] Killing? I didn't kill anyone. 
 		You: Huh? I didn't say anything.
-		Ollie:[#portrait=bottleconcerned][#name_override=???] Right, sorry. Had a lot to drink tonight.
+		Ollie:[#name_override=???] Right, sorry. Had a lot to drink tonight.
 		=> figure_out_ollie
 	- Highbrow only
 		You: I won't just drink anything, alright? 80 proof and beyond only! 
-		Ollie:[#portrait=bottle][#name_override=???] [wave] You and me both...[wait=0.2] you and me...[wait=0.2]both...
+		Ollie:[#name_override=???] [wave] You and me both...[wait=0.2] you and me...[wait=0.2]both...
 		=> figure_out_ollie
 	- Something is off...
 		=> figure_out_ollie
@@ -172,7 +180,7 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 	You: Hold on now. I know I'm a shitty detective, but even I know this is wrong. Bartender, there is no way this is ethical, that is a child. 
 	Bartender: Hey man, the ID checks out. 
 	You: The ID? [wait=0.5]Hold on now, show me your ID!
-	Ollie: [#portrait=bottleconcerned]But we were having such a nice moment together...
+	Ollie:  But we were having such a nice moment together...
 	You: You're 23? And carrying around a stupid lolipop?
 	Ollie: [#portrait=oldbottle]Folks don’t take kindly to paperboys when they’re my age. It’s all "get a real job! Quit tossing paper at my face!"
 	Ollie: [#portrait=oldlolliecig]Then I realized all I had to do was carry this stupid lollipop everywhere!

@@ -33,13 +33,13 @@ if selected_evidence == Evidence.Enum.GoonNameKnown:
 	You: There was a squatter who moved in after Goodman was killed who claimed he saw someone break in and tear this up.
 	You: This letter also happens to be adressed to somone whose name starts with "Fr", see where I'm going with this?
 	Frank: Fine I get it, geez, we were business partners. Nothing illegal about that.
-	- Press him
-		You: You see how this looks,[wait=0.4] right?
+	if has_evidence(Evidence.Enum.IllegalToyBusinessExists):
+		- Press Him => present_evidence_2
+	else:
 		Frank: As I see it, it's none of your business, you don't even know what the letter was about.
-		You: [color=orange][wave](He's hiding something, I gotta figure out what this "business" of his actually is)
+		You: [color=orange][wave](He's hiding something, I gotta figure out what this "business" of his actually is.)
+		You: [color=orange][wave](Only then will I be able to get something out of him.)
 		=> END
-	- Present More Evidence
-		=> present_evidence_2
 else:
 	Frank: What's that got to with anything?
 	You: [wave](He's right...)
@@ -47,8 +47,10 @@ else:
 	=> present_evidence
 
 ~ present_evidence_2
+You: That's not all. I [b]know[/b] what your business is, too.
+$> select_evidence()
 if selected_evidence == Evidence.Enum.IllegalToyBusinessExists:
-	You: I heard some talk about somebody selling toys illegally here. Know anything about it?
+	You: I ALSO heard some talk about somebody selling toys illegally here. Know anything about it?
 	Frank: hrm...
 	You: [wave][color=orange](My detective senses *patent pending* are going off right now! Something is up with this guy)
 	- Interrogate

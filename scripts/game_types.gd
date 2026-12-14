@@ -37,5 +37,6 @@ enum Items {
 		SquatterHat,
 		ExWifePhoto,
 		Cigarette,
-		Alcohol
+		Alcohol,
+		Toy
 	}
