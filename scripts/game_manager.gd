@@ -9,6 +9,8 @@ const WORLD = preload("uid://n6x4r0tncpp3")
 @export var start_in_game : bool = true;
 @export var starting_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 @export var do_start_sequence : bool = false;
+@export var veronica_affair_revealed : bool = false;
+@export var grandma_gun_connection_done : bool = false;
 
 @export_category("Evidence")
 @export var all_items : Dictionary[GameTypes.Items, Item];
@@ -27,6 +29,7 @@ var room_locations : Dictionary[RoomPoint.RoomPoints, Vector2] = {};
 var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 var in_room_transition : bool = false;
 signal entering_bar_room;
+signal entering_grandma_room;
 
 signal item_collected(item : GameTypes.Items);
 signal evidence_collected;
@@ -66,6 +69,8 @@ func _ready() -> void:
 	else:
 		#start in game
 		start_game()
+	
+	DialogueManager.dialogue_ended.connect(check_if_only_veronica_isnt_clear);
 
 
 func start_game() -> void:
@@ -118,7 +123,20 @@ func clear_suspect(suspect : GameTypes.Suspects) -> void:
 
 func is_suspect_clear(suspect : GameTypes.Suspects) -> bool:
 	return suspect_states[suspect] == GameTypes.SuspectState.Cleared;
-	
+
+func check_if_only_veronica_isnt_clear() -> void:
+	if suspect_states[GameTypes.Suspects.Fatale] != GameTypes.SuspectState.Known: return;
+	for k : GameTypes.Suspects in suspect_states.keys():
+		if k == GameTypes.Suspects.Fatale: continue;
+		if suspect_states[k] != GameTypes.SuspectState.Cleared: return;
+	#true, we need to run dialogue to remind the player to check on her.
+	UI.start_dialogue_at_label("res://dialogue/misc.dialogue", "veronica_left")
+	pass;
+
+func all_suspects_clear() -> bool:
+	for value : GameTypes.SuspectState in suspect_states.values():
+		if value != GameTypes.SuspectState.Cleared: return false;
+	return true;
 
 func has_any_evidence() -> bool:
 	return not collected_evidence.is_empty();
@@ -230,6 +248,7 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 		door_open_sound.play();
 
 	if point == RoomPoint.RoomPoints.Room10: entering_bar_room.emit();
+	elif point == RoomPoint.RoomPoints.Room30: entering_grandma_room.emit();
 	
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];

@@ -6,6 +6,10 @@ extends Node2D
 @onready var ollie = $Ollie
 @onready var ollie_area_2d = $Ollie/Area2D
 
+@onready var grandma = $Grandma
+@onready var grandma_area_2d = $Grandma/Area2D
+
+
 
 func _ready():
 	GameManager.entering_bar_room.connect(func():
@@ -16,4 +20,8 @@ func _ready():
 		#condition for ollie appearing in the bar
 		
 		#condition for gma appearing in the bar
+		if GameManager.has_evidence(Evidence.Enum.GageKnowsAffair) and GameManager.veronica_affair_revealed and GameManager.grandma_gun_connection_done:
+			grandma.show();
+			grandma_area_2d.monitorable = true;
+			grandma_area_2d.monitoring = true;
 		)

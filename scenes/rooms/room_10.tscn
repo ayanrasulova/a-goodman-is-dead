@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://ddusx13vqho8t" path="res://sprites/world/interactable-objects/frank.png" id="9_s6yr0"]
 [ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="10_x4b77"]
 [ext_resource type="Texture2D" uid="uid://d2hguvnqgo5nv" path="res://sprites/world/interactable-objects/ollie.png" id="11_s6yr0"]
+[ext_resource type="Texture2D" uid="uid://c7bnyvw3ql6po" path="res://sprites/world/interactable-objects/grandmabar.png" id="12_x4b77"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -211,6 +212,37 @@ texture = ExtResource("11_s6yr0")
 flip_h = true
 
 [node name="Shadow" type="Sprite2D" parent="Ollie" unique_id=1680163024]
+position = Vector2(8, 46.5)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("10_x4b77")
+
+[node name="Grandma" type="Node2D" parent="." unique_id=864132976]
+position = Vector2(143.97282, 93.00217)
+
+[node name="Area2D" type="Area2D" parent="Grandma" unique_id=487043610 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(7, 21.499998)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("4_d568n")
+dialogue_resource = ExtResource("5_v04yf")
+dialogue_cue = "speak_to_grandma_in_bar"
+room_transition = 9
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grandma/Area2D" unique_id=1199768691]
+position = Vector2(-7.6293945e-06, 2)
+shape = SubResource("CircleShape2D_ykmci")
+
+[node name="Sprite2D" type="Sprite2D" parent="Grandma" unique_id=331765404]
+z_index = 1
+material = SubResource("ShaderMaterial_x4b77")
+position = Vector2(11.988113, 25.494232)
+texture = ExtResource("12_x4b77")
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="Grandma" unique_id=568159147]
 position = Vector2(8, 46.5)
 scale = Vector2(0.15, 0.12)
 texture = ExtResource("10_x4b77")

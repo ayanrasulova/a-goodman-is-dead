@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://eirdhi6aqjdj"]
 
 [ext_resource type="Texture2D" uid="uid://db7jmffocmtxp" path="res://sprites/world/rooms/grandmaroomfull.png" id="1_8l06u"]
+[ext_resource type="Script" uid="uid://dfuvsrh0u77ch" path="res://scripts/room_30.gd" id="1_g0oh3"]
 [ext_resource type="Texture2D" uid="uid://m48klnefdbhd" path="res://sprites/world/flood_light.png" id="2_60kai"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_ehxrw"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_o2evc"]
@@ -35,6 +36,7 @@ shader_parameter/type = 1
 shader_parameter/thickness = 1.0
 
 [node name="Room30" type="Node2D" unique_id=2083813813]
+script = ExtResource("1_g0oh3")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1196441373]
 position = Vector2(160, 96)
