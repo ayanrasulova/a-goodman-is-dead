@@ -145,8 +145,7 @@ You: (Are they all speaking at once???)
 	Kids: Shut the hell up, mister!
 	Kids: I mean, no! He's always handing out toys to us.
 	You: Interesting...
-	# add evidence that we know the goon hands out toys
-	#$> GameManager.collect_evidence(Evidence.Enum.MiscDiedRoom11)
+	$> GameManager.collect_evidence(Evidence.Enum.GoonGivesToys)
 	=> END
 - Ollie?
 	You: How come Ollie doesn't join you out here?
