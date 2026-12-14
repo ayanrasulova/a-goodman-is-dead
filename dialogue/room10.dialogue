@@ -156,19 +156,19 @@ You: Least I have a decent enough excuse to go to the bar now. The case can wait
 ### ollie portrait will be ollie (kid version) with face shadowed
 You: Feels like forever since I've had a drink.. 
 You: We aren't counting earlier today.
-Ollie:[#name_override=???] [wave]Rough night, huh?
+Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 - Yep, pass the bottle!
 	You: Tell me about it, kid. Is that bourbon? There's hope for this generation after all!
-	Ollie:[#name_override=???] [wave] Yes it is, old man! What's your drink of choice?
+	Ollie:[#portrait=bottle][#name_override=???] [wave] Yes it is, old man! What's your drink of choice?
 	- I'll take anything
 		You: Give me something strong enough to kill me. 
-		Ollie:[#name_override=???] Killing? I didn't kill anyone. 
+		Ollie:[#portrait=bottle][#name_override=???] Killing? I didn't kill anyone. 
 		You: Huh? I didn't say anything.
-		Ollie:[#name_override=???] Right, sorry. Had a lot to drink tonight.
+		Ollie:[#portrait=bottleconcerned][#name_override=???] Right, sorry. Had a lot to drink tonight.
 		=> figure_out_ollie
 	- Highbrow only
 		You: I won't just drink anything, alright? 80 proof and beyond only! 
-		Ollie:[#name_override=???] [wave] You and me both...[wait=0.2] you and me...[wait=0.2]both...
+		Ollie:[#portrait=bottle][#name_override=???] [wave] You and me both...[wait=0.2] you and me...[wait=0.2]both...
 		=> figure_out_ollie
 	- Something is off...
 		=> figure_out_ollie
@@ -177,24 +177,24 @@ Ollie:[#name_override=???] [wave]Rough night, huh?
 	You: Say, wait a minute kid, you look pretty familiar...
 	You: Aren't you that stupid paper boy? 
 	### change to portrait with ollie's face looking up (still kid)
-	Ollie: The name is Ollie, asshole.
+	Ollie:[#portrait=bottle]The name is Ollie, asshole.
 	You: Hold on now. I know I'm a shitty detective, but even I know this is wrong. Bartender, there is no way this is ethical, that is a child. 
 	Bartender: Hey man, the ID checks out. 
 	You: The ID? [wait=0.5]Hold on now, show me your ID!
-	Ollie: But we were having such a nice moment together...
+	Ollie:[#portrait=bottleconcerned]But we were having such a nice moment together...
 	You: You're 23? And carrying around a stupid lolipop?
-	Ollie: Folks don’t take kindly to paperboys when they’re my age. It’s all "get a real job! Quit tossing paper at my face!"
-	Ollie: Then I realized all I had to do was carry this stupid lollipop everywhere!
-	Ollie: It’s politics, old man. Read a book.
+	Ollie:[#portrait=oldbottle]Folks don’t take kindly to paperboys when they’re my age. It’s all "get a real job! Quit tossing paper at my face!"
+	Ollie:[#portrait=oldjoy]Then I realized all I had to do was carry this stupid lollipop everywhere!
+	Ollie:[#portrait=oldbottlecig]It’s politics, old man. Read a book.
 	You: Hold on, so you're not a kid, and you're the only one not on my suspects list... it has to be you!
 	### changes portrait to older ollie
-	Ollie: [#portrait=oldscowl]Alright, alright, I don't care anymore! God, if I admit it, will you just be quiet?
+	Ollie:[#portrait=oldscowl]Alright, alright, I don't care anymore! God, if I admit it, will you just be quiet?
 	You: (Yeesh, did he always look that bad?)
 	You: (Wait, hold on, I was actually right? I've gotta drink more often...)
 	You: Why did you do it?
-	Ollie: [#portrait=oldhmm]What other reason do folks have to buy a newspaper? My sales have been booming, mister! I've gotta do this sort of thing more often!
+	Ollie:[#portrait=oldhmm]What other reason do folks have to buy a newspaper? My sales have been booming, mister! I've gotta do this sort of thing more often!
 	You: You've gotta what?
-	Ollie: I mean, uh, no... killing isn't good...
+	Ollie:[#portrait=oldinnocent]I mean, uh, no... killing isn't good...
 	You: There's no talking yourself out of this, kid, I mean... Adult?
 	You: Anyways, I'm taking you in. Pour me one last shot, though. 
 	=> end_of_the_game
