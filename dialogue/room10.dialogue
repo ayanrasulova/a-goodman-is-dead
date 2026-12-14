@@ -211,7 +211,7 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 		- How'd you do it [if DialogueConditions.asked_method == false /]
 			You: God damn, how'd you even manage to hide your tracks? 
 			Ollie: [#portrait=oldbottlecig]It was easy, old man. Real easy.
-			Ollie: [#portrait=oldinnocentv2] Granny was out "sleeping," so I took the oppurtunity to pay Mr. Goodman a visit.
+			Ollie: [#portrait=oldbottle] Granny was out "sleeping," so I took the oppurtunity to pay Mr. Goodman a visit.
 			You: And you murdered him??
 			Ollie: [#portrait=oldinnocentv2] Did I go too far... Now that you mention it, saying it outloud makes it sound a bit wrong.
 			$> DialogueConditions.asked_method = true
@@ -220,7 +220,7 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 			You: Say, is that your actual grandma? 
 			Ollie:[#portrait=oldbottle] Of course! She's the sweetest. 
 			You: How did she not know you weren't a kid?
-			Ollie:[#portrait=oldbottle] I think she was just happy I was finally selling some papers...
+			Ollie:[#portrait=oldinnocentv2] I think she was just happy I was finally selling some papers...
 			$> DialogueConditions.asked_grandma = true
 			=> questioning_ollie
 	else:
