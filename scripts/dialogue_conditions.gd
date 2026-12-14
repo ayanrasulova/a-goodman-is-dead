@@ -33,6 +33,7 @@ var affair_known: bool = false
 var met_Veronica: bool = false
 
 # ============= ROOM 21 ==============
+var frank_has_associate: bool = false
 # ============= ROOM 30 ==============
 # ============= ROOM 31 ==============
 var knows_businessman: bool = false
