@@ -56,12 +56,13 @@ if selected_evidence == Evidence.Enum.GrandmaHasGun:
 		You: [wave](I should see if I can clear the other suspects before putting a finger on her..)
 		$> grandma_gun_connection_done = true
 		=> END
+elif exit_early == true:
+	You: Nevermind...
 else:
 	You: And this is... uh..
 	Grandma: ?
 	You: [wave](No, that wasn't right. Let me try again.)
-	=> present_evidence_for_bullet_case
-
+=> END
 
 ~ grandma_intro
 

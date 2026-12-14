@@ -71,10 +71,12 @@ if selected_evidence == Evidence.Enum.FataleCloseToVictim:
 	$> GameManager.collect_evidence(Evidence.Enum.GageKnowsAffair)
 	- Leave
 		=> leave_businessman
+elif exit_early == true:
+	You: Nevermind...
 else:
 	Gage: Sorry detective, but I don't see how that really relates to me.
 	You: [wave](Yeah, he's probably right...)
-	=> END
+=> END
 
 ~ present_item
 $> select_item()

@@ -125,6 +125,8 @@ if selected_evidence == Evidence.Enum.SquatterMovedInAfterCrime:
 	$> clear_suspect(GameTypes.Suspects.Squatter)
 	$> make_item_used_up(GameTypes.Items.SquatterHat)
 	You: [wave](Anyways, that's one more suspect cleared.)
+elif exit_early == true:
+	You: Nevermind...
 else:
 	You: [wave](No, wait.. that's not it. I'm trying to prove the Squatter's alibi..)
 	=> prove_squatter_alibi

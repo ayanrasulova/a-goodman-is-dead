@@ -135,12 +135,13 @@ if selected_evidence == Evidence.Enum.MiscCoatMacGregor:
 	You: Yes of course, I understand what it's like.[wait="ui_accept"] A broken heart, that is. 
 	$> veronica_affair_revealed = true
 	=> leave_femme_dialogue
+elif exit_early == true:
+	You: Nevermind...
 else:
 	Veronica: Detective, that makes absolutely no sense whatsoever.
 	You: [wave](Shoot. I'm close, but that wasn't right.)
 	You: [wave][color=orange](...What connects to the button under her bed?)
-	=> button_confrontation
-
+=> END
 
 ~ leave_femme_dialogue
 You: I'll be going now.
