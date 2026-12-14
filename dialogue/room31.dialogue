@@ -60,17 +60,16 @@ Gage: Anyways, what can I do for you?
 
 ~ present_evidence
 $> select_evidence()
-if selected_item == Evidence.Enum.FataleCloseToVictim:
+if selected_evidence == Evidence.Enum.FataleCloseToVictim:
 	You: Veronica was very close to Goodman. Did that bother you?
 	Gage: [wave] [b] OF COURSE IT DID![/b][/wave][wait=1] ahem... [wait=0.5] please excuse my outburst.
 	Gage: I'm not an idiot, I caught them one time, she must have been cheating on me for months.
-	Gage: I can't believe her, messing around with another guy [wave]ON MY DIME!
+	Gage: I can't believe her, messing around with another guy [shake]ON MY DIME!
 	You: [color=orange][wave]([i]Woah.[/i][/wave] He had a pretty good reason to kill this guy. And it sure seems like he wanted to.)
 	You: [color=orange](A good reason isn't enough though, maybe I can find more info somewhere else)
 	$> GameManager.collect_evidence(Evidence.Enum.GageKnowsAffair)
 	- Leave
 		=> leave_businessman
-
 else:
 	Gage: Sorry detective, but I don't see how that really relates to me.
 	You: [wave](Yeah, he's probably right...)

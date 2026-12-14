@@ -51,7 +51,7 @@ Bartender: Go ahead.
 ### put condition for when once you get (murder weapon = gun) and (affair information), she appears in the bar 
 ~ speak_to_grandma_in_bar
 You: Never thought I'd see an old lady in a bar...
-Grandma: Why hello there! I was hoping to drink some more beer but the bartender cut me off...
+Grandma: Why hello there! I was hoping to drink some more... but this rascal bartender cut me off...
 - Present Item [if GameManager.has_any_items() /]
 	=> present_item
 - Leave
@@ -59,15 +59,15 @@ Grandma: Why hello there! I was hoping to drink some more beer but the bartender
 
 ~ present_item
 $> select_item()
-if selected_item == GameTypes.Items.Beer:
-	You: Here, Ma'am, a beer on me. 
-	Grandma: Sonny, you are too kind! It's been a while since I've had a gentleman buy me a drink...
+if selected_item == GameTypes.Items.Alcohol:
+	You: Here, ma'am.
+	Grandma: Sonny, you are too kind! It's been a while since I've had a gentleman offer me a drink...
 	You: I didn't mean it like that...
-	Grandma: Ah, only joking with you, sonny. Besides, I like my men more... sophisticated...
+	Grandma: Ah, only joking with you, sonny. Besides, I like my men more... [i]sophisticated[/i]...
 	Grandma: Oh dear, my liver doesn't work like it used to... I'm starting to feel it already...
 	You: [wave](I can probably get her to spill some information now... is this unethical?)
-	You: [wave][color=orange](I feel like I'm onto something here. What does this connect to...)
-	###=> present_evidence_for_affair
+	You: [wave][color=orange](She said she likes sophisticated men... What evidence can I present her?)
+	=> present_evidence_for_affair
 else:
 	Grandma: Why sonny, I don't see how that relates to me at all.
 	You: [wave](She's probably right...)
@@ -77,17 +77,21 @@ else:
 $> select_evidence()
 if selected_evidence == Evidence.Enum.GageKnowsAffair:
 	$> make_item_used_up(GameTypes.Items.Beer)
-	You: Sophisticated men, huh? You know about the affair with Gage?
+	You: [i]Sophisticated[/i] men, huh? You know about the affair with Gage?
 	Grandma: Boy, do I? That was one of the best nights of my life... He sure knows how to make an old lady swoon...
 	You: I know, poor guy am I- wait, what?
 	You: You? Him? Swoon??
-	Grandma: Yep! Such unfortunate timing though, we were quite loud so I'm hoping that wasn't the last thing Mr. Goodman heard...
-	You: So that was the night of the murder... I guess that clears those two. 
+	Grandma: Yep! Such unfortunate timing though, we were.. quite loud. [wait="ui_accept"]I'm hoping that wasn't the last thing Mr. Goodman heard...
+	You: Oh.. So that was the night of the murder, I suppose.
+	Grandma: Well, yes it was.
+	You: [wave](So they were "together" at the same time while the murder happened...)
 	$> GameManager.clear_suspect(GameTypes.Suspects.Grandma)
+	You: [wave](I suppose that clears Grandma Lollipop, difficult that is to believe...)
 	$> GameManager.clear_suspect(GameTypes.Suspects.Businessman)
+	You: [wave](And I guess it clears Gage, too..)
 	=> END
 else:
-	elif GameManager.has_evidence(GageKnowsAffair)
+	if GameManager.has_evidence(GageKnowsAffair)
 		You: And this is... uh..
 		Grandma: ?
 		You: [wave](No, that wasn't right. Let me try again.)
@@ -98,13 +102,38 @@ else:
 		You: [wave](I'm probably missing something.)
 		=> END
 
-~ goon_talk
-### need to put an item selection in here so when the player gets cigs they can offer it to frank and learn his name/unlock his room
-You: Hey, what'd you know about...
-Frank: [#name_override=???]...
-You: Youse ain't much of a talker. I get it.
+# convo to be had until you provide cigarrette
+~ goon_needs_cig
+if has_evidence(Evidence.Enum.GoonNameKnown):
+	Frank: Look bub, I'm gonna finish this cig. If you still wanna talk, gimme a knock upstairs. [color=orange]Room 21[/color].
+	=> END
+- Present Item [if GameManager.has_any_items() /]
+	=> goon_present_item
+- Talk
+	$> identify_suspect(GameTypes.Suspects.Goon)
+	You: Could I ask you some questions?
+	Frank: [#name_override=Goon]My head is [wave]killing[/wave] me. I need a smoke before I'm talking to anybody.
+	You: It'll only be a mome-
+	Frank: [#name_override=Goon][b][shake]I SAID WHAT I SAID!
+	You: Yikes...
+=> END
 
-### end scene dialogue
+~ goon_present_item
+$> select_item()
+if selected_item == GameTypes.Items.Cigarette:
+	$> make_item_used_up(GameTypes.Items.Alcohol)
+	$> identify_suspect(GameTypes.Suspects.Goon)
+	You: Here, for you.
+	Frank: [#name_override=Goon][wave]...
+	Frank: [#name_override=Goon]You have no clue how bad I needed that.
+	Frank: You ain't all bad, gumshoe.[wait] Name's Frank.
+	$> GameManager.collect_evidence(Evidence.Enum.GoonNameKnown)
+	You: [color=orange]([wave]Hmmmmm[/wave], that felt important.) 
+	Frank: Look bub, I'm gonna finish this cig. If you still wanna talk, gimme a knock upstairs. [color=orange]Room 21[/color].
+else:
+	Frank: [#name_override=Goon][wave]...
+	You: [wave](He doesn't seem very interested.)
+=> END
 
 ~ suspects_all_crossed
 You: God damn it, that's everyone crossed off and I've still got no clue who did it...
