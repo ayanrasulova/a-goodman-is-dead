@@ -3,11 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://ctbpnpp71vkb8" path="res://sprites/world/rooms/businessroombase.png" id="1_1qb6c"]
 [ext_resource type="Texture2D" uid="uid://m48klnefdbhd" path="res://sprites/world/flood_light.png" id="2_s1q4x"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_ktd5t"]
+[ext_resource type="Texture2D" uid="uid://cnvuho6ci1ys8" path="res://sprites/world/interactable-objects/drawer.png" id="3_tc0ak"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_5quit"]
+[ext_resource type="Texture2D" uid="uid://bxe83mo2vmfan" path="res://sprites/world/interactable-objects/redbed.png" id="4_sdn6j"]
 [ext_resource type="Resource" uid="uid://b6p6qblhnhqc2" path="res://dialogue/room31.dialogue" id="5_1qb6c"]
 [ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="7_sdn6j"]
 [ext_resource type="Texture2D" uid="uid://ho1d651ptqou" path="res://sprites/world/interactable-objects/gage.png" id="8_lwg3o"]
 [ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="9_kesoq"]
+[ext_resource type="Texture2D" uid="uid://tctp6xw5rtgj" path="res://sprites/world/interactable-objects/picture_frame.png" id="12_pp776"]
+[ext_resource type="PackedScene" uid="uid://vkhrvaa3j35j" path="res://scenes/free_on_item_pickup.tscn" id="13_drsgv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -22,6 +26,15 @@ radius = 10.429995
 radius = 10.429995
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3w5ja"]
+shader = ExtResource("7_sdn6j")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10b5b"]
+radius = 10.429995
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpj6w"]
 shader = ExtResource("7_sdn6j")
 shader_parameter/clr = Color(1, 1, 1, 1)
 shader_parameter/type = 1
@@ -58,6 +71,15 @@ position = Vector2(63.999992, -16.000004)
 scale = Vector2(0.725, 0.725)
 range_z_max = 100
 texture = ExtResource("2_s1q4x")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=648830727]
+position = Vector2(-38, 24)
+texture = ExtResource("3_tc0ak")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=372258771]
+position = Vector2(76, 61)
+texture = ExtResource("4_sdn6j")
+flip_h = true
 
 [node name="Border" type="Node2D" parent="." unique_id=895755105]
 z_index = 999
@@ -143,3 +165,27 @@ flip_h = true
 position = Vector2(110.99999, 47)
 scale = Vector2(0.15, 0.12)
 texture = ExtResource("9_kesoq")
+
+[node name="Picture" type="Node2D" parent="." unique_id=568840907]
+position = Vector2(122, 110)
+
+[node name="Area2D" type="Area2D" parent="Picture" unique_id=1813882582 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(0.6143799, 1.065033)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_5quit")
+dialogue_resource = ExtResource("5_1qb6c")
+dialogue_cue = "picture_frame"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Picture/Area2D" unique_id=18336817]
+position = Vector2(-0.61438274, -0.06503296)
+shape = SubResource("CircleShape2D_10b5b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Picture" unique_id=930259184]
+material = SubResource("ShaderMaterial_hpj6w")
+texture = ExtResource("12_pp776")
+
+[node name="FreeOnItemPickup" parent="Picture" unique_id=75843584 instance=ExtResource("13_drsgv")]
+item_to_look_for = 6

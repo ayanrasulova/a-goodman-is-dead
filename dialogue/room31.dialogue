@@ -8,6 +8,16 @@
 
 # This is Businessman's room
 #NOTE: maybe a more PC version of this joke?
+
+~ picture_frame
+You: [wave](There's a picture on his dresser.)
+$> collect_item(GameTypes.Items.ExWifePhoto)
+You: [wave](I'm taking it.[wait] It's evidence.[wait] Or, at least I think it's evidence.[wait] That makes it evidence.)
+You: [wave](Gage is in the photo... and a blonde haired woman. His wife, probably. Or ex-wife.)
+You: [wave][color=orange](Could be useful...)
+=> END
+
+
 ~ talk_to_businessman
 if not GameManager.met_suspect(GameTypes.Suspects.Businessman):
 	=>< businessman_intro
@@ -63,7 +73,7 @@ $> select_item()
 if selected_item == GameTypes.Items.ExWifePhoto:
 	You: This is a photo of Veronica, the woman who lives downstairs. You two were married weren't you.
 	Gage: Well yes, we used to be. Never again though. I couldn't stand the thought. Not after everything she's done.
-	Gage: I don't even know why I still have that photo up. I guess there's still some part of me that doesn't want to forget.
+	Gage: I don't even know why I still had that photo up. I guess there's still some part of me that doesn't want to forget.
 	You: [color=orange][wave] (Interesting...)
 	- Present evidence
 	=> present_evidence

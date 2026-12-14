@@ -25,12 +25,12 @@ You: Yikes...
 
 ~ present_item
 $> select_item()
-if select_item() == GameTypes.Items.Cigarette:
+if selected_item == GameTypes.Items.Cigarette:
 	You: Here, for you.
 	Frank: [#name_override=Goon]You have no clue how bad I needed that.
 	Frank: [wave]Nowwwww [/wave][wait=0.5]I can talk, the name's Frank.[wait=0.5] What can I do you for?
 	$> GameManager.collect_evidence(Evidence.Enum.GoonNameKnown)
-	You:[color=orange]([wave]Hmmmmm[/wave], that felt important)
-
+	You: [color=orange]([wave]Hmmmmm[/wave], that felt important.) 
+	
 	
 
