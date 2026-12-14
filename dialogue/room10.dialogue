@@ -89,8 +89,6 @@ if selected_evidence == Evidence.Enum.GageKnowsAffair:
 	Grandma: Boy, do I? That was one of the best nights of my life... He sure knows how to make an old lady swoon...
 	You: I know, poor guy am I- wait, [shake]WHAT?[/shake]
 	You: You? [shake]Him? Swoon??
-	You: I know, poor guy am I- wait, [shake]WHAT?[/shake]
-	You: You? [shake]Him? Swoon??
 	Grandma: Yep! Such unfortunate timing though, we were.. quite loud. [wait="ui_accept"]I'm hoping that wasn't the last thing Mr. Goodman heard...
 	You: Oh.. So that was the night of the murder, I suppose.
 	Grandma: Well, yes it was.

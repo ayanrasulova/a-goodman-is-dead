@@ -33,7 +33,7 @@ if selected_evidence == Evidence.Enum.GoonNameKnown:
 	You: There was a squatter who moved in after Goodman was killed who claimed he saw someone break in and tear this up.
 	You: This letter also happens to be adressed to somone whose name starts with "Fr", see where I'm going with this?
 	Frank: Fine I get it, geez, we were business partners. Nothing illegal about that.
-	if has_evidence(Evidence.Enum.IllegalToyBusinessExists):
+	if has_evidence(Evidence.Enum.GoonGivesToys):
 		- Press Him => present_evidence_2
 	else:
 		Frank: As I see it, it's none of your business, you don't even know what the letter was about.

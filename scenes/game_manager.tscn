@@ -175,6 +175,12 @@ associated_suspect = 3
 evidence_string_description = "The brains of his toy business is a woman."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
+[sub_resource type="Resource" id="Resource_wcunu"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "There's an illegal toy business being run around here."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
 [node name="GameManager" type="Node" unique_id=237939849]
 script = ExtResource("1_hwd4i")
 start_in_game = false
@@ -210,6 +216,7 @@ all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 12: SubResource("Resource_b0f8w"),
 13: SubResource("Resource_bqio7"),
 14: SubResource("Resource_4vth2"),
+15: SubResource("Resource_wcunu"),
 16: SubResource("Resource_yxe1x")
 })
 suspect_states = Dictionary[int, int]({
