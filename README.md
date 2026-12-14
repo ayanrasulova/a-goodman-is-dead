@@ -35,5 +35,6 @@ Controller support is required. List the controller layout, and keyboard/mouse i
 ## Known Issues/Bugs
 
 - Opening the journal while on the main menu breaks the game (if this happens, just close + reopen)
+- If the player speaks to the Goon in his room and skips his dialogue too fast, the game may potentially lock the player from movement 
 
 
