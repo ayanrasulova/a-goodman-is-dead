@@ -61,6 +61,9 @@ Bartender: Go ahead.
 
 ### put condition for when once you get (murder weapon = gun) and (affair information), she appears in the bar 
 ~ speak_to_grandma_in_bar
+if GameManager.is_suspect_clear(GameTypes.Suspects.Grandma):
+	Grandma: Thanks for the drink, sonny!
+	=> END
 You: Never thought I'd see an old lady in a bar...
 Grandma: Why hello there! I was hoping to drink some more... but this rascal bartender cut me off...
 - Present Item [if GameManager.has_any_items() /]
@@ -87,11 +90,11 @@ else:
 ~ present_evidence_for_affair
 $> select_evidence()
 if selected_evidence == Evidence.Enum.GageKnowsAffair:
-	$> make_item_used_up(GameTypes.Items.Beer)
+	$> make_item_used_up(GameTypes.Items.Alcohol)
 	You: [i]Sophisticated[/i] men, huh? You know about the affair with Gage?
 	Grandma: Boy, do I? That was one of the best nights of my life... He sure knows how to make an old lady swoon...
-	You: I know, poor guy am I- wait, what?
-	You: You? Him? Swoon??
+	You: I know, poor guy am I- wait, [shake]WHAT?[/shake]
+	You: You? [shake]Him? Swoon??
 	Grandma: Yep! Such unfortunate timing though, we were.. quite loud. [wait="ui_accept"]I'm hoping that wasn't the last thing Mr. Goodman heard...
 	You: Oh.. So that was the night of the murder, I suppose.
 	Grandma: Well, yes it was.
@@ -132,9 +135,9 @@ if has_evidence(Evidence.Enum.GoonNameKnown):
 
 ~ goon_present_item
 $> select_item()
+$> identify_suspect(GameTypes.Suspects.Goon)
 if selected_item == GameTypes.Items.Cigarette:
-	$> make_item_used_up(GameTypes.Items.Alcohol)
-	$> identify_suspect(GameTypes.Suspects.Goon)
+	$> make_item_used_up(GameTypes.Items.Cigarette)
 	You: Here, for you.
 	Frank: [#name_override=Goon][wave]...
 	Frank: [#name_override=Goon]You have no clue how bad I needed that.

@@ -16,7 +16,7 @@ enum Enum {
 	GrandmaHasGun,
 	GageKnowsAffair,
 	GoonNameKnown,
-	GoodGivesToys,
+	GoonGivesToys,
 	IllegalToyBusinessExists,
 }
 
