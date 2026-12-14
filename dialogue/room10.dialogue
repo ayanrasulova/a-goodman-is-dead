@@ -233,3 +233,4 @@ $> UI.blackout.show()
 [#noportrait]And so, Ollie was put in handcuffs, and our detective's story came to an end...
 $> show_final_newspaper()
 $> MusicManager.play_track(&"floor1")
+$> GameManager.player.can_move = false

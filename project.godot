@@ -10,9 +10,10 @@ config_version=5
 
 [application]
 
-config/name="detective-game"
+config/name="A Goodman Is Dead"
 run/main_scene="uid://n6x4r0tncpp3"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/image="uid://cevb4amw2dmel"
 config/icon="uid://dfabwq2pe27dc"
 
 [audio]
