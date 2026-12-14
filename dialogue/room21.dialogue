@@ -57,12 +57,16 @@ if selected_evidence == Evidence.Enum.GoonNameKnown:
 	You: There was a squatter who moved in after Goodman was killed who claimed he saw someone break in and tear this up.
 	You: This letter also happens to be adressed to somone whose name starts with "Fr", see where I'm going with this?
 	Frank: Fine I get it, geez, we were business partners. Nothing illegal about that.
+	~ name_interrogation
 	- Press him
 		You: You see how this looks,[wait=0.4] right?
-		Frank: As I see
+		Frank: As I see it, it's none of your business, you don't even know what the letter was about.
+		You: [color=orange][wave](He's hiding something, I gotta figure out what this "business" of his actually is)
 	- Present More Evidence
-		=> present_evidence
-if selected_evidence == Evidence.Enum.XXXX:
+		=> present_evidence_2
+		
+~ present_evidence_2
+if selected_evidence == Evidence.Enum.IllegalToyBusinessExists:
 	You: I heard some talk about somebody selling toys illegally here. Know anything about it?
 	Frank: hrm...
 	You: [wave][color=orange](My detective senses *patent pending* are going off right now! Something is up with this guy)
@@ -73,10 +77,13 @@ if selected_evidence == Evidence.Enum.XXXX:
 		Frank: I- [wait=1] Ah crap. [wait=0.5]You got me, I make my own toys in here and sell them on street.
 		Frank: [#portrait=cute]I know I don't have a permit, but the smiles on those kids' faces just make my day. I can't help it it's my calling.
 		Frank: Goodman and I were working together to expand to farther away neighborhoods.
+		Frank: We were going to have something great together!
+		$> GameManager.clear_suspect(GameTypes.Suspects.Goon)
 		Frank: I felt bad when I heard he died, but I also knew it'd be the end of my business if anyone saw that letter.
+		You: [color=orange][wave](Frank needed Goodman to grow his business, Goodman's death only stood to harm Frank. I don't think he did this...)
 		Frank: I did what I had to do, I snuck in and tore up that letter.
 		Frank: My associate told me it was the only way to save the business. She's the brains of the operation. 
-		You: [color=orange](A woman in this building is tied up in all this...)
+		You: [color=orange][wave](A woman in this building is tied up in all this...)
 		$> DialogueConditions.frank_has_associate = true
 else: 
 	Frank: Look, it's a shame what happened to the guy but I have nothing more to say to you until you actually have a reason to talk to me.

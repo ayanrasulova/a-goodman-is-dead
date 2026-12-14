@@ -16,6 +16,7 @@ enum Enum {
 	GrandmaHasGun,
 	GageKnowsAffair,
 	GoonNameKnown,
+	IllegalToyBusinessExists,
 }
 
 @export var associated_suspect : GameTypes.Suspects = GameTypes.Suspects.Grandma;
