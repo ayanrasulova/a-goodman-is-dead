@@ -110,7 +110,6 @@ if selected_item == GameTypes.Items.SquatterHat:
 	=> prove_squatter_alibi
 elif exit_early == true:
 	You: Nevermind...
-	
 else:
 	Super: Uh, sorry, but I don't have anything to say on that. Apologies.
 	You: [wave](Hmm...)

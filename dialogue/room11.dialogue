@@ -113,6 +113,8 @@ elif selected_item == GameTypes.Items.Envelope:
 	Squatter: I couldn't see them very well, but they took that very letter out off the body and tore it up.
 	You: Did you read it any? Do you know who [b]'-Fr'[/b] might be?
 	Squatter: No idea who [b]'-Fr'[/b] is. I didn't even want to touch the letter, much less read it.
+elif exit_early == true:
+	You: Nevermind...
 else:
 	Squatter: I don't have anything to do with that.
 	You: [wave](That's probably true...)

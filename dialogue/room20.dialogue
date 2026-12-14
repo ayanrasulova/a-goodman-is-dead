@@ -96,6 +96,8 @@ elif selected_item == GameTypes.Items.Toy:
 	$> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
 	You: I see, thanks for clearing that up then. 
 	=> END
+elif exit_early == true:
+	You: Nevermind...
 else:
 	Veronica: I don't see how that has anything to do with me.
 	You: [wave](She's probably right...)

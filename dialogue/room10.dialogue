@@ -75,6 +75,8 @@ if selected_item == GameTypes.Items.Alcohol:
 	You: [wave](I can probably get her to spill some information now... is this unethical?)
 	You: [wave][color=orange](She said she likes sophisticated men... What evidence can I present her?)
 	=> present_evidence_for_affair
+elif exit_early == true:
+	You: Nevermind... 
 else:
 	Grandma: Why sonny, I don't see how that relates to me at all.
 	You: [wave](She's probably right...)
@@ -140,6 +142,8 @@ if selected_item == GameTypes.Items.Cigarette:
 	$> GameManager.collect_evidence(Evidence.Enum.GoonNameKnown)
 	You: [color=orange]([wave]Hmmmmm[/wave], that felt important.) 
 	Frank: Look bub, I'm gonna finish this cig. If you still wanna talk, gimme a knock upstairs. [color=orange]Room 21[/color].
+elif exit_early == true:
+	You: Nevermind...
 else:
 	Frank: [#name_override=Goon][wave]...
 	You: [wave](He doesn't seem very interested.)

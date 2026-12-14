@@ -22,6 +22,8 @@ Frank: I'm not your "ol' pal" but I'm gonna let that slide since you gave me a c
 		You: [wave][color=orange](I'm onto something here... What connects the letter to him?)
 		- Present Evidence
 			=> present_evidence
+	elif exit_early == true:
+		You: Nevermind...
 	else:
 		Frank: That got nothin' to do with me.
 		You: [wave](He's right...)

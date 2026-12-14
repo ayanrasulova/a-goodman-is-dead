@@ -30,6 +30,8 @@ if selected_item == GameTypes.Items.BulletShell:
 	You: [wave](This grandma is frightenly knowledgeable about munitions...)
 	You: [wave][color=orange](I feel like I'm onto something here. What does this connect to...)
 	=> present_evidence_for_bullet_case
+elif exit_early == true:
+	You: Nevermind...
 else:
 	Grandma: Why sonny, I don't see how that relates to me at all.
 	You: [wave](She's probably right...)

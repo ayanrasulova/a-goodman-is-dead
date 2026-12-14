@@ -87,6 +87,8 @@ if selected_item == GameTypes.Items.ExWifePhoto:
 		=> present_evidence
 	- Leave
 		=> leave_businessman
+elif exit_early == true:
+	You: Nevermind...
 else:
 	Gage: Sorry detective, but I don't see how that really relates to me.
 	You: [wave](Yeah, he's probably right...)
