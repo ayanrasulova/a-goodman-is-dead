@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cfp0g2qsv37ad"]
 
+[ext_resource type="Script" uid="uid://d25h7fac6rh1o" path="res://scripts/bar_room.gd" id="1_fvr2h"]
 [ext_resource type="Texture2D" uid="uid://cnac135v3ov2i" path="res://sprites/world/rooms/barroom.png" id="1_v04yf"]
 [ext_resource type="Texture2D" uid="uid://m48klnefdbhd" path="res://sprites/world/flood_light.png" id="2_nr2r2"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_htbis"]
@@ -9,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://gk266kppe3gq" path="res://sprites/world/interactable-objects/bartender.png" id="6_nr2r2"]
 [ext_resource type="Texture2D" uid="uid://ddusx13vqho8t" path="res://sprites/world/interactable-objects/frank.png" id="9_s6yr0"]
 [ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="10_x4b77"]
+[ext_resource type="Texture2D" uid="uid://d2hguvnqgo5nv" path="res://sprites/world/interactable-objects/ollie.png" id="11_s6yr0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -34,7 +36,14 @@ shader_parameter/clr = Color(1, 1, 1, 1)
 shader_parameter/type = 1
 shader_parameter/thickness = 1.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4b77"]
+shader = ExtResource("6_htbis")
+shader_parameter/clr = Color(1, 1, 1, 0)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
 [node name="Room10" type="Node2D" unique_id=2083813813]
+script = ExtResource("1_fvr2h")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1196441373]
 position = Vector2(160, 96)
@@ -154,7 +163,7 @@ collision_layer = 4
 collision_mask = 0
 script = ExtResource("4_d568n")
 dialogue_resource = ExtResource("5_v04yf")
-dialogue_cue = "goon_talk"
+dialogue_cue = "goon_needs_cig"
 room_transition = 9
 sprite_to_outline = NodePath("../Sprite2D")
 
@@ -170,6 +179,38 @@ texture = ExtResource("9_s6yr0")
 flip_h = true
 
 [node name="Shadow" type="Sprite2D" parent="Frank" unique_id=170308124]
+position = Vector2(8, 46.5)
+scale = Vector2(0.15, 0.12)
+texture = ExtResource("10_x4b77")
+
+[node name="Ollie" type="Node2D" parent="." unique_id=1049931508]
+visible = false
+position = Vector2(202, 95)
+
+[node name="Area2D" type="Area2D" parent="Ollie" unique_id=1897254053 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(7, 21.499998)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("4_d568n")
+dialogue_resource = ExtResource("5_v04yf")
+dialogue_cue = "culprit_reveal"
+room_transition = 9
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ollie/Area2D" unique_id=639477239]
+position = Vector2(-7.6293945e-06, 2)
+shape = SubResource("CircleShape2D_ykmci")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ollie" unique_id=1639830602]
+z_index = 1
+material = SubResource("ShaderMaterial_x4b77")
+position = Vector2(11.988113, 25.494232)
+texture = ExtResource("11_s6yr0")
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="Ollie" unique_id=1680163024]
 position = Vector2(8, 46.5)
 scale = Vector2(0.15, 0.12)
 texture = ExtResource("10_x4b77")

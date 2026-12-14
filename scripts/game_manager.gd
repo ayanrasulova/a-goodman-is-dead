@@ -26,7 +26,7 @@ const WORLD = preload("uid://n6x4r0tncpp3")
 var room_locations : Dictionary[RoomPoint.RoomPoints, Vector2] = {};
 var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 var in_room_transition : bool = false;
-
+signal entering_bar_room;
 
 signal item_collected(item : GameTypes.Items);
 signal evidence_collected;
@@ -191,7 +191,6 @@ func make_item_used_up(id : GameTypes.Items) -> void:
 func any_unviewed_new_items() -> bool:
 	return not get_collected_items().filter(func(i : Item): return i.new).is_empty();
 
-
 func collect_evidence(id : Evidence.Enum) -> void:
 	if collected_evidence.has(id):
 		return;
@@ -230,6 +229,7 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 	else:
 		door_open_sound.play();
 
+	if point == RoomPoint.RoomPoints.Room10: entering_bar_room.emit();
 	
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];

@@ -98,13 +98,37 @@ else:
 		You: [wave](I'm probably missing something.)
 		=> END
 
-~ goon_talk
-### need to put an item selection in here so when the player gets cigs they can offer it to frank and learn his name/unlock his room
-You: Hey, what'd you know about...
-Frank: [#name_override=???]...
-You: Youse ain't much of a talker. I get it.
+# convo to be had until you provide cigarrette
+~ goon_needs_cig
+if has_evidence(Evidence.Enum.GoonNameKnown):
+	Frank: Look bub, I'm gonna finish this cig. If you still wanna talk, gimme a knock upstairs. [color=orange]Room 21[/color].
+	=> END
+- Present Item [if GameManager.has_any_items() /]
+	=> goon_present_item
+- Talk
+	$> identify_suspect(GameTypes.Suspects.Goon)
+	You: Could I ask you some questions?
+	Frank: [#name_override=Goon]My head is [wave]killing[/wave] me. I need a smoke before I'm talking to anybody.
+	You: It'll only be a mome-
+	Frank: [#name_override=Goon][b][shake]I SAID WHAT I SAID!
+	You: Yikes...
+=> END
 
-### end scene dialogue
+~ goon_present_item
+$> select_item()
+if selected_item == GameTypes.Items.Cigarette:
+	$> identify_suspect(GameTypes.Suspects.Goon)
+	You: Here, for you.
+	Frank: [#name_override=Goon][wave]...
+	Frank: [#name_override=Goon]You have no clue how bad I needed that.
+	Frank: You ain't all bad, gumshoe.[wait] Name's Frank.
+	$> GameManager.collect_evidence(Evidence.Enum.GoonNameKnown)
+	You: [color=orange]([wave]Hmmmmm[/wave], that felt important.) 
+	Frank: Look bub, I'm gonna finish this cig. If you still wanna talk, gimme a knock upstairs. [color=orange]Room 21[/color].
+else:
+	Frank: [#name_override=Goon][wave]...
+	You: [wave](He doesn't seem very interested.)
+=> END
 
 ~ suspects_all_crossed
 You: God damn it, that's everyone crossed off and I've still got no clue who did it...
