@@ -75,6 +75,7 @@ $> collect_evidence(Evidence.Enum.GrandmaHasGun)
 You: [wait=0.5][shake]?!
 Grandma: Oh, it's just a little Smith and Wesson.
 Grandma: Anyhoo, you should go have a little chit-chat with my little Ollie over there. Isn't he the sweetest lil' thing you ever saw?
+$> knows_of_ollie = true
 You: He sure is. Anyway..
 => END
 
@@ -83,4 +84,5 @@ Ollie: [#name_override=???]Hi mister!
 You: Hey kid.
 Ollie: [#portrait=hi]I'm Ollie! Ollie Lollipop!
 You: That you are.
+$> knows_of_ollie = true
 => END

@@ -11,6 +11,8 @@ const WORLD = preload("uid://n6x4r0tncpp3")
 @export var do_start_sequence : bool = false;
 @export var veronica_affair_revealed : bool = false;
 @export var grandma_gun_connection_done : bool = false;
+@export var knows_of_ollie : bool = false;
+
 
 @export_category("Evidence")
 @export var all_items : Dictionary[GameTypes.Items, Item];

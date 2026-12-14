@@ -20,7 +20,7 @@ Go inside?
 
 ~ goon_door
 if has_evidence(Evidence.Enum.GoonNameKnown):
-	You: [wave](This is Frank's room, supposedly...[wait] It's still locked.)
+	You: [wave](This is Frank's room, supposedly...[wait="ui_accept"] It's still locked.)
 	- Nevermind => END
 	- Knock
 	Frank: Ah. It's you.
