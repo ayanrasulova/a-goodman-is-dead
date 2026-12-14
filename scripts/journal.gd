@@ -184,6 +184,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			pass;
 		Page.Items:
 			if GameManager.selecting_item:
+				# exit journal browsing prematurely
+				if event.is_action_pressed("ui_cancel"):
+					GameManager.exit_selecting_evidence();
+					pass;
 				if event.is_action_pressed("ui_accept"):
 					#select the item we're focused on
 					var focused : JournalItem = get_viewport().gui_get_focus_owner() as JournalItem;

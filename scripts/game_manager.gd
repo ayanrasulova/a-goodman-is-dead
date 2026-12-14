@@ -44,6 +44,7 @@ signal suspect_identified;
 signal suspect_cleared;
 var selecting_evidence : bool = false;
 var selecting_item : bool = false;
+var exit_early : bool = false;
 
 var selected_item : GameTypes.Items;
 var selected_evidence : Evidence.Enum;
@@ -181,7 +182,13 @@ func select_evidence() -> void:
 	pass;
 
 func finish_selecting_evidence() -> void:
-	selecting_evidence = false;
+	journal_closed.emit();
+	UI.hide_journal();
+	pass;
+	
+# prematurely finish
+func exit_selecting_evidence() -> void:
+	exit_early = true;
 	journal_closed.emit();
 	UI.hide_journal();
 	pass;

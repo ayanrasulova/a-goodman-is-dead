@@ -108,6 +108,9 @@ if selected_item == GameTypes.Items.SquatterHat:
 	Super: Ah yes, I've seen this hat before...
 	You: [wave][color=orange](I'm onto something... What connects with this?)
 	=> prove_squatter_alibi
+elif exit_early == true:
+	You: Nevermind...
+	
 else:
 	Super: Uh, sorry, but I don't have anything to say on that. Apologies.
 	You: [wave](Hmm...)
