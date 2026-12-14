@@ -32,6 +32,7 @@ var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 var in_room_transition : bool = false;
 signal entering_bar_room;
 signal entering_grandma_room;
+signal entering_outside;
 
 signal item_collected(item : GameTypes.Items);
 signal evidence_collected;
@@ -75,7 +76,7 @@ func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(check_if_only_veronica_isnt_clear);
 	DialogueManager.dialogue_ended.connect(func(_resc):
 		if not all_suspects_clear(): return;
-		
+		UI.start_dialogue_at_label("res://dialogue/room10.dialogue", "suspects_all_crossed")
 		)
 
 func start_game() -> void:
