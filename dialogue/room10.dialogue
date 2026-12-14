@@ -42,6 +42,11 @@ Bartender: Go ahead.
 		=> END
 	- Drop this goon stuff
 		=> END
+- Grandma has gun? [if GameManager.has_evidence(Evidence.Enum.GrandmaHasGun) /]
+	You: You know that crazy old lady has a gun?
+	Bartender: Ehh, not surprised. She'll come here every so often and overshare when she gets the tiniest bit drunk.
+	You: Interesting...
+	=> END
 - Leave
 	Bartender: See you next time...
 	=> END
