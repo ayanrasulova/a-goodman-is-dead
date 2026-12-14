@@ -26,12 +26,12 @@ texture = ExtResource("1_4ignj")
 [node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=1870393554]
 layout_mode = 0
 offset_left = 1020.4193
-offset_top = 402.58505
+offset_top = 868.68884
 offset_right = 1416.0199
-offset_bottom = 1026.9207
+offset_bottom = 1052.6888
 
 [node name="Begin" type="Button" parent="TextureRect/VBoxContainer" unique_id=1651970441]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0.95, 0.57, 0, 1)
@@ -39,7 +39,7 @@ theme_override_colors/font_pressed_color = Color(1, 0.82666665, 0.6, 1)
 theme_override_colors/font_hover_color = Color(0.9490196, 0.5686275, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.9490196, 0.5686275, 0, 1)
 theme_override_fonts/font = ExtResource("2_wosw1")
-theme_override_font_sizes/font_size = 88
+theme_override_font_sizes/font_size = 66
 theme_override_styles/normal = SubResource("StyleBoxFlat_wosw1")
 text = "Begin"
 
@@ -48,7 +48,7 @@ custom_minimum_size = Vector2(0, 7.47)
 layout_mode = 2
 
 [node name="Quit" type="Button" parent="TextureRect/VBoxContainer" unique_id=1196190514]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0.95, 0.57, 0, 1)
@@ -56,6 +56,6 @@ theme_override_colors/font_pressed_color = Color(1, 0.82666665, 0.6, 1)
 theme_override_colors/font_hover_color = Color(0.9490196, 0.5686275, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.9490196, 0.5686275, 0, 1)
 theme_override_fonts/font = ExtResource("2_wosw1")
-theme_override_font_sizes/font_size = 88
+theme_override_font_sizes/font_size = 66
 theme_override_styles/normal = SubResource("StyleBoxFlat_wosw1")
 text = "Quit"

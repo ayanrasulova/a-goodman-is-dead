@@ -18,7 +18,13 @@ func _ready():
 			frank_area_2d.monitorable = false;
 			frank_area_2d.monitoring = false;
 		#condition for ollie appearing in the bar
-		
+		if GameManager.all_suspects_clear():
+			ollie.show();
+			ollie_area_2d.monitorable = true;
+			ollie_area_2d.monitoring = true;
+			grandma.hide();
+			grandma_area_2d.monitorable = false;
+			grandma_area_2d.monitoring = false;
 		#condition for gma appearing in the bar
 		if GameManager.has_evidence(Evidence.Enum.GageKnowsAffair) and GameManager.veronica_affair_revealed and GameManager.grandma_gun_connection_done:
 			grandma.show();
