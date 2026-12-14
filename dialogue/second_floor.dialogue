@@ -21,10 +21,10 @@ Go inside?
 ~ goon_door
 if has_evidence(Evidence.Enum.GoonNameKnown):
 	You: [wave](This is Frank's room, supposedly...[wait="ui_accept"] It's still locked.)
-	- Nevermind => END
 	- Knock
-	Frank: Ah. It's you.
-	$> go_to_room()
-	=> END
+		Frank: Ah. It's you.
+		$> go_to_room()
+		=> END
+	- Nevermind => END
 You: The door's locked.[wait] That sucks.
 => END
