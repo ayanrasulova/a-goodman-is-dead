@@ -20,7 +20,7 @@ You: [wave][color=orange](MacGregor... That seems familiar..)
 if not GameManager.met_suspect(GameTypes.Suspects.Fatale):
 	=> femme_intro
 else:
-	- Ask about toys [if DialogueConditions.frank_has_associate == true]
+	- Ask about toys [if DialogueConditions.frank_has_associate /]
 		You: Do you know anything about an illegal toy business happening in this building?
 		Veronica: Ugh...[wait=0.5] I knew that big teddy bear would crack one of these days.
 		Veronica: Frank is a natural talent at toy making, but he's aimless otherwise.
@@ -30,7 +30,7 @@ else:
 		You: I see, thanks for clearing that up then. 
 		$> DialogueConditions.frank_has_associate = false # this only needs to happen once, remove after for regular dialogue
 		=> femme_talk
-	- Grandma boinked Gage [if GameManager.suspect_states[Businessman] == GameTypes.SuspectState.Cleared]
+	- Grandma boinked Gage [if DialogueConditions.grandma_gage_relationship_known /]
 		You: I hope you're doing alright, with Gage moving on and all.
 		Veronica: What?
 		You: You know, him and Grandma Lollipop?

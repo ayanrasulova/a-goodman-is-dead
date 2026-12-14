@@ -20,8 +20,9 @@ extends Node
 	#return dialogue_conditions[condition]
 
 # ============= OUTSIDE ==============
-var super_intro: bool = false;
+var super_intro: bool = false
 # ============= ROOM 10 ==============
+var grandma_gage_relationship_known: bool = false
 
 # ============= ROOM 11 ==============
 var jacket_found: bool = false
