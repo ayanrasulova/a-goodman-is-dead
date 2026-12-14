@@ -29,13 +29,12 @@ Controller support is required. List the controller layout, and keyboard/mouse i
 | Journal                | B          | Escape                    |
 | Navigate Journal Pages | Triggers   | Pg Up/Down OR Z/X         |
 
-## How to run the web build
+## How to Run
 
-* We used C# because we used Dialogue Manager (a popular Godot plugin) for our gameplay! This means we cannot have a web build, but we did not know this until we checked the box, where it was shown as a bulletpoint, so we sent an email about this issue
+* Run the EXE for our Windows build (we do not have a web build as we used C#)
 
 ## Known issues
 
-- Pressing “A” when on the ending screen triggers a dialogue scene that already happened.
-
 - Opening the journal while on the main menu breaks the game (if this happens, just close + reopen)
+
 
