@@ -23,8 +23,10 @@ else:
 $> select_item()
 if selected_item == GameTypes.Items.BulletShell:
 	You: Mrs. Lollipop, you know anything about this bullet case? It was found at the scene of the crime.
-	Grandma: [wave]mmm.
-	Grandma: Oh! Yes, I can identify that. That is .22 LR, certainly.
+	Grandma: [wave]Hmmm.
+	Grandma: Oh! Yes, I can identify that. That is .22 LR, certainly. 
+	Grandma: Manufactured by none other than J. Stevens Arms & Tool Company, it's inexpensive cost and low recoil make it quite the efficient weapon! 
+	Grandma: Ahh, I miss my youth...
 	You: [wave](This grandma is frightenly knowledgeable about munitions...)
 	You: [wave][color=orange](I feel like I'm onto something here. What does this connect to...)
 	=> present_evidence_for_bullet_case
@@ -50,6 +52,7 @@ if selected_evidence == Evidence.Enum.GrandmaHasGun:
 		Grandma: Oh yes, I'm serious. I would've never done such a terrible thing. And to Mr. Goodman, no less!
 		You: [wave](That's still impossibly supicious.)
 		You: [wave](I should see if I can clear the other suspects before putting a finger on her..)
+		$> grandma_gun_connection_done = true
 		=> END
 else:
 	You: And this is... uh..
@@ -65,10 +68,12 @@ You: Hi.
 $> identify_suspect(GameTypes.Suspects.Grandma)
 Grandma: I'm Grandma Lollipop!
 You: That you are.
-Grandma: [#portrait=gun]Doesn't hurt to stay a little strapped these days, now does it?
+You: You've heard anything about this murder? John Goodman?
+Grandma: Oh yes. It's a horrible thing. Violence didn't used to run these streets..
+Grandma: [#portrait=gun]But at the same time, it doesn't hurt to stay a little strapped, now does it?
 $> collect_evidence(Evidence.Enum.GrandmaHasGun)
 You: [wait=0.5][shake]?!
-Grandma: Oh, it's just a little Smith and Wesson. Never hurts to carry!
+Grandma: Oh, it's just a little Smith and Wesson.
 Grandma: Anyhoo, you should go have a little chit-chat with my little Ollie over there. Isn't he the sweetest lil' thing you ever saw?
 You: He sure is. Anyway..
 => END

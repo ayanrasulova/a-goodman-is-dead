@@ -5,48 +5,24 @@
 - Nevermind
 	=> END
 
-~ goon_talk
-You: What's up Frank. How you doin' ol' pal?
-Frank: [#name_override=Goon]I'm the Goon.
-Frank: [#portrait=cute]Now I'm Frank.
-=> END
-	
+
+
 # this is the goon's room
-
-
-# convo to be had until you provide cigarrette
-~ goon_needs_cig
-You: Could I ask you some questions?
-Frank: [#name_override=Goon]My head is [wave]killing[/wave] me. I need a smoke before I can talk to anyone.
-You: It'll only be a mome-
-Frank: [#name_override=Goon][b][wave]I SAID WHAT I SAID!
-You: Yikes...
-=> END
-
-~ present_item
-$> select_item()
-if selected_item == GameTypes.Items.Cigarette:
-	You: Here, for you.
-	Frank: [#name_override=Goon]You have no clue how bad I needed that.
-	Frank: [wave]Nowwwww [/wave][wait=0.5]I can talk, the name's Frank.[wait=0.5] What can I do you for?
-	$> GameManager.collect_evidence(Evidence.Enum.GoonNameKnown)
-	You: [color=orange]([wave]Hmmmmm[/wave], that felt important.) 
-	- Ask questions
-		You: Right yes, I have some questions I want to ask you.
-		=> goon_questions
-	- Leave
-		You: Actually never mind.
-		=> END
-	
-	
 ~ goon_questions
-- Present item
+You: What's up Frank. How you doin' ol' pal?
+Frank: I'm not your "ol' pal" but I'm gonna let that slide since you gave me a cigarette.
+- Present item [if GameManager.has_any_items() /]
 	$> select_item()
 	if selected_item == GameTypes.Items.Envelope:
 		You: You see this torn letter?
-		Frank: Ya sure. 
-		- Present evidence
-		=> present_evidence
+		Frank: Ya sure, I see it alright. What's it got to do with me?
+		You: [wave][color=orange](I'm onto something here... What connects the letter to him?)
+		- Present Evidence
+			=> present_evidence
+	else:
+		Frank: That got nothin' to do with me.
+		You: [wave](He's right...)
+- Leave
 => END
 
 	
@@ -57,7 +33,6 @@ if selected_evidence == Evidence.Enum.GoonNameKnown:
 	You: There was a squatter who moved in after Goodman was killed who claimed he saw someone break in and tear this up.
 	You: This letter also happens to be adressed to somone whose name starts with "Fr", see where I'm going with this?
 	Frank: Fine I get it, geez, we were business partners. Nothing illegal about that.
-	~ name_interrogation
 	- Press him
 		You: You see how this looks,[wait=0.4] right?
 		Frank: As I see it, it's none of your business, you don't even know what the letter was about.
@@ -65,7 +40,12 @@ if selected_evidence == Evidence.Enum.GoonNameKnown:
 		=> END
 	- Present More Evidence
 		=> present_evidence_2
-		
+else:
+	Frank: What's that got to with anything?
+	You: [wave](He's right...)
+	You: [wave][color=orange](I still think I'm onto something... What connects the letter to him?)
+	=> present_evidence
+
 ~ present_evidence_2
 if selected_evidence == Evidence.Enum.IllegalToyBusinessExists:
 	You: I heard some talk about somebody selling toys illegally here. Know anything about it?

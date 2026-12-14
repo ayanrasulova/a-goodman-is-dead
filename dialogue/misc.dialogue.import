@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://2tlrcnydeu34"
+path="res://.godot/imported/misc.dialogue-90a08984301aa307fee8449a04df2716.tres"
+
+[deps]
+
+source_file="res://dialogue/misc.dialogue"
+dest_files=["res://.godot/imported/misc.dialogue-90a08984301aa307fee8449a04df2716.tres"]
+
+[params]
+
+defaults=true
