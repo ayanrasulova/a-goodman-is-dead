@@ -21,6 +21,7 @@ else:
 			You: [color=orange][wave](I guess that means I can cross Veronica off for the same reason as Frank)
 			$> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
 			You: I see, thanks for clearing that up then. 
+			=> leave_femme_dialogue
 	else: 
 		Veronica: I have nothing more to tell you, detective.
 		- Present Item [if GameManager.has_any_items() /]
