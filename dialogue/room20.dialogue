@@ -1,3 +1,4 @@
+
 ~ leave
 - Leave
 	$> go_to_room()
@@ -139,6 +140,13 @@ You: I'll be going now.
 Veronica: Goodbye, [wave] detective.
 => END
 
+
+~ suspects_all_crossed
+You: God damn it, that's everyone crossed off and I've still got no clue who did it...
+You: Least I have a decent enough excuse to go back to the bar now. The case can wait for now.
+$> gotten_bar_hint = true
+=> END
+
 ~ clearing_convo
 Veronica: [#portrait=sad]Ugh...[wait=0.5] I didn't think it'd have to come to this.
 Veronica: You see, me and Frank across the hall are entwined in a... [wave]business[/wave] of sorts.
@@ -152,4 +160,5 @@ You: [color=green][wave](I guess that means I can cross Veronica off for the sam
 You: [color=green][wave](Neither of them were there when the shot was fired...)
 $> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
 You: I see, thanks for clearing that up then. 
+=> suspects_all_crossed
 => END
