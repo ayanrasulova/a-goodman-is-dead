@@ -480,8 +480,10 @@ _data = {
 [node name="DialogueBalloon" type="CanvasLayer" unique_id=1912754290]
 layer = 100
 script = ExtResource("1_s2gbs")
+response_input_delay = 0.7
 typing_sounds = Array[AudioStream]([ExtResource("2_5wepv"), ExtResource("3_lg3ua"), ExtResource("4_k45qa"), ExtResource("5_neles"), ExtResource("6_8bex2")])
 sound_every_n_letters = 4
+skip_action = &"ui_accept"
 
 [node name="Balloon" type="Control" parent="." unique_id=1177332107]
 unique_name_in_owner = true

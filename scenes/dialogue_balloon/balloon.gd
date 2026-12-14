@@ -1,6 +1,11 @@
 extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
 
+
+@export var response_input_delay: float = 0.4
+
+var _responses_input_locked: bool = false
+
 @export var typing_sounds: Array[AudioStream] = []
 
 @export var sound_every_n_letters: int = 2
@@ -116,6 +121,14 @@ func _process(_delta: float) -> void:
 		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
 
 
+func _input(event: InputEvent) -> void:
+	if not _responses_input_locked:
+		return
+
+	var is_left_click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT
+	if is_left_click or event.is_action(next_action):
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(_event: InputEvent) -> void:
 	# Only the balloon is allowed to handle input while it's showing
 	if will_block_other_input and not UI.journal_visible:
@@ -148,7 +161,8 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", ex
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
 	mutation_cooldown.stop()
-
+	_responses_input_locked = false
+	
 	progress.hide()
 	is_waiting_for_input = false
 	balloon.focus_mode = Control.FOCUS_ALL
@@ -204,6 +218,12 @@ func apply_dialogue_line() -> void:
 		responses_menu.show()
 		responses_animation_player.play("reveal");
 		responses_menu.focus_first_item()
+		
+		var current_line: DialogueLine = dialogue_line
+		_responses_input_locked = true
+		await get_tree().create_timer(response_input_delay).timeout
+		if dialogue_line == current_line:
+			_responses_input_locked = false
 	elif dialogue_line.time != "":
 		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
 		await get_tree().create_timer(time).timeout
