@@ -13,7 +13,7 @@ config_version=5
 config/name="detective-game"
 run/main_scene="uid://n6x4r0tncpp3"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://sprites/icon.svg"
+config/icon="uid://dfabwq2pe27dc"
 
 [audio]
 
