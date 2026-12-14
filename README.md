@@ -14,7 +14,7 @@
 
 ## How to play
 
-Welcome to 1940s New York… You are a deadbeat alcoholic detective who is here because “A Goodman is Dead…” Collect evidence, question tenant, fall in love, but most importantly- figure out whodunnit!
+Welcome to 1940s New York… You are a deadbeat alcoholic detective who is here because “A Goodman is Dead…” Collect evidence, question tenants, fall in love, but most importantly- figure out whodunnit!
 
 Use process of elimination to eliminate suspects from your list in order to win the game. There is no losing condition. 
 
