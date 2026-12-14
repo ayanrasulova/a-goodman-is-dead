@@ -54,6 +54,9 @@ Frank: [#name_override=???]...
 You: Youse ain't much of a talker. I get it.
 
 ~ suspects_all_crossed
+You: God damn it, that's everyone crossed off and I've still got no clue who did it...
+You: Least I have a decent enough excuse to go to the bar now. The case can wait for now.
+=> END
 
 ~ culprit_reveal
 ### ollie portrait will be ollie (kid version) with face shadowed
