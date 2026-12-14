@@ -31,7 +31,7 @@ if selected_item == GameTypes.Items.Cigarette:
 	Frank: [wave]Nowwwww [/wave][wait=0.5]I can talk, the name's Frank.[wait=0.5] What can I do you for?
 	$> GameManager.collect_evidence(Evidence.Enum.GoonNameKnown)
 	You: [color=orange]([wave]Hmmmmm[/wave], that felt important.) 
-		- Ask questions
+	- Ask questions
 		You: Right yes, I have some questions I want to ask you.
 		=> goon_questions
 	- Leave
