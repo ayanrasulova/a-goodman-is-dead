@@ -217,6 +217,7 @@ scale = Vector2(0.15, 0.12)
 texture = ExtResource("10_x4b77")
 
 [node name="Grandma" type="Node2D" parent="." unique_id=864132976]
+visible = false
 position = Vector2(143.97282, 93.00217)
 
 [node name="Area2D" type="Area2D" parent="Grandma" unique_id=487043610 node_paths=PackedStringArray("sprite_to_outline")]

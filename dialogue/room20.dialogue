@@ -88,13 +88,14 @@ else:
 ~ button_confrontation
 $> select_evidence()
 if selected_evidence == Evidence.Enum.MiscCoatMacGregor:
+	$> make_item_used_up(GameTypes.Items.Button)
 	You: John's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
 	Veronica: [wave] Oh my... [/wave] I have no clue how that could have gotten there.
 	You: Dude... buttons don't go under beds for no reason. Last I checked you two were just friends.
 	You: That's the first lesson they teach you at detective school.
 	Veronica: [wave][b][i]FINE![/i][/b][/wave] We were in [b]love!
 	You: We were? I just met you... and I'm saving myself for someone.
-	You: (Goodness gracious. Are you [wave]STILL[/wave] thinking of him? He'll never love you!)
+	You: [wave](Goodness gracious. Are you STILL thinking of him? He'll never love you!)
 	Veronica: I was talking about Goodman, he and I were, [i]entangled.
 	- Woah
 		You: What the heck?
@@ -107,7 +108,7 @@ if selected_evidence == Evidence.Enum.MiscCoatMacGregor:
 		You: Oh snap.
 	Veronica: I am happy to help if you have important questions for me. But until then I'd rather not discuss this further. 
 	Veronica: I hope you understand.
-	You: ([wave]She's f*cking exhausted![/wave] Let her heart rest and come back when there's more information.)
+	You: [wave](She's f*cking exhausted! Let her heart rest and come back when there's more information.)
 	You: Yes of course, I understand what it's like.[wait="ui_accept"] A broken heart, that is. 
 	$> veronica_affair_revealed = true
 	=> leave_femme_dialogue

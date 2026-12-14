@@ -124,7 +124,7 @@ func clear_suspect(suspect : GameTypes.Suspects) -> void:
 func is_suspect_clear(suspect : GameTypes.Suspects) -> bool:
 	return suspect_states[suspect] == GameTypes.SuspectState.Cleared;
 
-func check_if_only_veronica_isnt_clear() -> void:
+func check_if_only_veronica_isnt_clear(_res) -> void:
 	if suspect_states[GameTypes.Suspects.Fatale] != GameTypes.SuspectState.Known: return;
 	for k : GameTypes.Suspects in suspect_states.keys():
 		if k == GameTypes.Suspects.Fatale: continue;

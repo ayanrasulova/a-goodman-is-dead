@@ -59,7 +59,7 @@ metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_5xtl8"]
 script = ExtResource("2_oo155")
-description = "A picture of Gage Rourke with a blonde haired woman. Likely his wife (or ex-wife?)"
+description = "A picture of a man with a blonde haired woman, found on a shelf in room 31. Likely the man's wife (or ex-wife?)"
 texture = ExtResource("8_cjvif")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
