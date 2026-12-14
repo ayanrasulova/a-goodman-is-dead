@@ -91,11 +91,11 @@ Ollie:[#name_override=???] [wave]Rough night, huh?
 	Ollie: It’s politics, old man. Read a book.
 	You: Hold on, so you're not a kid, and you're the only one not on my suspects list... it has to be you!
 	### changes portrait to older ollie
-	Ollie: Alright, alright, I don't care anymore! God, if I admit it, will you just be quiet?
+	Ollie: [#portrait=oldscowl]Alright, alright, I don't care anymore! God, if I admit it, will you just be quiet?
 	You: (Yeesh, did he always look that bad?)
 	You: (Wait, hold on, I was actually right? I've gotta drink more often...)
 	You: Why did you do it?
-	Ollie: What other reason do folks have to buy a newspaper? My sales have been booming, mister! I've gotta do this sort of thing more often!
+	Ollie: [#portrait=oldhmm]What other reason do folks have to buy a newspaper? My sales have been booming, mister! I've gotta do this sort of thing more often!
 	You: You've gotta what?
 	Ollie: I mean, uh, no... killing isn't good...
 	You: There's no talking yourself out of this, kid, I mean... Adult?
