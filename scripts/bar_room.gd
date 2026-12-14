@@ -17,6 +17,8 @@ func _ready():
 			frank.hide();
 			frank_area_2d.monitorable = false;
 			frank_area_2d.monitoring = false;
+			DialogueConditions.frank_in_bar = false;
+			
 		#condition for ollie appearing in the bar
 		if GameManager.all_suspects_clear():
 			ollie.show();

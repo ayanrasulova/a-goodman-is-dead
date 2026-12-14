@@ -23,7 +23,7 @@ Bartender: Go ahead.
 	Bartender: Not much mister. Actually, I just started two days ago. I wasn't around when it happened.
 	You: [wave](Figures. I could smell the innocence on him. It's one of the tenants.)
 # TODO: INSERT OTHER QUESTIONS HERE, AS STORY PROGRESSES MORE DIALOGUE SHOULD BE AVAILABLE
-- The other guy
+- The other guy [if DialogueConditions.frank_in_bar == true /]
 	You: What about that shifty fella in the corner?
 	Bartender: Oh that's the goon.
 	You: The goon?
