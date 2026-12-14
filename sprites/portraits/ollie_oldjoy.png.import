@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2xoc60kcgr5d"
-path="res://.godot/imported/ollie2_scowl.png-ea96579d6a862d415e46428bfeb3edac.ctex"
+uid="uid://bbn74hgd7on4q"
+path="res://.godot/imported/ollie_oldjoy.png-f96cf97327c5f509445bde074627a761.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/portraits/ollie2_scowl.png"
-dest_files=["res://.godot/imported/ollie2_scowl.png-ea96579d6a862d415e46428bfeb3edac.ctex"]
+source_file="res://sprites/portraits/ollie_oldjoy.png"
+dest_files=["res://.godot/imported/ollie_oldjoy.png-f96cf97327c5f509445bde074627a761.ctex"]
 
 [params]
 
