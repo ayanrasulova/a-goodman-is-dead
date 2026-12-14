@@ -29,7 +29,7 @@ else:
 		$> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
 		You: I see, thanks for clearing that up then. 
 		$> DialogueConditions.frank_has_associate = false # this only needs to happen once, remove after for regular dialogue
-		=> femme_talk
+		=> END
 	- Grandma boinked Gage [if DialogueConditions.grandma_gage_relationship_known /]
 		You: I hope you're doing alright, with Gage moving on and all.
 		Veronica: What?
