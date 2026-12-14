@@ -261,6 +261,7 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 
 	if point == RoomPoint.RoomPoints.Room10: entering_bar_room.emit();
 	elif point == RoomPoint.RoomPoints.Room30: entering_grandma_room.emit();
+	elif point == RoomPoint.RoomPoints.OutsideDoor: entering_outside.emit();
 	
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];
