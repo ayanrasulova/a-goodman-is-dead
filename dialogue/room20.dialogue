@@ -66,6 +66,11 @@ You: [wave](You can't stop it, perhaps you've chosen the wrong profession...)
 Veronica: We were good friends. My now ex-husband Gage was always jealous of us. We saw each other daily, just killing the time.
 $> GameManager.collect_evidence(Evidence.Enum.FataleCloseToVictim)
 You: [wave](Interesting...)
+- Present Item
+	=> present_item
+- Leave
+	=> leave_femme_talk
+
 
 ~ leave_femme_talk
 - Leave
