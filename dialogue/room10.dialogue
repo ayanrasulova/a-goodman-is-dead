@@ -47,6 +47,12 @@ Bartender: Go ahead.
 	Bartender: Ehh, not surprised. She'll come here every so often and overshare when she gets the tiniest bit drunk.
 	You: Interesting...
 	=> END
+- Illegal Toys [if GameManager.has_evidence(Evidence.Enum.IllegalToyBusinessExists) /]
+	You: So apparently there's this illegal toy business going on... Sounds pretty bad, right?
+	Bartender: Man, don't you have a murder to solve? 
+	You: Touche...
+	=> END
+- 
 - Leave
 	Bartender: See you next time...
 	=> END
