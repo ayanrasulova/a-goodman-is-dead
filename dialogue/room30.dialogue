@@ -23,8 +23,10 @@ else:
 $> select_item()
 if selected_item == GameTypes.Items.BulletShell:
 	You: Mrs. Lollipop, you know anything about this bullet case? It was found at the scene of the crime.
-	Grandma: [wave]mmm.
-	Grandma: Oh! Yes, I can identify that. That is .22 LR, certainly.
+	Grandma: [wave]Hmmm.
+	Grandma: Oh! Yes, I can identify that. That is .22 LR, certainly. 
+	Grandma: Manufactured by none other than J. Stevens Arms & Tool Company, it's inexpensive cost and low recoil make it quite the efficient weapon! 
+	Grandma: Ahh, I miss my youth...
 	You: [wave](This grandma is frightenly knowledgeable about munitions...)
 	You: [wave][color=orange](I feel like I'm onto something here. What does this connect to...)
 	=> present_evidence_for_bullet_case
