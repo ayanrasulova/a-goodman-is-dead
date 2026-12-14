@@ -191,13 +191,35 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 	Ollie: [#portrait=oldmad]Alright, alright, I don't care anymore! God, if I admit it, will you just be quiet?
 	You: (Yeesh, did he always look that bad?)
 	You: (Wait, hold on, I was actually right? I've gotta drink more often...)
-	You: Why did you do it?
-	Ollie: [#portrait=oldbottlecig]What other reason do folks have to buy a newspaper? My sales have been booming, mister! I've gotta do this sort of thing more often!
-	You: You've gotta what?
-	Ollie: [#portrait=oldinnocentv2]I mean, uh, no... killing isn't good...
-	You: There's no talking yourself out of this, kid, I mean... Adult?
-	You: Anyways, I'm taking you in. Pour me one last shot, though. 
-	=> end_of_the_game
+	# List of questions that update dialogue conditions
+	~ questioning_ollie 
+	if not (DialogueConditions.asked_motive && DialogueConditions.asked_method && DialogueConditions.asked_grandma):
+		- Motive? [if DialogueConditions.asked_motive == false /]
+			You: Why did you do it?
+			Ollie: [#portrait=oldbottlecig]What other reason do folks have to buy a newspaper? My sales have been booming, mister! I've gotta do this sort of thing more often!
+			You: You've gotta what?
+			Ollie: [#portrait=oldinnocentv2]I mean, uh, no... killing isn't good...
+			$> DialogueConditions.asked_motive = true
+			=> questioning_ollie
+		- How'd you do it [if DialogueConditions.asked_method == false /]
+			You: God damn, how'd you even manage to hide your tracks? 
+			Ollie: [#portrait=oldbottlecig]It was easy, old man. Real easy.
+			Ollie: [#portrait=oldbottle] Granny was out "sleeping," so I took the oppurtunity to pay Mr. Goodman a visit.
+			You: And you murdered him??
+			Ollie: [#portrait=oldinnocentv2] Did I go too far... Now that you mention it, saying it outloud makes it sound a bit wrong.
+			$> DialogueConditions.asked_method = true
+			=> questioning_ollie
+		- Grandma? [if DialogueConditions.asked_grandma == false /]
+			You: Say, is that your actual grandma? 
+			Ollie:[#portrait=oldbottle] Of course! She's the sweetest. 
+			You: How did she not know you weren't a kid?
+			Ollie:[#portrait=oldbottle] I think she was just happy I was finally selling some papers...
+			$> DialogueConditions.asked_grandma = true
+			=> questioning_ollie
+	else:
+		You: There's no talking yourself out of this, kid, I mean... Adult?
+		You: Anyways, I'm taking you in. Pour me one last shot, though. 
+		=> end_of_the_game
 	
 ~ end_of_the_game
 $> UI.blackout.show()

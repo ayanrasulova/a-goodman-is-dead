@@ -22,6 +22,9 @@ extends Node
 # ============= OUTSIDE ==============
 var super_intro: bool = false;
 # ============= ROOM 10 ==============
+var asked_motive: bool = false;
+var asked_method: bool = false;
+var asked_grandma: bool = false;
 
 # ============= ROOM 11 ==============
 var jacket_found: bool = false
