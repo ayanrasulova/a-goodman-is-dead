@@ -49,6 +49,10 @@ var selected_evidence : Evidence.Enum;
 @onready var fall_out_of_dumpster_sound = %FallOutOfDumpsterSound
 @onready var ollie_hit_sound = %OllieHitSound
 
+@onready var door_open_sound = %DoorOpenSound
+@onready var elevator_sound = %ElevatorSound
+
+
 
 func viewed_new_evidence() -> void:
 	new_evidence_viewed.emit();
@@ -219,6 +223,13 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 		return;
 	in_room_transition = true;
 	player.can_move = false;
+	
+	#play sound for transition
+	if point == RoomPoint.RoomPoints.FirstFloorCenter or point == RoomPoint.RoomPoints.SecondFloorCenter or point == RoomPoint.RoomPoints.ThirdFloorCenter:
+		elevator_sound.play();
+	else:
+		door_open_sound.play();
+	
 	await UI.cover_screen_transition();
 	player.global_position = room_locations[point];
 	await UI.uncover_screen_transition();

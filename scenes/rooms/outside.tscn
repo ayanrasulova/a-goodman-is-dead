@@ -268,7 +268,7 @@ collision_mask = 0
 script = ExtResource("3_5tstl")
 dialogue_resource = ExtResource("5_v7x2m")
 dialogue_cue = "enter_door"
-room_transition = 2
+room_transition = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Area2D" unique_id=2138323422]
 position = Vector2(-2.861023e-06, 0)
