@@ -8,6 +8,14 @@
 	
 # This is the femme fatale's room
 
+~ button_pickup
+You: [wave](There's a button under her bed over there.)
+$> collect_item(GameTypes.Items.Button)
+You: [wave](I'm taking it.[wait] It's evidence.[wait] Or, I think it's evidence.[wait] That makes it evidence.)
+You: [wave](There's a brand inscribed on it...)
+You: [wave][color=orange](MacGregor... That seems familiar..)
+=> END
+
 ~ femme_talk
 if not GameManager.met_suspect(GameTypes.Suspects.Fatale):
 	=> femme_intro
@@ -61,37 +69,52 @@ You: [wave](Note to self, find musical talent agent... or perhaps poet)
 
 ~ present_item
 $> select_item()
-if select_item() == GameTypes.Items.Button:
-	=> button_confrontation
+if selected_item == GameTypes.Items.Button:
+	Veronica: Well, that's certainly something. That's a button you're showing me.
+	You: It's not just that. It was found under your bed.
+	Veronica: And what exactly is the importance of that?
+	if not has_evidence(Evidence.Enum.MiscCoatMacGregor):
+		You: I'm... I'm not sure.
+		You: [wave](I'm missing a piece of evidence to put it together...)
+		=> END
+	else:
+		You: [wave][color=orange](I'm onto something here... What connects to the button?)
+		=> button_confrontation
 else:
 	Veronica: I don't see how that has anything to do with me.
 	You: [wave](She's probably right...)
 => END
 
 ~ button_confrontation
-You: Saul's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
-Veronica: [wave] Oh my... [/wave] I have no clue how that could have gotten there.
-You: Dude... buttons don't go under beds for no reason. Last I checked you two were just friends.
-You: That's the first lesson they teach you at detective school.
-Veronica: [wave][b][i]FINE![/i][/b][/wave] We were in [b]love!
-You: We were? I just met you... and I'm saving myself for someone.
-You: (Goodness gracious. Are you [wave]STILL[/wave] thinking of him? He'll never love you!)
-Veronica: I was talking about Goodman, he and I were, [i]entangled.
-- Woah
-	You: What the heck?
-	Veronica: It's true, we loved each other.
-	You: ...[i]yeesh
-	
-- Question affair 
-	You: Weren't you with Gage? 
-	Veronica: Well you're a detective, aren't you?
-	You: Oh snap.
-Veronica: I am happy to help if you have important questions for me. But until then I'd rather not discuss this further. 
-Veronica: I hope you understand.
-You: ([wave]She's f*cking exhausted![/wave] Let her heart rest and come back when there's more information.)
-You: Yes of course, I understand what it's like, a broken heart that is. 
-=> leave_femme_dialogue
-	
+$> select_evidence()
+if selected_evidence == Evidence.Enum.MiscCoatMacGregor:
+	You: John's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
+	Veronica: [wave] Oh my... [/wave] I have no clue how that could have gotten there.
+	You: Dude... buttons don't go under beds for no reason. Last I checked you two were just friends.
+	You: That's the first lesson they teach you at detective school.
+	Veronica: [wave][b][i]FINE![/i][/b][/wave] We were in [b]love!
+	You: We were? I just met you... and I'm saving myself for someone.
+	You: (Goodness gracious. Are you [wave]STILL[/wave] thinking of him? He'll never love you!)
+	Veronica: I was talking about Goodman, he and I were, [i]entangled.
+	- Woah
+		You: What the heck?
+		Veronica: It's true, we loved each other.
+		You: ...[i]yeesh
+		
+	- Question affair 
+		You: Weren't you with Gage? 
+		Veronica: Well you're a detective, aren't you?
+		You: Oh snap.
+	Veronica: I am happy to help if you have important questions for me. But until then I'd rather not discuss this further. 
+	Veronica: I hope you understand.
+	You: ([wave]She's f*cking exhausted![/wave] Let her heart rest and come back when there's more information.)
+	You: Yes of course, I understand what it's like, a broken heart that is. 
+	=> leave_femme_dialogue
+else:
+	Veronica: Detective, that makes absolutely no sense whatsoever.
+	You: [wave](Shoot. I'm close, but that wasn't right.)
+	You: [wave][color=orange](...What connects to the button under her bed?)
+	=> button_confrontation
 
 
 ~ leave_femme_dialogue

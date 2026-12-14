@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://drgbwg27fobm7" path="res://sprites/world/interactable-objects/veronica.png" id="7_mxtna"]
 [ext_resource type="Texture2D" uid="uid://c0pe11nm7skmr" path="res://sprites/world/shadow.png" id="8_dooy7"]
 [ext_resource type="Texture2D" uid="uid://cnxcnafdiclt5" path="res://sprites/ui/circle.png" id="9_rjhni"]
+[ext_resource type="Texture2D" uid="uid://d1fgdmmit7ieh" path="res://sprites/world/interactable-objects/button.png" id="11_v6ubu"]
+[ext_resource type="PackedScene" uid="uid://vkhrvaa3j35j" path="res://scenes/free_on_item_pickup.tscn" id="12_ndaqs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -27,6 +29,15 @@ shader_parameter/thickness = 1.0
 
 [sub_resource type="Gradient" id="Gradient_aex8v"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gi2ru"]
+radius = 10.429995
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e50jx"]
+shader = ExtResource("6_mxtna")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
 
 [node name="Room20" type="Node2D" unique_id=2083813813]
 
@@ -162,3 +173,28 @@ scale_amount_min = 0.01
 scale_amount_max = 0.05
 color = Color(0.46, 0.46, 0.46, 0.8)
 color_ramp = SubResource("Gradient_aex8v")
+
+[node name="Button" type="Node2D" parent="." unique_id=953591547]
+position = Vector2(127, 159)
+
+[node name="Area2D" type="Area2D" parent="Button" unique_id=612383471 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(0.6143799, 1.065033)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_dooy7")
+dialogue_resource = ExtResource("5_sff3r")
+dialogue_cue = "button_pickup"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button/Area2D" unique_id=795767074]
+position = Vector2(0.38561726, -22.065033)
+shape = SubResource("CircleShape2D_gi2ru")
+
+[node name="Sprite2D" type="Sprite2D" parent="Button" unique_id=1897365916]
+material = SubResource("ShaderMaterial_e50jx")
+position = Vector2(1, 1)
+texture = ExtResource("11_v6ubu")
+
+[node name="FreeOnItemPickup" parent="Button" unique_id=75843584 instance=ExtResource("12_ndaqs")]
+item_to_look_for = 1

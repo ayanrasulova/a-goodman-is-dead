@@ -8,10 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://cxsng2ex7ueba" path="res://sprites/ui/drawings/test2.png" id="5_ternb"]
 [ext_resource type="Texture2D" uid="uid://5ndaoef8w1lc" path="res://sprites/ui/drawings/test3.png" id="6_q8mjp"]
 [ext_resource type="Texture2D" uid="uid://ctau1tsj5jryj" path="res://sprites/ui/drawings/hat.png" id="7_lcbjr"]
+[ext_resource type="Texture2D" uid="uid://b818glx40ep3q" path="res://sprites/ui/drawings/picture_frame.png" id="8_cjvif"]
 [ext_resource type="AudioStream" uid="uid://dkoemr3d4pcb6" path="res://sounds/evidence_found.ogg" id="8_jdad8"]
 [ext_resource type="AudioStream" uid="uid://dt3bmdodi5u4s" path="res://sounds/suspect_cleared.ogg" id="9_aonbx"]
 [ext_resource type="AudioStream" uid="uid://xn6ba8g4onk1" path="res://sounds/garbage.ogg" id="9_k4jhu"]
+[ext_resource type="Texture2D" uid="uid://bf2ksomghguxd" path="res://sprites/ui/drawings/cigarettes.png" id="9_ry0e6"]
 [ext_resource type="AudioStream" uid="uid://c0wg5kci62qm0" path="res://sounds/falling_out_of_dumpster.ogg" id="10_frtjd"]
+[ext_resource type="Texture2D" uid="uid://d2obl1bjmjbqf" path="res://sprites/ui/drawings/alcohol.png" id="10_pc0jn"]
 [ext_resource type="AudioStream" uid="uid://dsyx5lik3fgwh" path="res://sounds/ollie_hit_with_paper.ogg" id="11_0rse5"]
 [ext_resource type="AudioStream" uid="uid://ckwomwvydw4w3" path="res://sounds/door_open_close.ogg" id="14_5xtl8"]
 [ext_resource type="AudioStream" uid="uid://cim4vr25jl8s5" path="res://sounds/elevator.ogg" id="15_cjvif"]
@@ -23,7 +26,7 @@ metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_glms7"]
 script = ExtResource("2_oo155")
-description = "this is a button found in room wehateverj alsdkfj ;alsdkfj; lasjdf;l aksjdf;l kjas;lkdfj ;laskdjf;laskjdf;laksjdf"
+description = "A button found underneath the bed in Room 20. Inscribed on the button is the brand name \"MacGregor\"."
 texture = ExtResource("3_eaq8r")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
@@ -52,6 +55,24 @@ metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 script = ExtResource("2_oo155")
 description = "The squatter's other hat, worn on the day of the murder."
 texture = ExtResource("7_lcbjr")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_5xtl8"]
+script = ExtResource("2_oo155")
+description = "A picture of Gage Rourke with a blonde haired woman. Likely his wife (or ex-wife?)"
+texture = ExtResource("8_cjvif")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_pc0jn"]
+script = ExtResource("2_oo155")
+description = "Cigarettes. Can't live without 'em!"
+texture = ExtResource("9_ry0e6")
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_c7a3q"]
+script = ExtResource("2_oo155")
+description = "Your trusty flask of alcohol. This thing follows you everywhere. What kind of alcohol is inside? You're not really sure. Does it even matter? No, no it doesn't."
+texture = ExtResource("10_pc0jn")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_ternb"]
@@ -112,7 +133,7 @@ associated_suspect = 4
 evidence_string_description = "Moved in after the murder. Superintendent can confirm?"
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
-[sub_resource type="Resource" id="Resource_5xtl8"]
+[sub_resource type="Resource" id="Resource_ry0e6"]
 script = ExtResource("2_glms7")
 associated_suspect = 1
 evidence_string_description = "Very close to the victim. Knew him well. Ex-husband was jealous."
@@ -123,6 +144,12 @@ script = ExtResource("2_glms7")
 evidence_string_description = "She owns a Smith and Wesson pistol."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
+[sub_resource type="Resource" id="Resource_bqio7"]
+script = ExtResource("2_glms7")
+associated_suspect = 3
+evidence_string_description = "His actual name is Frank."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
 [node name="GameManager" type="Node" unique_id=237939849]
 script = ExtResource("1_hwd4i")
 all_items = Dictionary[int, ExtResource("2_oo155")]({
@@ -131,7 +158,13 @@ all_items = Dictionary[int, ExtResource("2_oo155")]({
 2: SubResource("Resource_q8mjp"),
 3: SubResource("Resource_jdad8"),
 4: SubResource("Resource_frtjd"),
-5: SubResource("Resource_aonbx")
+5: SubResource("Resource_aonbx"),
+6: SubResource("Resource_5xtl8"),
+7: SubResource("Resource_pc0jn"),
+8: SubResource("Resource_c7a3q")
+})
+collected_items = Dictionary[int, bool]({
+8: true
 })
 all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 0: SubResource("Resource_ternb"),
@@ -144,8 +177,9 @@ all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 7: SubResource("Resource_cjvif"),
 8: SubResource("Resource_lcbjr"),
 9: SubResource("Resource_30v7y"),
-10: SubResource("Resource_5xtl8"),
-11: SubResource("Resource_5quit")
+10: SubResource("Resource_ry0e6"),
+11: SubResource("Resource_5quit"),
+13: SubResource("Resource_bqio7")
 })
 suspect_states = Dictionary[int, int]({
 0: 0,

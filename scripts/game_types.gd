@@ -22,7 +22,7 @@ const SUSPECT_NAMES : Dictionary[Suspects, String] = {
 	Suspects.Grandma: "Grandma Lollipop",
 	Suspects.Fatale: "Veronica",
 	Suspects.Businessman: "Gage",
-	Suspects.Goon: "Frank",
+	Suspects.Goon: "The Goon",
 	Suspects.Squatter: "The Squatter",
 	Suspects.Super: "The Superintendent",
 	Suspects.Ollie: "Ollie Lollipop"	
@@ -37,4 +37,5 @@ enum Items {
 		SquatterHat,
 		ExWifePhoto,
 		Cigarette,
+		Alcohol
 	}
