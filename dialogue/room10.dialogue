@@ -181,7 +181,7 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 	You: Hold on now. I know I'm a shitty detective, but even I know this is wrong. Bartender, there is no way this is ethical, that is a child. 
 	Bartender: Hey man, the ID checks out. 
 	You: The ID? [wait=0.5]Hold on now, show me your ID!
-	Ollie:  But we were having such a nice moment together...
+	Ollie:  [#portrait=bottleconcerned]But we were having such a nice moment together...
 	You: You're 23? And carrying around a stupid lolipop?
 	Ollie: [#portrait=oldbottle]Folks don’t take kindly to paperboys when they’re my age. It’s all "get a real job! Quit tossing paper at my face!"
 	Ollie: [#portrait=oldlolliecig]Then I realized all I had to do was carry this stupid lollipop everywhere!
