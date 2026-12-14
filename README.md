@@ -29,7 +29,7 @@ Controller support is required. List the controller layout, and keyboard/mouse i
 | Movement         | D-PAD      | Arrow Keys                |
 | Interact         | A          | Enter                     |
 | Journal          | B          | Escape                    |
-| Navigate Journal | Triggers   |                           |
+| Navigate Journal | Triggers   | Pg Up/Down OR Z/X OR Arrow Keys     |
 
 ## How to run the web build
 
