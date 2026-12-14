@@ -17,13 +17,14 @@ You: [wave][color=orange](MacGregor... That seems familiar..)
 => END
 
 ~ femme_talk
+if is_suspect_clear(GameTypes.Suspects.Veronica):
+	Veronica: I have nothing more to tell you, detective.
+	=> END
 if only_veronica_sus():
 	You: Veronica, you're the last suspect. Everyone else has an alibi.
 	You: I'm not sure what your motive would be, but now would be the time to speak up.
 	You: Or else, I'm going to have to contact the authorities and show them what I've found.
-	- Present Item
-		=> present_item
-		
+	=> clearing_convo
 if not GameManager.met_suspect(GameTypes.Suspects.Fatale):
 	=> femme_intro
 else:
@@ -139,4 +140,19 @@ else:
 ~ leave_femme_dialogue
 You: I'll be going now.
 Veronica: Goodbye, [wave] detective.
+=> END
+
+~ clearing_convo
+Veronica: [#portrait=sad]Ugh...[wait=0.5] I didn't think it'd have to come to this.
+Veronica: You see, me and Frank across the hall are entwined in a... [wave]business[/wave] of sorts.
+You: Oh I actually know all about that already. Moving merchandise, illegal toys, the whole shebang.
+Veronica: ...I knew that big teddy bear would crack one of these days.
+Veronica: Frank is a natural talent at toy making, but he's aimless otherwise.
+Veronica: I've been helping him get his work out into the public. I even introduced him to Goodman in hopes that it'd grow the business.
+Veronica: In fact, we were working together in his shop when we heard a blast coming from below us.
+Veronica: I would've told you earlier, but you have to understand I was simply keeping Frank's confidence.
+You: [color=orange][wave](I guess that means I can cross Veronica off for the same reason as Frank.)
+You: [color=orange][wave](Neither of them were there when the shot was fired...)
+$> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
+You: I see, thanks for clearing that up then. 
 => END
