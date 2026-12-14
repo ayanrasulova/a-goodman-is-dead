@@ -94,7 +94,7 @@ elif selected_item == GameTypes.Items.Toy:
 	Veronica: Ugh...[wait=0.5] I knew that big teddy bear would crack one of these days.
 	Veronica: Frank is a natural talent at toy making, but he's aimless otherwise.
 	Veronica: I've been helping him get his work out into the public. I even introduced him to Goodman in hopes that it'd grow the business.
-	You: [color=orange][wave](I guess that means I can cross Veronica off for the same reason as Frank)
+	You: [color=green][wave](I guess that means I can cross Veronica off for the same reason as Frank)
 	$> GameManager.clear_suspect(GameTypes.Suspects.Fatale)
 	You: I see, thanks for clearing that up then. 
 	=> END

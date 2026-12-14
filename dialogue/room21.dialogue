@@ -50,8 +50,9 @@ else:
 You: That's not all. I [b]know[/b] what your business is, too.
 $> select_evidence()
 if selected_evidence == Evidence.Enum.GoonGivesToys:
-	You: I ALSO heard some talk about somebody selling toys illegally here. Know anything about it?
-	Frank: hrm...
+	You: I ALSO heard some talk about somebody giving out toys to kids, what's up with that? That's weird.
+	You: Are you trying to keep them quiet about something? Something... illegal?
+	Frank: ...
 	You: [wave][color=orange](My detective senses *patent pending* are going off right now! Something is up with this guy)
 	- Interrogate
 		You: Did that strike a nerve Frank? What do you have to do with this?
@@ -59,13 +60,14 @@ if selected_evidence == Evidence.Enum.GoonGivesToys:
 		You: You have to tell me, I gave you a cigarette, cigarette rules dictate you can't lie to me.
 		Frank: Cigarette rules don't control me... and neither do you.
 		You: Frank, Frank, Frank...
-		You: [wave]I get it[/wave], times are tough, you gotta make ends meet, so you turn to [i]crime.[/i]
 		Frank: I- I don't know what you're talking about...
 		You: Well I do! 
-		You: You. Are. Selling. Toys. Illegally.
+		You: You. Are. A. [b][i]CRIMINAL!
 		Frank: I- [wait=0.5]I- [wait=0.5].....
 		Frank: [#portrait=sad][wave]I DID ITTTTTTT
+		You: I KNEW IT! You're the murderer!
 		Frank: [#portrait=sad][wave]I'M SELLING TOYS WITHOUT A PERMIT
+		You: Wait, what?
 		Frank: [#portrait=sad][wave]WAHHHHHHHHHHUHUHUUHUHHHH
 		Frank: [#portrait=sad]I know I don't have a permit, but the smiles on those kids' faces just make my day. I can't help it it's my calling.
 		Frank: [#portrait=sad][wave]PLEASE DON'T SHUT ME DOWNNNNNNNN
