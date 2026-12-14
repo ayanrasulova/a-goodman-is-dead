@@ -3,10 +3,20 @@
 [ext_resource type="Texture2D" uid="uid://cevb4amw2dmel" path="res://sprites/ui/menu.png" id="1_4ignj"]
 [ext_resource type="Script" uid="uid://dib143unyfmmg" path="res://scripts/title.gd" id="1_p6dhs"]
 [ext_resource type="FontFile" uid="uid://rulbambknwg3" path="res://fonts/CITYBURN-⌐.TTF" id="2_wosw1"]
+[ext_resource type="Script" uid="uid://c1c1aip00mswu" path="res://scripts/title_button.gd" id="4_b3w7a"]
+[ext_resource type="Texture2D" uid="uid://csp8vf64g71dv" path="res://sprites/ui/select_button.png" id="4_pyl7j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wosw1"]
 content_margin_top = 12.0
 bg_color = Color(0, 0, 0, 0.39607844)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6dhs"]
+content_margin_top = 12.0
+bg_color = Color(1, 0.65, 0, 0.75686276)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyl7j"]
+content_margin_top = 12.0
+bg_color = Color(1, 0.87333333, 0.6, 0.39607844)
 
 [node name="Title" type="Control" unique_id=2086650778]
 layout_mode = 3
@@ -34,14 +44,28 @@ offset_bottom = 1052.6888
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0.95, 0.57, 0, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.82666665, 0.6, 1)
-theme_override_colors/font_hover_color = Color(0.9490196, 0.5686275, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.9490196, 0.5686275, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_wosw1")
 theme_override_font_sizes/font_size = 66
 theme_override_styles/normal = SubResource("StyleBoxFlat_wosw1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_p6dhs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pyl7j")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p6dhs")
 text = "Begin"
+script = ExtResource("4_b3w7a")
+
+[node name="Prompt" type="TextureRect" parent="TextureRect/VBoxContainer/Begin" unique_id=1778608466]
+visible = false
+layout_mode = 0
+offset_left = 330.5807
+offset_top = 2.3111572
+offset_right = 408.16138
+offset_bottom = 79.891846
+texture = ExtResource("4_pyl7j")
+expand_mode = 1
 
 [node name="Control" type="Control" parent="TextureRect/VBoxContainer" unique_id=1723428695]
 custom_minimum_size = Vector2(0, 7.47)
@@ -51,11 +75,25 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0.95, 0.57, 0, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.82666665, 0.6, 1)
-theme_override_colors/font_hover_color = Color(0.9490196, 0.5686275, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.9490196, 0.5686275, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_wosw1")
 theme_override_font_sizes/font_size = 66
 theme_override_styles/normal = SubResource("StyleBoxFlat_wosw1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_p6dhs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pyl7j")
+theme_override_styles/focus = SubResource("StyleBoxFlat_p6dhs")
 text = "Quit"
+script = ExtResource("4_b3w7a")
+
+[node name="Prompt" type="TextureRect" parent="TextureRect/VBoxContainer/Quit" unique_id=1642735783]
+visible = false
+layout_mode = 0
+offset_left = 330.5807
+offset_top = 2.3111572
+offset_right = 408.16138
+offset_bottom = 79.891846
+texture = ExtResource("4_pyl7j")
+expand_mode = 1

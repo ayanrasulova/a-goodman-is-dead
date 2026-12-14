@@ -604,10 +604,11 @@ autoplay = &"progress"
 
 [node name="Portrait" type="TextureRect" parent="Balloon/FrontFolder" unique_id=1576792479]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 456)
 layout_mode = 0
 offset_left = 531.0
 offset_top = -68.0
-offset_right = 987.0
+offset_right = 931.0
 offset_bottom = 388.0
 pivot_offset = Vector2(205.59354, 414.028)
 texture = ExtResource("7_lnfrs")

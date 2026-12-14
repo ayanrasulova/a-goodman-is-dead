@@ -4,6 +4,10 @@ var player : Player;
 const TITLE = preload("uid://bivy3kpbq5usq")
 const WORLD = preload("uid://n6x4r0tncpp3")
 
+enum State {
+	Title,
+	InGame
+}
 
 @export_category("Debug/Progress")
 @export var start_in_game : bool = true;
@@ -14,6 +18,7 @@ const WORLD = preload("uid://n6x4r0tncpp3")
 @export var knows_of_ollie : bool = false;
 @export var gotten_veronica_hint : bool = false;
 @export var gotten_bar_hint : bool = false;
+var current_state : State;
 
 @export_category("Evidence")
 @export var all_items : Dictionary[GameTypes.Items, Item];
@@ -70,6 +75,7 @@ func _ready() -> void:
 	if not start_in_game:
 		#start on title screen
 		get_tree().change_scene_to_packed(TITLE);
+		current_state = State.Title;
 		return;
 	else:
 		#start in game
@@ -88,6 +94,7 @@ func start_game() -> void:
 	await get_tree().process_frame  # scene gets swapped in
 	await get_tree().process_frame  # new scene's _ready has run
 	world_setup()
+	current_state = State.InGame;
 
 func world_setup() -> void:
 	#get a ref to the player

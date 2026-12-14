@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+builds/detective-game-win.zip
+builds/detective-game.console.exe
+builds/detective-game.exe
+builds/detective-game.pck
+builds/goodman.exe
