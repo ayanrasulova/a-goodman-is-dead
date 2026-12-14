@@ -189,10 +189,13 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 	You: You're 23? And carrying around a stupid lolipop?
 	Ollie: [#portrait=oldbottle]Folks don’t take kindly to paperboys when they’re my age. It’s all "get a real job! Quit tossing paper at my face!"
 	Ollie: [#portrait=oldlolliecig]Then I realized all I had to do was carry this stupid lollipop everywhere!
+	Ollie: See?
+	You: Holyshit ...
 	Ollie: [#portrait=oldbottlecig]It’s politics, old man. Read a book.
 	You: Hold on, so you're not a kid, and you're the only one not on my suspects list... it has to be you!
 	### changes portrait to older ollie
-	Ollie: [#portrait=oldmad]Alright, alright, I don't care anymore! God, if I admit it, will you just be quiet?
+	Ollie: [#portrait=oldrage]Alright, alright, I don't care anymore!
+	Ollie: [#portrait=oldmad]God, if I admit it, will you just be quiet?
 	You: (Yeesh, did he always look that bad?)
 	You: (Wait, hold on, I was actually right? I've gotta drink more often...)
 	# List of questions that update dialogue conditions
@@ -208,7 +211,7 @@ Ollie:[#portrait=bottle][#name_override=???] [wave]Rough night, huh?
 		- How'd you do it [if DialogueConditions.asked_method == false /]
 			You: God damn, how'd you even manage to hide your tracks? 
 			Ollie: [#portrait=oldbottlecig]It was easy, old man. Real easy.
-			Ollie: [#portrait=oldbottle] Granny was out "sleeping," so I took the oppurtunity to pay Mr. Goodman a visit.
+			Ollie: [#portrait=oldinnocentv2] Granny was out "sleeping," so I took the oppurtunity to pay Mr. Goodman a visit.
 			You: And you murdered him??
 			Ollie: [#portrait=oldinnocentv2] Did I go too far... Now that you mention it, saying it outloud makes it sound a bit wrong.
 			$> DialogueConditions.asked_method = true
