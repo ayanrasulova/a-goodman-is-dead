@@ -39,4 +39,3 @@ Controller support is required. List the controller layout, and keyboard/mouse i
 
 - Opening the journal while on the main menu breaks the game (if this happens, just close + reopen)
 
-- Once all the suspects have been crossed off, there should be a dialogue prompt to go to the bar to have a drink, however, sometimes it does not show, so once you cross off all the suspects, go to the bar 
