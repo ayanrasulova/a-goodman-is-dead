@@ -81,14 +81,21 @@ else:
 ~ present_item
 $> select_item()
 if selected_item == GameTypes.Items.ExWifePhoto:
-	You: This is a photo of Veronica, the woman who lives downstairs. You two were married weren't you.
-	Gage: Well yes, we used to be. Never again though. I couldn't stand the thought. Not after everything she's done.
-	Gage: I don't even know why I still had that photo up. I guess there's still some part of me that doesn't want to forget.
-	You: [color=orange][wave] (Interesting...)
-	- Present evidence
-		=> present_evidence
-	- Leave
-		=> leave_businessman
+	if not met_suspect(GameTypes.Suspects.Fatale):
+		You: This is a photo of you and... uh..
+		Gage: ..Yeah?
+		You: [wave](I have no idea who the woman in the photo is...)
+		You: [wave](Maybe I should meet all the tenants before continuing here...)
+		=> END
+	else:
+		You: This is a photo of Veronica, the woman who lives downstairs. You two were married weren't you.
+		Gage: Well yes, we used to be. Never again though. I couldn't stand the thought. Not after everything she's done.
+		Gage: I don't even know why I still had that photo up. I guess there's still some part of me that doesn't want to forget.
+		You: [color=orange][wave] (Interesting...)
+		- Present evidence [if has_evidence(Evidence.Enum.FataleCloseToVictim) /]
+			=> present_evidence
+		- Leave
+			=> leave_businessman
 elif exit_early == true:
 	You: Nevermind...
 else:
