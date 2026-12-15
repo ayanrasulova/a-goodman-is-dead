@@ -166,7 +166,7 @@ metadata/_custom_type_script = "uid://cg42fvh3furfu"
 [sub_resource type="Resource" id="Resource_4vth2"]
 script = ExtResource("2_glms7")
 associated_suspect = 7
-evidence_string_description = "There's an illegal toy business being run by a goon."
+evidence_string_description = "The goon gives out toys to kids??"
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
 [sub_resource type="Resource" id="Resource_wcunu"]
