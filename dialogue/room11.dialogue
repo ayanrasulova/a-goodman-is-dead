@@ -58,64 +58,41 @@ if not GameManager.met_suspect(GameTypes.Suspects.Squatter):
 => squatter_questions
 
 
-~ squatter_interview
-- Ask some questions
-	You: Can I ask you a few questions?
-	Squatter: Go ahead.
-	~ squatter_questions
-	- Were you there
-		You: Where were you the night of the crime?
-		Squatter: I was looking for a place to stay for the night when I heard a scream and blast from outside.
-		Squatter: Curiosity got the better of me, so I peeked inside and there he was.
-		$> GameManager.collect_evidence(Evidence.Enum.SquatterMovedInAfterCrime)
-		You: [wave](So he moved in after the gunshot...)
-		Squatter: It's not my ideal living arrangements, but times are tough.
-		Squatter: Look, if you don't believe me, take my other hat. I was wearing the day the guy got shot.
-		$> GameManager.collect_item(GameTypes.Items.SquatterHat)
-		Squatter: Give it to the superintendent outside. He'll remember it and clear me.
-		You: [wave](So he has an alibi...)
+~ squatter_questions
+You: Can I ask you a few questions?
+Squatter: Go ahead.
+- Were you there
+	You: Where were you the night of the crime?
+	Squatter: I was looking for a place to stay for the night when I heard a scream and blast from outside.
+	Squatter: Curiosity got the better of me, so I peeked inside and there he was.
+	$> GameManager.collect_evidence(Evidence.Enum.SquatterMovedInAfterCrime)
+	You: [wave](So he moved in after the gunshot...)
+	Squatter: It's not my ideal living arrangements, but times are tough.
+	Squatter: Look, if you don't believe me, take my other hat. I was wearing the day the guy got shot.
+	$> GameManager.collect_item(GameTypes.Items.SquatterHat)
+	Squatter: Give it to the superintendent outside. He'll remember it and clear me.
+	You: [wave](So he has an alibi...)
+	=> END
+- Did you see stuff
+	You: Have you seen anything strange during your time here?
+	Squatter: Well, not long after I got here, someone else entered the room. 
+	Squatter: I couldn't see them very well but they took out the letter over there and tore it up.
+	Squatter: I don't think they saw me in the dark, but they took off after that.
+	=> END
+- Go for gold
+	You: How can I find the killer?
+	Squatter: Isn't that your job? 
+	- Recover
+		You: Yes... 
+		You: That was a detective test.
+		You: You passed.
+		Squatter: Got it..
 		=> END
-	- Did you see stuff
-		You: Have you seen anything strange during your time here?
-		Squatter: Well, not long after I got here, someone else entered the room. 
-		Squatter: I couldn't see them very well but they took out the letter over there and tore it up.
-		Squatter: I don't think they saw me in the dark, but they took off after that.
+	- Deflect
+		You: I know you are but what am I?
+		Squatter: ....
 		=> END
-	- Go for gold
-		You: How can I find the killer?
-		Squatter: Isn't that your job? 
-		- Recover
-			You: Yes... 
-			You: That was a detective test.
-			You: You passed.
-			Squatter: Got it..
-			=> END
-		- Deflect
-			You: I know you are but what am I?
-			Squatter: ....
-			=> END
 	- Nevermind
 	=> END
-- Present Item [if GameManager.has_any_items() /]
-	=> squatter_present_item
 - Leave
-=> END
-
-~ squatter_present_item
-$> select_item()
-if selected_item == GameTypes.Items.BulletShell:
-	Squatter: Hey look, that was on the floor when I... assumed ownership of the place.
-	Squatter: I've got nothing to do with it.
-	You: [wave](That's probably true...)
-elif selected_item == GameTypes.Items.Envelope:
-	Squatter: That letter, yea.
-	Squatter: Not long after I got here, someone else entered the room. Seemed in a big hurry.
-	Squatter: I couldn't see them very well, but they took that very letter out off the body and tore it up.
-	You: Did you read it any? Do you know who [b]'-Fr'[/b] might be?
-	Squatter: No idea who [b]'-Fr'[/b] is. I didn't even want to touch the letter, much less read it.
-elif exit_early == true:
-	You: Nevermind...
-else:
-	Squatter: I don't have anything to do with that.
-	You: [wave](That's probably true...)
 => END

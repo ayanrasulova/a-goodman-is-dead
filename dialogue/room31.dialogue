@@ -35,8 +35,8 @@ if not GameManager.met_suspect(GameTypes.Suspects.Businessman):
 	=>< businessman_intro
 else:
 	Gage: What can I do for you?
-- Present Item [if GameManager.has_any_items() /] => present_item
-- Leave => END
+- Present Item [if GameManager.has_any_items() and not has_evidence(Evidence.Enum.GageKnowsAffair) /] => present_item
+- Nothing, actually => END
 
 ~ businessman_intro
 $> identify_suspect(GameTypes.Suspects.Businessman)

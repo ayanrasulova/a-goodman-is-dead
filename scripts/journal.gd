@@ -125,6 +125,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					populate_suspect_notes_list(selected_suspect);
 					currently_viewed_portrait = selected_portrait;
 					return;
+				elif event.is_action_pressed("ui_cancel"):
+					# exit journal browsing prematurely
+					GameManager.exit_selecting_evidence();
+					pass;
 				elif event.is_action_pressed("ui_page_down"):
 					#moving to misc page (when selecting evidence we skip the items page)
 					reset_to_misc_page();

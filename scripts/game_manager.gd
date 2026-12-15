@@ -182,6 +182,7 @@ func finish_browsing_evidence() -> void:
 	UI.hide_journal();
 
 func select_evidence() -> void:
+	exit_early = false;
 	selecting_evidence = true;
 	journal_opened.emit();
 	UI.show_journal(Journal.Page.Suspects);
@@ -201,7 +202,7 @@ func exit_selecting_evidence() -> void:
 	pass;
 
 func select_item() -> void:
-	
+	exit_early = false;
 	if get_collected_items().is_empty():
 		selected_item = GameTypes.Items.NoItem;
 		return;

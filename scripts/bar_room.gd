@@ -27,6 +27,7 @@ func _ready():
 			grandma.hide();
 			grandma_area_2d.monitorable = false;
 			grandma_area_2d.monitoring = false;
+		
 		#condition for gma appearing in the bar
 		if GameManager.has_evidence(Evidence.Enum.GageKnowsAffair) and GameManager.veronica_affair_revealed and GameManager.grandma_gun_connection_done:
 			grandma.show();

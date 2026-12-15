@@ -12,11 +12,13 @@
 ~ grandma_talk
 if not met_suspect(GameTypes.Suspects.Grandma):
 	=>< grandma_intro
-else:
+elif GameManager.has_any_items() and not grandma_gun_connection_done:
 	Grandma: What can I do for you, sonny?
-- Present Item [if GameManager.has_any_items() /]
-	=> present_item
-- Leave
+	- Present Item => present_item
+	- Leave
+else:
+	Grandma: Thanks for stopping by, sonny!
+	You: Of course, Mrs. Lollipop.
 => END
 
 ~ present_item

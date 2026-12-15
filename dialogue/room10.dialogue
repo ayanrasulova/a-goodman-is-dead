@@ -117,8 +117,6 @@ else:
 if has_evidence(Evidence.Enum.GoonNameKnown):
 	Frank: Look bub, I'm gonna finish this cig. If you still wanna talk, gimme a knock upstairs. [color=orange]Room 21[/color].
 	=> END
-- Present Item [if GameManager.has_any_items() /]
-	=> goon_present_item
 - Talk
 	$> identify_suspect(GameTypes.Suspects.Goon)
 	You: Could I ask you some questions?
@@ -126,14 +124,14 @@ if has_evidence(Evidence.Enum.GoonNameKnown):
 	You: It'll only be a mome-
 	Frank: [#name_override=Goon][b][shake]I SAID WHAT I SAID!
 	You: Yikes...
+- Present Item [if GameManager.has_any_items() /]
+	=> goon_present_item
 => END
 
 ~ goon_present_item
 $> select_item()
 $> identify_suspect(GameTypes.Suspects.Goon)
-$> identify_suspect(GameTypes.Suspects.Goon)
 if selected_item == GameTypes.Items.Cigarette:
-	$> make_item_used_up(GameTypes.Items.Cigarette)
 	$> make_item_used_up(GameTypes.Items.Cigarette)
 	You: Here, for you.
 	Frank: [#name_override=Goon][wave]...
@@ -147,6 +145,7 @@ elif exit_early == true:
 else:
 	Frank: [#name_override=Goon][wave]...
 	You: [wave](He doesn't seem very interested.)
+	Frank: [#name_override=Goon]I ain't talkin' to no gumshoe before I've had a smoke.
 => END
 
 ~ suspects_all_crossed
